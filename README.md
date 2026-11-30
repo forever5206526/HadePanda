@@ -2486,3 +2486,24 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 後續需針對封包結構、index／len／Type 等欄位逐項對照原始碼確認語意；本輪完成文件翻譯，不代表封包執行測試已通過。
 
 **下一階段文件工作：** 全面盤點 `doc/`、`conf/`、專案根目錄與 Visual Studio 專案文件，依實際英文／葡萄牙文殘留排序處理；特別逐段審查 `doc/script_commands.txt` 與 `doc/atcommands.txt`。移植仍暫停。
+
+
+### 管理指令與腳本手冊翻譯稽核（2026-12-01）
+
+- [x] `doc/atcommands.txt`：翻譯管理指令參數佔位文字及英文輸出範例；保留 @ 指令名稱、參數識別碼、設定鍵、檔名及程式常數。
+  - 輸出範例與訊息翻譯 Commit：`bf28040b07ea8ae1c0968ac8661e40909255c55e`
+  - 參數佔位文字統一 Commit：`9823024d80030104a6416fe913e5107010407eaf`
+  - 讀回：1,929 行。
+- [x] `doc/script_commands.txt`：全檔 10,937 行掃描，文件標頭、章節及自然語言說明已使用繁體中文；本輪掃描到的英文內容主要是腳本語法、NPC 名稱、函式／變數／指令識別碼及範例程式碼，未發現葡萄牙文自然語言說明。
+  - 尚待進行參數語意與腳本識別碼的逐段人工核對；不得翻譯或改寫腳本指令名稱、變數、函式、標籤與範例語法。
+- [x] 已抽查 `doc/status.txt`、`doc/quest_db.txt`、`doc/mapflags.txt`、`doc/permissions.txt`、`doc/mob_db_mode_list.txt`、`doc/item_bonus.txt`、`doc/achievements.md`、`doc/achievements.txt`、`doc/quest_variables.txt`、`doc/woe_time_explanation.txt`、`doc/ea_job_system.txt`、`doc/packet_struct_notation.md`；目前未發現需整份重翻的英文／葡萄牙文自然語言段落，程式碼及識別碼維持原樣。
+- [ ] 尚需繼續檢查其餘 doc 範例、conf 設定檔與訊息檔；目前盤點到 214 個文件／設定相關檔案，不能將已抽查項目視為全庫翻譯完成。
+
+### 分支與合併決策補充
+
+- 正式進度庫 `HadePanda` 已確認只有 `main`。
+- 核心庫 `brHades` 的其他分支仍存在；其中 NPC Express 分支屬於移植，依使用者指示暫不合併。歷史重寫與備份分支與 main 無共同祖先或已落後，不可直接合併。
+- 本次 GitHub 連線工具未提供刪除分支的操作，因此尚不能實際刪除核心庫的其餘分支；也沒有強制把不相容分支合併或覆寫 main。
+- 後續需要具備 GitHub 分支刪除權限的操作方式，才能將核心庫整理成真正只保留 main。此限制已明確記錄，不會把「只有 HadePanda 進度庫保留 main」誤報為「核心庫也已完成」。
+
+**目前下一步：** 繼續盤點 doc 範例與 conf 設定／訊息檔，逐項完成翻譯與一致性檢查；移植仍暫停。
