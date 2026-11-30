@@ -2937,3 +2937,10 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `conf/msg_conf/char_msg.conf`：翻譯拍賣系統、帳號查詢、登入紀錄、角色詳細資料及成就獎勵訊息；保留訊息編號及格式化參數。
 - [x] 本批 Commit：`0881b05ba6305f3f31961eab1a4d845f10f4160e`。
 - [x] 檔案中職業名稱及活動名稱屬客戶端顯示名稱，尚未取得完整正式繁中名稱對照表，因此保留原名稱，不以臆測翻譯。
+
+### 匯入範本註解繁體中文化（2026-12-01）
+
+- [x] 核心 Fork `conf/import-tmpl/atcommands.yml`：同步繁體中文管理指令資料庫欄位說明。Commit：`4e0e50f4d1a78b664a6ed380cee2dcb677e14087`。
+- [x] 核心 Fork `conf/import-tmpl/groups.yml`：同步繁體中文玩家群組、指令、權限及繼承欄位說明。Commit：`4936900beac3bc796e4a3f8b62b56cd7c68390ce`。
+- [x] 核心 Fork `conf/import-tmpl/inter_server.yml`：同步繁體中文跨伺服器儲存資料庫欄位說明。Commit：`e4b394b7768642871bf512ad64b5e0a62fb6b17a`。
+- [x] `conf/import-tmpl/` 其餘 battle、char、inter、log、login、map、packet、script、web 範本均為 0 位元組空檔，沒有可翻譯的註解或資料。
