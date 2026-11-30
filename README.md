@@ -2211,3 +2211,14 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 尚未執行成就資料庫 YAML 載入測試。
 
 **下一個接續位置：** `doc/captcha_db.txt`（83 行），接著處理其他資料庫結構文件。移植工作仍暫停。
+
+
+### 驗證碼資料庫文件翻譯完成（2026-12-01）
+
+- [x] `doc/captcha_db.txt` 已將葡萄牙文與英文重複內容整併為單一繁體中文說明。
+- [x] 保留 YAML 欄位 `Id`、`Filename`、`Answer`、`Bonus`、玩家變數 `@captcha_retries`、設定鍵 `macro_detection_retry` 及腳本範例語法。
+- [x] 重新讀回 47 行文件，確認自然語言說明與範例註解均已繁體中文化。
+- Commit：`d647da609f1b5d0ae4e4683575c3889a66484a32`
+- [ ] 尚未執行 captcha_db.yml 載入測試。
+
+**下一個接續位置：** `doc/ea_job_system.txt`、`doc/effect_list.md`、`doc/item_db.txt`、`doc/item_group.txt` 等混合語言文件。移植工作仍暫停。
