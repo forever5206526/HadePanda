@@ -115,3 +115,60 @@
 - fork 工作分支與 PR：尚未建立。
 - 原始 brHades `main` 推送／合併：未完成（目前權限唯讀）。
 - 專案最終驗收：未完成。
+
+
+## 第一輪原始碼／文件對照（2026-11-30）
+
+本輪只做「同名符號及文件條目」盤點。名稱未命中不能直接證明語意功能不存在；每個項目仍須追查底層流程與相近實作後，才能定義為缺少或不相容。
+
+### Pandas 管理指令
+
+- Pandas 文件共列出 7 個管理指令：`@recallmap`、`@title`、`@suspend`、`@afk`、`@aura`、`@reloadauradb`、`@reloadlaphinedb`。
+- 在 brHades `doc/atcommands.txt`、`conf/atcommands.yml`、`src/map/atcommand.cpp` 對這 7 個名稱做精確字串檢索，均未命中。
+- 初步判定：7 項皆列入待確認移植候選；需再確認 brHades 是否已有不同命名或等效流程。
+
+### Pandas 腳本指令
+
+- Pandas 文件抽取到 86 個指令名稱。
+- 與 brHades `doc/script_commands.txt` 以名稱做不區分大小寫的精確比對，初步重疊 6 項：`readparam`、`delitemidx`、`getiteminfo`、`getunitdata`、`setunitdata`、`unitexists`。
+- 其餘 80 項名稱未在 brHades 腳本文檔抽取結果中精確命中，應列入語意比對清單，不可直接判定全部缺少。
+- 代表性待確認項目包含：背包／倉庫索引操作、快捷鍵操作、租賃裝備時間、`script4each*`、`searcharray`、非同步 SQL、動態 bonus script 等。
+- 已檢視 brHades 的 `doc/script_commands.txt`、`src/map/script.cpp`、`src/map/script.hpp`；例如 `openbank`、`getinventorylist` 在 brHades 中存在，但不是本次 Pandas 文件中上述 86 個新指令的精確同名證據。
+
+### Pandas 地圖標記
+
+- Pandas 文件列出 24 個擴充標記；brHades `doc/mapflags.txt` 抽取到 70 個既有標記名稱，兩份文件本輪精確同名交集為 0。
+- Pandas 24 項全部先列為待語意比對候選：`mobinfo`、`noautoloot`、`notoken`、`nocapture`、`hideguildinfo`、`hidepartyinfo`、`nomail`、`mobdroprate`、`mvpdroprate`、`maxheal`、`maxaspd`、`maxdmg_skill`、`maxdmg_normal`、`nopet`、`nohomun`、`nomerc`、`noskill2`、`noaura`、`noslave`、`nobank`、`nouseitem`、`hidedamage`、`noattack`、`noattack2`。
+- 已檢視 brHades `src/map/map.cpp`、`src/map/map.hpp` 與 `src/map/script_constants.hpp` 的部分內容；尚未完成 mapflag parser、地圖狀態儲存與各系統檢查點的語意對照。
+
+### Pandas 事件標籤
+
+- Pandas 文件列出 47 個事件標籤，分為一般事件、Filter 與 Express 類型。
+- brHades 現有 `doc/script_commands.txt`、`src/map/script.cpp`、`src/map/script_constants.hpp` 尚未完成 47 個事件的逐項搜尋及觸發流程對照。
+- 本類功能必須先釐清事件的呼叫時機、同步／即時限制、參數注入、Filter 是否可阻擋原操作，以及遞迴／重入風險；不可只增加事件標籤常數。
+
+### Pandas 效果調整器
+
+- Pandas 文件列出 9 個效果調整器：`bNoFieldGemStone`、`bRebirthWithHeal`、`bAddSkillRange`、`bSkillNoRequire`、`bStatusAddDamage`、`bStatusAddDamageRate`、`bFinalAddRace`、`bFinalAddClass`、`bAbsorbDmgMaxHP`。
+- 在已檢視的 brHades `src/map/status.cpp`、`src/map/status.hpp` 中，上述名稱未精確命中；`bAbsorbDmgMaxHP` 在 `src/map/script_constants.hpp` 與 `src/map/pc.cpp` 有命中，代表此項存在同名符號或相關程式路徑，仍需追查其完整資料結構與傷害計算語意。
+- 其他 8 項列為待追查候選；不能因名稱未命中就宣稱功能不存在。
+
+## Visual Studio 工作流程初步稽核
+
+已讀取 brHades `.github/workflows/build_servers_msbuild.yml` 與 `brHades.sln`：
+
+- Solution 明確列出 `Debug|x64`、`Release|x64`，具備 x64 Debug／Release 解決方案組態。
+- 現有 MSBuild workflow 的矩陣只有 `windows-latest` 與 `PRE/RE`。
+- 現有 workflow 僅執行 Debug PRE 與 Debug RE 的 `msbuild ... -t:rebuild`；沒有 Release PRE／RE 步驟。
+- 現有 workflow 沒有 VS2019／VS2022／VS2026 三版本矩陣，也沒有明確固定每一版的 Visual Studio 安裝環境。
+- 因此現有 workflow 不符合本專案要求的 3 × 4 = 12 格驗收；目前實際通過數仍為 0/12。此為靜態檔案稽核，並非實際編譯結果。
+
+### 本輪讀取的 brHades 檔案
+
+`doc/atcommands.txt`、`conf/atcommands.yml`、`src/map/atcommand.cpp`、`doc/script_commands.txt`、`src/map/script.cpp`、`src/map/script.hpp`、`doc/mapflags.txt`、`src/map/map.cpp`、`src/map/map.hpp`、`src/map/script_constants.hpp`、`src/map/status.cpp`、`src/map/status.hpp`、`src/map/skill.cpp`、`src/map/pc.cpp`、`brHades.sln`、`.github/workflows/build_servers_msbuild.yml`。
+
+## 更新後的下一步
+
+1. 取得可寫入的 brHades fork 工作分支。原始 `AoShinRO/brHades` 目前權限回報為唯讀；現有 GitHub 工具連線沒有建立 fork 的動作，因此不能在原始庫直接建立工作分支或修改程式。
+2. 在取得 fork 寫入能力前，繼續完成事件標籤與地圖標記的底層語意盤點，並對 bonus 的 `bAbsorbDmgMaxHP` 追查實際執行路徑。
+3. 取得可寫入核心分支後，先提交可重現的 VS 三版本 × 四組態矩陣及 PowerShell 腳本，再開始第一批功能實作。
