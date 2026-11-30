@@ -2923,3 +2923,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] `map_msg.conf` 中仍保留正式職業名稱、技能／封包／設定識別名稱、指令語法及範例程式字串；這些內容需依客戶端正式繁中名稱表或程式定義判斷，不應全部作字面翻譯。
 - [ ] `conf/msg_conf/map_msg_chn.conf` 是另一份獨立的中文語系檔，仍需處理其中簡體字、繁體字混用及英文註解；不以主訊息檔已完成第一輪翻譯為由，宣稱該檔已完成。
 - [ ] `conf/msg_conf/char_msg.conf` 的職業名稱仍待對照正式客戶端繁中資料；`login_msg.conf` 已翻譯；`web_msg.conf` 無訊息項目。
+
+### 中文語系訊息檔統一繁體中文（2026-12-01）
+
+- [x] 核心 Fork `conf/msg_conf/map_msg_chn.conf`：以已完成第一輪繁體中文化的 `map_msg.conf` 為基準同步訊息內容，補齊原中文語系檔缺少的訊息編號，並保留中文語系專用匯入路徑 `conf/msg_conf/import/map_msg_chn_conf.txt`。
+- [x] 核心 Fork Commit：`f91551ef6003e0c71dff936fb051f289ae7c90ac`。
+- [x] 更新前比對訊息編號：原中文語系檔 1,064 個訊息 ID，主訊息檔 1,280 個訊息 ID；原中文語系檔沒有主檔以外的獨有訊息 ID，因此可用完整繁中主檔補齊，不會遺失獨有編號。
+- [ ] `conf/msg_conf/char_msg.conf` 仍有正式職業／活動名稱需要對照客戶端繁中名稱表；未經核對不任意翻譯。
+- [ ] 後續需讀回比對 `map_msg_chn.conf` 與 `map_msg.conf` 的訊息編號、匯入路徑及內容一致性。
