@@ -2620,6 +2620,16 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 
 
 
+
+
+### 戰鬥設定文件第一輪翻譯（2026-12-01）
+
+- [x] 已逐檔掃描 `conf/battle/` 及 `conf/battle_athena.conf` 的註解。
+- [x] 補齊 `battle.conf`、`client.conf`、`drops.conf`、`feature.conf`、`misc.conf`、`monster.conf`、`player.conf`、`skill.conf` 等檔案中可辨識的英文自然語言說明。
+- [x] 其他戰鬥設定檔的主要說明已是繁體中文；重新掃描後剩餘英文片段主要為公式、設定鍵、註解中的範例設定、列舉常數及官方技能／卡片名稱，保留原文以避免破壞設定或識別碼。
+- [x] `conf/charhelp.txt`、`conf/grf-files.txt`、`conf/groups.yml`、`conf/motd.txt` 已完成第一輪可翻譯文字整理。
+- [ ] `conf/atcommands.yml` 的遊戲內說明已翻譯多批常用指令，但仍需針對所有 Help 區塊逐項核對，特別是地圖、職業、技能名稱與少數未處理的自然語言文字。
+
 ### YAML 資料庫結構文件翻譯進度（2026-12-01）
 
 已在核心 Fork `main` 對 `doc/yaml/db/` 中 36 份結構說明檔進行第一輪繁體中文註解翻譯；剩餘 `license.yml` 僅含 GPL 法律授權文字，刻意保留原文。只修改註解文字，保留 YAML 欄位鍵、資料型別、常數、預設值、路徑及程式識別碼：
