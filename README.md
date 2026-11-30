@@ -1342,3 +1342,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 核心 Commit：[ee055971b817e4fac19493ca101da1efc7d2c7fc](https://github.com/forever5206526/brHades/commit/ee055971b817e4fac19493ca101da1efc7d2c7fc)
 - Commit 標題：修正 NPC 解析與重載訊息參數順序
 - 本批修正來源檔案座標、NPC 複製及 NPC 重載訊息中的佔位符順序，確保與實際函式傳入的參數一致。
+
+
+### 核心啟動錯誤訊息補齊（2026-11-30）
+
+- 核心檔案：[src/common/core.cpp](https://github.com/forever5206526/brHades/blob/main/src/common/core.cpp)
+- 核心 Commit：[fe5d64e88fe67ec6d1168ead8e2bae8743d4c7c5](https://github.com/forever5206526/brHades/commit/fe5d64e88fe67ec6d1168ead8e2bae8743d4c7c5)
+- Commit 標題：中文化核心重複啟動錯誤訊息
+- 將核心重複啟動的致命錯誤訊息改為繁體中文；核心啟動模組的主控台訊息已完成初步翻譯，仍待編譯與 Windows UTF-8 顯示驗證。
