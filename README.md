@@ -2970,3 +2970,9 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 
 - [x] 核心 Fork `conf/channels.conf`：補齊頻道結構參照註解。Commit：`2da9da6f061f962d464907861c24d17699bb5664`。
 - [x] 核心 Fork `conf/msg_conf/web_msg.conf`：翻譯 Web 伺服器訊息設定標頭。Commit：`8db6101ffe2759cdc8c1de20e33038f15e91cd4b`。
+
+### 分支狀態複查（2026-12-01）
+
+- [x] 正式進度庫 `forever5206526/HadePanda`：目前僅有 `main` 分支。
+- [ ] 核心 Fork `forever5206526/brHades`：目前仍有 `main` 以外的四個分支：`backup/pre-zh-history-rewrite-20261130`、`feature/npc-express-foundation-20261130`、`rewrite/historical-commits-zh`、`work/commit-message-zh-rewrite-20261130`。
+- [ ] 目前可用的 GitHub 連線工具提供分支讀取、建立及更新功能，但沒有刪除分支的操作；因此尚未刪除上述四個分支，也不會假稱核心 Fork 已達成 main-only。
