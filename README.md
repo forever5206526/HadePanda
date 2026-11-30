@@ -1375,3 +1375,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 核心 Commit：[7fbce99484e2431d89fbe5925420bbd5e8a1ad6d](https://github.com/forever5206526/brHades/commit/7fbce99484e2431d89fbe5925420bbd5e8a1ad6d)
 - Commit 標題：中文化登入伺服器初始化與連接埠錯誤
 - 補齊帳號引擎不存在、初始化失敗及連接埠繫結失敗等登入伺服器致命錯誤訊息。
+
+
+### 主控台訊息系統內部錯誤中文化（2026-11-30）
+
+- 核心檔案：[src/common/showmsg.cpp](https://github.com/forever5206526/brHades/blob/main/src/common/showmsg.cpp)
+- 核心 Commit：[c32061a59b26f327e02490c9e89474ad646470b0](https://github.com/forever5206526/brHades/commit/c32061a59b26f327e02490c9e89474ad646470b0)
+- Commit 標題：中文化主控台訊息系統內部錯誤
+- 已中文化動態訊息緩衝區提示、空白訊息輸入錯誤及無效訊息旗標錯誤；保留訊息系統函式名稱與參數。
