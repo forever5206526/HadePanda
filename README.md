@@ -2420,3 +2420,39 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 待有可用的分支刪除權限後，先保存未合併移植 PR 的提交 SHA 與差異，再依文件優先規則整理核心庫分支；不把未驗證移植內容混入 main。
 
 **下一個文件處理順序：** `doc/effect_list.md` → `doc/item_db.txt` → `doc/mob_db.txt` → `doc/skill_db.txt` → `doc/source_doc.txt` → `doc/packet_interserv.txt`。移植工作保持暫停。
+
+
+## 文件翻譯階段進度追加（2026-12-01）
+
+### 本輪完成
+- [x] `doc/item_db.txt`：移除重複的葡萄牙文／英文雙版本，保留完整欄位結構並統一為繁體中文；保留 YAML 欄位鍵、AegisName、職業識別碼、裝備位置與腳本欄位名稱。
+  - Commit：`faff2183c34d44baa48ae621736be32cd4137f78`
+  - 術語校正 Commit：`d508b42282c279a2ff36f5312b8b81ff3cf06b01`
+  - 讀回：412 行；掃描未發現葡萄牙文描述殘留。
+- [x] `doc/mob_db.txt`：以英文原始欄位版本為基準，刪除重複葡萄牙文區塊並翻譯為繁體中文；保留種族、屬性、群組、欄位鍵及數值識別碼。
+  - Commit：`a25152b17cf5da29c3512e13f4ccfda7cb44fe80`
+  - 欄位補正 Commit：`2814a7278485de59f6cd088a5c97cc1fa7c03026`
+  - 讀回：240 行。
+- [x] `doc/skill_db.txt`：翻譯技能資料庫欄位、技能類型、傷害旗標、施放條件、技能單位及狀態說明。
+  - Commit：`76446de32ad0fcbbd391e50f13ba8fa2cd4f686f`
+  - 讀回：934 行；自然語言說明已翻譯，保留技能鍵、列舉值、公式與 YAML 範例。
+- [ ] `doc/source_doc.txt`：已開始翻譯並將建置章節收斂為 Visual Studio 說明；仍需逐節檢查殘留英文及修正章節目錄標題。
+  - Commit：`50998043f9f64fcd9cb7017cc7c7d3807797aeef`
+  - 讀回：415 行，尚未列為完成。
+
+### 文件待辦更新
+- [ ] `doc/effect_list.md`：前段已是繁體中文，後段仍有英文效果說明，需逐項翻譯；保留 EF_* 識別碼。
+- [ ] `doc/source_doc.txt`：持續翻譯模組、資料表、變數及腳本 API 說明，確認全檔無自然語言英文殘留。
+- [ ] `doc/packet_interserv.txt`：3,069 行封包欄位及用途說明仍待分批翻譯；封包代碼、結構格式、欄位名稱及伺服器代碼不可翻譯。
+- [ ] `doc/script_commands.txt`：逐段檢查參數說明、自然語言及範例；不得更動腳本指令識別碼或語法。
+- [ ] 持續掃描其他 doc、conf、README 與專案說明文件，不以本清單視為完整清單。
+
+### 分支整理狀態（本次重新讀取 GitHub）
+- [x] `forever5206526/HadePanda`：目前僅有 `main`，沒有開啟中的 PR。
+- [ ] `forever5206526/brHades`：目前仍有 5 個分支：`main`、`backup/pre-zh-history-rewrite-20261130`、`feature/npc-express-foundation-20261130`、`rewrite/historical-commits-zh`、`work/commit-message-zh-rewrite-20261130`。
+- [x] 核心庫 PR #1 已合併。
+- [ ] 核心庫 PR #2（NPC Express 移植）仍開啟且為草稿；依使用者最新指示，移植後續暫停，不合併至 main。
+- [x] 比對確認：備份分支及 commit 訊息重寫分支與 main 無共同祖先；歷史重寫分支落後 main 53 筆；NPC Express 分支與 main 分歧（分支領先 15 筆、落後 53 筆）。
+- [ ] 目前可用的 GitHub 連線工具沒有分支刪除操作，且歷史重寫／備份分支並非可安全直接合併的快轉分支。因此本次不強行合併或重設 main，也不宣稱已完成核心庫只保留 main。待具備分支刪除權限後，保留必要提交資訊並刪除其餘分支；PR #2 暫存，待文件階段完成後再處理。
+
+**目前工作焦點：** 繼續完成所有文件翻譯與稽核；移植維持暫停。正式進度庫維持只保留 main。
