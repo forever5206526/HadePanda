@@ -2591,3 +2591,17 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - Pandas 功能移植：依使用者指示暫緩。
 - 分支整合：待比對四個非 main 分支後處理；最終目標只保留 `main`。
 - 建置驗收：尚未執行，本輪文件提交不代表編譯通過。
+
+
+### 文件稽核補充（2026-12-01）
+
+- [x] `doc/source_doc.txt`：修正原始碼文件中被錯譯的函式識別碼 `script_is字串`，還原為程式實際使用的 `script_isstring`；並修正同段落英文說明及參數型別描述。實際符號已對照 `src/map/script.hpp` 的巨集定義。
+- [x] `doc/map_server_generator.md`：移除 Linux／Makefile 建置操作說明，統一為 Visual Studio 2019／2022／2026 的 x64 建置說明，並指向實際專案檔 `src/map/map-server-generator.vcxproj`。
+- [x] `doc/atcommands.txt`：將氏族監聽指令參數 `<clan name>` 改為繁體中文 `<氏族名稱>`，保留指令本身。
+- [x] 已抽查 `doc/achievements.md`、`doc/effect_list.md`、`doc/packet_struct_notation.md`、`doc/item_db.txt`、`doc/mob_db.txt`、`doc/mob_item_ratio.txt`、`doc/mob_skill_db_powerskill.txt`、`doc/quest_variables.txt`、`doc/md5_hashcheck.txt`、`doc/map_cache.txt`、`doc/whisper_sys.txt`、`doc/woe_time_explanation.txt`，目前抽樣章節的自然語言說明大多已是繁體中文；仍需逐檔完整掃描，不能據此宣稱整個 doc/ 已驗收。
+- [ ] `conf/` 仍有大量設定檔、範例與訊息檔待逐檔檢查；多語言訊息檔需保留其語言用途，不可把英文模板或其他語言檔案盲目覆寫成中文。
+- [ ] `doc/script_commands.txt` 尚未完成全文葡萄牙文與語意錯譯稽核；目前抽樣未發現明確葡萄牙文句子，但仍需針對全文與程式符號交叉驗證。
+
+### 連線中斷的處理方式
+
+本次工作改採「逐檔讀取、逐檔修改、逐檔提交、README 記錄」的短批次方式；不再一次輸出數千行文件或同時處理大量完整檔案，以降低單次回覆過長造成等待、截斷或連線中斷的風險。這是工作流程上的緩解措施，不能保證排除平台或網路本身的中斷。
