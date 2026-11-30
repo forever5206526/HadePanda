@@ -1334,3 +1334,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - Commit 標題：中文化 NPC 解析與地圖警告訊息
 - 本批中文化 NPC 商店價格警告、來源檔案讀取／編碼／解析錯誤、腳本資料欄位截斷、NPC 複製、事件數量、NPC 重新載入，以及傳送點與區域 NPC／不可行走格衝突訊息。
 - 已保留 UTF-8 BOM、TAB、PRIuPTR 等技術標記；格式化參數仍需再做逐項核對。
+
+
+### NPC 訊息格式化參數第二次複核（2026-11-30）
+
+- 核心檔案：[src/map/npc.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/npc.cpp)
+- 核心 Commit：[ee055971b817e4fac19493ca101da1efc7d2c7fc](https://github.com/forever5206526/brHades/commit/ee055971b817e4fac19493ca101da1efc7d2c7fc)
+- Commit 標題：修正 NPC 解析與重載訊息參數順序
+- 本批修正來源檔案座標、NPC 複製及 NPC 重載訊息中的佔位符順序，確保與實際函式傳入的參數一致。
