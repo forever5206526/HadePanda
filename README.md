@@ -456,3 +456,46 @@ Pandas 文件實際列出 47 個標籤：
 ### 目前狀態與下一步
 
 本輪只完成工作分支建立與根目錄 README 品牌更新；尚未更動 Solution、Project、執行檔、啟動端或內部程式識別，亦未執行編譯。GitHub repository metadata rename 能力尚未由目前工具提供，需另以可用 GitHub 設定操作處理。下一步先完整盤點根目錄、Visual Studio 專案、啟動腳本、console title 及程式內品牌字串，再分批實施可驗證的更名。
+
+
+## 文件繁體中文化工作（2026-11-30）
+
+使用者要求：HadePanda 專案所有文件內容統一為繁體中文，移除其他自然語言版本。此規範適用於專案自行維護的 README、Markdown／文字說明、操作指引、GitHub Issue／Pull Request 範本及文件註解。
+
+### 本輪已完成（核心 Fork 分支）
+
+核心開發儲存庫：[forever5206526/brHades](https://github.com/forever5206526/brHades)，工作分支：`feature/hadepanda-full-rename`。
+
+已翻譯或重寫為繁體中文：
+- [x] 根目錄 `README.md`：HadePanda 專案說明與繁體中文規範。
+- [x] `.github/ISSUE_TEMPLATE/bug_report.yml`：錯誤回報表單文字。
+- [x] `.github/ISSUE_TEMPLATE/feature_request.yml`：功能建議表單文字。
+- [x] `.github/PULL_REQUEST_TEMPLATE.md`：Pull Request 範本。
+- [x] `.github/CONTRIBUTING.md`：貢獻指南（原文為葡萄牙文）。
+- [x] `.github/donation/README.md`：贊助說明（原文為葡萄牙文）。
+- [x] `CODE_OF_CONDUCT.md`：社群行為準則。
+- [x] `conf/readme.md`：設定檔匯入目錄說明。
+- [x] `db/readme.md`：資料庫匯入目錄說明。
+- [x] `doc/map_server_generator.md`：地圖伺服器產生工具說明。
+- [x] `doc/packet_struct_notation.md`：封包結構表示法。
+- [x] `doc/whisper_sys.txt`：NPC 密語系統說明。
+- [x] `doc/woe_time_explanation.txt`：城戰時間設定說明。
+
+### 語言處理原則
+
+- 專案自行維護的自然語言說明統一使用繁體中文（臺灣用語）。
+- 程式碼、NPC 腳本語法、指令名稱、設定鍵、資料庫欄位、封包欄位、API 符號及必要的英文識別碼不可翻譯，避免破壞執行與相容性。
+- 第三方授權原文、上游作者／版權資訊及外部協定規格保留原文，不得擅自刪除。
+- `conf/msg_conf/` 內多語系訊息檔是執行時資源，不是一般說明文件。移除前必須先完成語系載入、預設語系、訊息 ID 對應及 fallback 稽核；本輪未刪除，以免伺服器啟動或訊息顯示失效。
+- `doc/script_commands_en.txt` 等英文文件副本仍待確認引用關係及主文件內容，再決定整併或移除；目前不得宣稱其他語言檔案已全部清除。
+
+### 尚待處理
+
+- [ ] 根目錄及 `doc/` 其餘 Markdown／TXT 文件逐檔繁體中文化，保留所有指令語法、範例與參數。
+- [ ] 檢查 `conf/`、`db/` 的說明註解；只翻譯自然語言註解，不修改設定鍵、資料欄位及資料值。
+- [ ] 盤點 GitHub Actions YAML 中供使用者閱讀的名稱與說明；保留 workflow 語法、參數及 action 識別碼。
+- [ ] 盤點英文重複文件及多語系執行時資源，確認相依性後再整併／移除。
+- [ ] 全庫搜尋英文／葡萄牙文等自然語言殘留，逐項分類為「文件待翻譯」、「程式／協定識別不可翻譯」、「授權／上游原文保留」或「執行時語系資源待處理」。
+- [ ] 驗證 Markdown 連結、YAML 格式、設定範例及文件內部錨點。
+
+本輪只完成上列 13 份文件／範本的中文化；不代表全庫文件已完成，也未刪除任何語系執行資源。工作仍在更名分支，尚未合併至核心 Fork 的 `main`。
