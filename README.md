@@ -172,3 +172,49 @@
 1. 取得可寫入的 brHades fork 工作分支。原始 `AoShinRO/brHades` 目前權限回報為唯讀；現有 GitHub 工具連線沒有建立 fork 的動作，因此不能在原始庫直接建立工作分支或修改程式。
 2. 在取得 fork 寫入能力前，繼續完成事件標籤與地圖標記的底層語意盤點，並對 bonus 的 `bAbsorbDmgMaxHP` 追查實際執行路徑。
 3. 取得可寫入核心分支後，先提交可重現的 VS 三版本 × 四組態矩陣及 PowerShell 腳本，再開始第一批功能實作。
+
+
+## NPC Filter／Express 執行架構深入比對（2026-11-30）
+
+本輪已直接讀取 Pandas 與 brHades 的 `script.cpp`、`script.hpp`、`npc.cpp`、`npc.hpp`，確認 NPC Filter／Express 不是單純新增事件名稱即可完成。
+
+### Pandas 已有的核心機制
+
+1. `npc.hpp` 定義可選擇編譯的 Filter／Express 事件列舉，並在 `Pandas_ScriptEngine_Express` 條件下公開：
+   - `npc_event_is_express(enum npce_event)`
+   - `npc_event_is_filter(enum npce_event)`
+   - `npc_event_is_realtime(enum npce_event)`
+2. `npc.cpp` 實作三類事件分類。Filter 事件與 Express 事件分別由條件編譯清單組成；Realtime 判斷是 Express 或 Filter 的聯集。
+3. `npc_event_rightnow()` 驗證事件存在且屬於即時事件，暫存並設定玩家目前執行事件，注入 `@interrupt_npcid`，執行事件腳本後還原事件上下文。
+4. `script.hpp` 的腳本執行狀態包含目前函式名稱、可選的 `unlockcmd` 欄位；玩家工作資料另保存目前執行中的事件型別。
+5. `script.cpp::run_func()` 在即時／Filter 事件中執行內建腳本指令前，檢查禁止使用清單。清單包含對話、選單、輸入、倉庫、製作、睡眠、郵件、拍賣、進度條等可能與即時執行不相容的指令。違規會記錄警告、來源並終止該腳本狀態。
+6. `unlockcmd` 只能在 Realtime 事件中使用，明確解除該腳本狀態的內建指令限制。
+7. `processhalt` 只允許在事件腳本中使用，且事件名稱必須包含 `Filter`；其工作是設定指定 Filter 事件的中斷狀態。它不是一般事件的通用停止指令。
+
+### brHades 現況
+
+- brHades `src/map/npc.hpp` 未找到 `NPCF_*`、`npc_event_is_filter`、`npc_event_is_realtime` 等對應宣告。
+- brHades `src/map/npc.cpp` 未找到上述 Filter／Realtime 分類實作。
+- brHades `src/map/script.hpp` 未找到 Pandas 的 `workinevent`／`unlockcmd` 對應欄位。
+- brHades `src/map/script.cpp::run_func()` 有一般內建指令執行流程，但未找到 Pandas 在 Realtime 事件中執行指令前的 blocklist 檢查。
+- 對 Pandas 文件中的 47 個事件標籤名稱，在 brHades 已讀取的 `script.cpp`、`script_constants.hpp`、`npc.cpp`、`npc.hpp` 中做精確搜尋，本輪只找到 `OnSellItem` 一項；其餘 46 項需以底層觸發點及同義事件再確認。
+- 以上屬於已讀取檔案範圍內的結果，不等於已對 brHades 全部原始碼做完語意稽核。
+
+### 第一批 NPC Filter 架構實作順序（待在 fork 開發）
+
+1. 建立事件列舉及事件名稱映射，保持 brHades 原有事件編號穩定，新增值不得改變既有值。
+2. 建立 Filter／Express 分類 API 與條件編譯開關；預設開關策略需考慮是否保留功能可用性及編譯矩陣。
+3. 為玩家工作資料及 script_state 增加最小必要上下文，定義巢狀事件、重入、腳本中止、玩家離線及 NPC 卸載時的還原規則。
+4. 建立即時事件呼叫入口，使用 RAII 或等效保護確保事件上下文在所有退出路徑都能還原，並避免全域暫存狀態互相污染。
+5. 實作 Filter 的中斷旗標及 `processhalt`；只允許 Filter 使用，並定義預設中斷狀態。
+6. 在 `run_func()` 加入即時事件危險指令限制；blocklist 應以明確註冊／能力分類維護，並加入測試避免漏列或大小寫差異。
+7. 實作 `unlockcmd` 的明確授權與事件範圍限制；不得讓一般 NPC 腳本取得繞過能力。
+8. 先選少量低風險 Filter（例如識別、使用道具）驗證，再逐項擴大事件覆蓋範圍。
+9. 為每個事件測試正常通過、processhalt 阻擋、錯誤腳本、巢狀事件、NPC unload、角色登出及禁止指令等情境。
+
+### 尚未完成
+
+- [ ] 逐項核對 47 個事件的觸發點、傳入參數、回傳／中斷語意及生命週期。
+- [ ] 對照 Pandas 所有 Filter 與 Express 編譯開關和相關呼叫點。
+- [ ] 確認 brHades 事件引擎與 Pandas 來源版本的共同祖先差異，避免直接搬入不相容程式碼。
+- [ ] 在可寫入 fork 中實作並編譯；目前沒有核心庫寫入權限，尚未修改核心原始碼。
