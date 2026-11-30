@@ -1550,3 +1550,34 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 2. 繼續盤點登入、角色、地圖、網頁伺服器啟動器及其他工具的終端輸出與 HadePanda 品牌顯示名稱。
 3. 修正並擴充 Visual Studio 三版本 × 四組態的 12 格工作流程及本機 PowerShell 腳本。
 4. 依正式 README 既有規劃繼續 NPC Filter／Express、地圖標記、效果調整器及其他 Pandas 功能的底層語意比對與移植。
+
+
+## 共用工具啟動器繁體中文化（2026-11-30）
+
+### 核心 Fork 實際修改
+
+本批針對 `tools/serv.bat` 共用啟動流程及其呼叫端進行修改，直接提交至 `forever5206526/brHades` 的 `main`：
+
+- `tools/serv.bat`：加入 UTF-8 主控台字碼頁；將重新啟動模式、倒數提示、正常結束、異常終止、直接執行提醒及找不到執行檔等訊息改為繁體中文；同步翻譯批次檔內的維護註解，保留原有流程標籤、程序回傳值判斷、PING／CHOICE 呼叫及重啟邏輯。
+  - Commit：`49282fea3ee8d87679d03d8149f89ff6052a3547`
+- 四個伺服器啟動器顯示名稱：`charserv.bat`、`logserv.bat`、`mapserv.bat`、`webserv.bat` 分別改為角色伺服器、登入伺服器、地圖伺服器、網頁伺服器；執行檔名稱及 `%*` 參數轉送保持不變。
+  - 對應 Commit：`a5505818cebf0375beb28f4bbbf2716ed0448456`、`397aa4badbebcfc9168cf21cb40359e3759caa72`、`2a8b918033d92c6c2d14c077fe3e7f50ae219a39`、`8d15750a355b19bf95264942c38e785af58f151c`
+- 工具啟動器顯示名稱：`mapcache.bat`、`csv2yaml.bat`、`yaml2sql.bat`、`yamlupgrade.bat` 改為繁體中文顯示名稱；保留各工具執行檔及功能參數。
+  - 對應 Commit：`5def2f37747c3847500172324d3eeaa81b92036c`、`f868d8c07085943f5c08a5264229f4e20d2a2e96`、`26099a577ac5eb8e1ede0bd4c5707c3eefda3253`、`d68e8dca179f481053ba38a1fff64cbb488616fb`
+- 額外修正 `csv2yaml.bat` 的顯示名稱參數：改用單一 token `CSV轉YAML`，避免空白將顯示名稱拆成第三個參數而影響共用啟動器的 `restart_mode` 判斷。
+  - 修正 Commit：`ad22f737be73c294d9948d54515d71be9c1bce82`
+
+### GitHub 寫入後核對
+
+- [x] 重新讀取 `tools/serv.bat`，確認繁體中文訊息、UTF-8 設定及既有批次標籤仍存在。
+- [x] 重新讀取上述八個呼叫端批次檔，確認顯示名稱已更新，執行檔名稱未變。
+- [x] 確認所有顯示名稱均使用單一參數 token，避免與共用啟動器第三參數 `restart_mode` 衝突。
+- [x] 以 GitHub Actions API 查詢最近執行紀錄，當時回傳 `total_count: 0`；目前沒有可用的 Actions 執行結果可作為測試證據。
+- [ ] 尚未在 Windows 實際執行各批次檔；CHOICE、字碼頁、程序重啟及錯誤分支仍待實機測試。
+- [ ] 其他根目錄啟動器（例如 `athena-start`、`install.sh`）及工具目錄以外的終端輸出尚未完成盤點。
+
+### 最新接續位置
+
+1. 續查根目錄 `athena-start`、`install.sh`、`uninstall.sh` 及其他啟動／維護工具的使用者可見輸出，保留命令、路徑、參數及上游識別名稱。
+2. 回到 `doc/script_commands.txt`，以分段語意驗收方式核對參數說明、範例與實際註冊，不以英文詞彙掃描結果直接判定為翻譯錯誤。
+3. 所有本批修改僅屬啟動器顯示文字與註解中文化，未執行 Windows 測試、伺服器啟動或編譯；不得視為功能測試通過。
