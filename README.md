@@ -1490,3 +1490,42 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 本次掃描不會把英文技術識別碼、函式名稱、事件標籤、API 參數、C/C++ 型別或範例語法當成翻譯錯誤；例如 `char_id`、`account_id`、`OnClock` 等必須保留原樣。
 - 核心 Fork 的 GitHub 程式碼搜尋目前未提供可用索引結果，因此不能宣稱已完成整個儲存庫的 `brHades` 品牌字串盤點。核心 README 已以 HadePanda 作為專案名稱；其中指向 `AoShinRO/brHades` 的上游來源、Fork 路徑及「保留 brHades 原架構」屬來源識別資訊，不應誤改成不存在的網址或抹除來源。
 - 本輪沒有更動可執行腳本語法以外的程式碼，也未執行編譯；本手冊後續仍須進行逐段人工語意審查及腳本執行測試。
+
+
+## GitHub 實際狀態恢復與本輪修正（2026-11-30）
+
+### 恢復依據
+
+- 已重新讀取本 README（正式進度庫 `forever5206526/HadePanda` 的 `main`），並以核心 Fork `forever5206526/brHades` 的 `main` 實際檔案與 Commit 為準恢復工作。
+- 正式進度庫與核心 Fork 均只核對到 `main` 分支。
+- 核心 Fork 最新原有提交為「修正地圖標記指令的葡萄牙文參數」；正式進度庫最新原有提交為「記錄腳本手冊第二次殘留掃描」。
+- 本次重新檢查確認前一輪對話曾提及的三項修改當時並未反映在 GitHub：`obtertempos()` 仍在腳本手冊、`tools/runserver.bat` 輸出仍為英文、MSBuild workflow 名稱仍為英文。故以本節更正先前未經 GitHub 驗證的完成宣稱。
+
+### 本輪已實際提交核心 Fork main
+
+1. `doc/script_commands.txt`：移除第 3072 行錯誤的葡萄牙文識別碼 `obtertempos()` 及其重複說明區塊。原始碼實際註冊名稱為 `getitempos`，不應新增不存在的指令名稱。
+   - Commit：`238e56e8ad1a5d8b66f0f490c0aa1c3051c50073`
+2. `tools/runserver.bat`：將啟動、停止、狀態及重複啟動提示改為繁體中文，並加入 `chcp 65001 >nul` 以設定 UTF-8 主控台字碼頁；保留 start／stop／watch／status 參數、程序判斷、批次標籤及執行檔名稱。
+   - Commit：`916e913a54ec2802fd7cc428993baba415d4c16e`
+3. `.github/workflows/build_servers_msbuild.yml`：將 GitHub Actions 工作流程顯示名稱及兩個 Debug 建置步驟名稱改為繁體中文；沒有改動建置矩陣、MSBuild 命令或組態。
+   - Commit：`e64cac10538b009b48bf1ebb099a3f1bd1f3b627`
+
+### 本輪寫入後的檔案核對
+
+- `doc/script_commands.txt`：重新讀取後未再找到 `obtertempos`。
+- `tools/runserver.bat`：重新讀取後確認 UTF-8 字碼頁設定及繁體中文啟動提示存在。
+- MSBuild workflow：重新讀取後確認 Debug PRE 步驟名稱已為繁體中文。
+- 以上僅為 GitHub 檔案內容核對；尚未在 Windows 實際執行批次檔，也未執行 Actions 或編譯，因此不能視為執行／編譯通過。
+
+### 恢復後的未完成項目
+
+- [ ] `doc/script_commands.txt` 全檔逐段人工語意驗收（目前 10,886 行；需區分自然語言與不可翻譯的腳本識別碼、API、格式字串及範例）。
+- [ ] 全庫自有品牌暱稱盤點；GitHub 程式碼搜尋未提供可用全庫索引，不得以搜尋無結果判定沒有殘留。
+- [ ] 啟動器、其他批次檔、PowerShell、CMake／Visual Studio 專案及終端輸出完整盤點；本輪只處理 `tools/runserver.bat` 與 MSBuild workflow 顯示名稱。
+- [ ] MSBuild workflow 擴充為 VS2019／VS2022／VS2026 × Debug／Release × PRE／RE 共 12 格，並建立本機 PowerShell 腳本；目前實際建置驗收仍為 0/12。
+- [ ] 執行 Windows 批次檔測試、腳本執行測試及完整編譯驗證。
+- [ ] NPC Filter／Express、事件標籤、地圖標記、效果調整器及 Pandas 五類功能仍按既有章節逐項分析與實作；目前不能宣稱已移植。
+
+### 下一個工作批次
+
+繼續對 `doc/script_commands.txt` 進行逐段語意審查，優先核對自然語言殘留、重複／錯誤識別碼及參數說明與原始碼註冊是否一致；每批修改後先讀回核心檔案驗證，再更新本 README。終端輸出盤點擴大至登入、角色、地圖、網頁伺服器啟動器及其他自有工具。所有後續自有 Commit 標題與說明均使用繁體中文。
