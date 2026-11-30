@@ -2272,3 +2272,16 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 尚未執行 item_group.yml 載入及 SharedPool 實際抽選測試。
 
 **下一個接續位置：** `doc/effect_list.md`（視覺／音效常數表），以及 `doc/item_db.txt`。移植工作仍暫停。
+
+
+### 怪物與伺服器資料庫文件翻譯完成（2026-12-01）
+
+- [x] `doc/md5_hashcheck.txt`：整併葡萄牙文／英文重複內容，翻譯驗證說明與設定檔註解，保留 MD5 雜湊、設定鍵、群組 ID、工具名稱及 URL。
+  - Commit：`2bc2590980a2732a24187afc4bd2243c60ccd30e`
+- [x] `doc/mob_item_ratio.txt`：整併外語版本，翻譯掉落倍率規則、範例及注意事項，保留 YAML 欄位、怪物識別碼與設定鍵。
+  - Commit：`721eb455680364d167bf8b5af4b8501e78c01ff4`
+- [x] `doc/mob_skill_db_powerskill.txt`：整併外語版本，翻譯怪物強化技能說明與表格，保留技能常數、等級、倍率及設定路徑。
+  - Commit：`0cdaa4e0a9637b88871b1cf3bac21ef8195b99d1`
+- [ ] 上述三份文件尚未執行設定載入或遊戲內技能／掉落測試。
+
+**下一個接續位置：** `doc/mob_db_mode_list.txt`（367 行，包含模式位元、Aegis 類型與屬性對照）；再處理 `doc/effect_list.md`。移植工作仍暫停。
