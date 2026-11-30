@@ -1391,3 +1391,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 核心 Commit：[299cac7acc356d3bc586e7ff4cf3ebaff65e6791](https://github.com/forever5206526/brHades/commit/299cac7acc356d3bc586e7ff4cf3ebaff65e6791)
 - Commit 標題：中文化 NPC 顯示與隱藏錯誤狀態
 - 將 NPC 顯示／隱藏失敗訊息中的動態狀態值改為「顯示／隱藏」，避免終端訊息殘留英文。
+
+
+### 管理指令終端除錯訊息中文化（2026-11-30）
+
+- 核心檔案：[src/map/atcommand.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/atcommand.cpp)
+- 核心 Commit：[c73c4e67b6861dc93b9d8f3b91072f18a07d7d9b](https://github.com/forever5206526/brHades/commit/c73c4e67b6861dc93b9d8f3b91072f18a07d7d9b)
+- Commit 標題：中文化管理指令除錯訊息
+- 本批中文化怪物生成追蹤、dropall／stockall／autolootitem 無效物品及重複 ACMD_DEF 的除錯訊息，保留管理指令名稱與識別碼。
