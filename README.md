@@ -2379,3 +2379,44 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 尚未逐項對照 status_db.yml、status.cpp 與客戶端 EFST 定義驗證所有 val 參數語意；本階段完成的是文件翻譯，不代表狀態功能測試通過。
 
 **下一個接續位置：** `doc/effect_list.md`、`doc/item_db.txt`、`doc/mob_db.txt`、`doc/packet_client.txt` 等尚未完成翻譯的文件。移植工作仍暫停。
+
+
+## 文件優先階段進度（2026-12-01，連線恢復後核對）
+
+### 工作順序
+- [x] 確認目前階段先完成文件翻譯與語言稽核。
+- [x] Pandas 功能移植、NPC Filter／Express 後續實作與功能整合暫停；不得在文件階段擅自合併移植 PR。
+- [ ] 文件翻譯、術語核對、外語殘留掃描及 README 記錄完成後，才恢復移植工作。
+
+### 本輪已完成的文件
+- [x] `doc/map_cache.txt`：將葡萄牙文與重複英文版本整併為單一繁體中文文件；保留工具參數、路徑、格式欄位、端序及原始技術識別碼。
+  - Commit：`3dc16dcc8949f2e1933f98ca83759445e90849c7`
+  - 讀回：56 行。
+- [x] `doc/packet_client.txt`：翻譯文件標頭及封包用途說明，保留伺服器代碼 A／H／Z 與參照檔名。
+  - Commit：`3f816ede83b8d8f9856f5ea2c0876b4c6af8ebfd`
+  - 讀回：12 行。
+- [x] `doc/status_change.txt`：重新掃描 2,861 行；非空 desc／val 欄位中未發現整句英文或葡萄牙文說明，剩餘英文均為 ASPD、FLEE、WATK、MATK、CRIT、數值或識別碼等必要技術字串；並將 `tick/val4` 翻譯為「計時值／val4」。
+  - 本次補充 Commit：`a9a2f432fc2387afa92eb88eca6482b9ff5665bb`
+  - 仍需檢查空白 desc／val 欄位是否因原始碼定義而刻意留空，不可自行補造內容。
+
+### 文件稽核發現：仍待翻譯／校對
+- [ ] `doc/effect_list.md`：仍有大量葡萄牙文效果說明，約 977 行。
+- [ ] `doc/item_db.txt`：仍有葡萄牙文文件標頭與說明，約 707 行。
+- [ ] `doc/map_cache.txt`：本輪已完成翻譯。
+- [ ] `doc/mob_db.txt`：仍有葡萄牙文／英文混合標頭及說明，約 483 行。
+- [ ] `doc/packet_client.txt`：本輪已完成翻譯。
+- [ ] `doc/packet_interserv.txt`：仍有大量英文封包欄位說明，約 3,069 行。
+- [ ] `doc/skill_db.txt`：仍有英文欄位說明，約 934 行。
+- [ ] `doc/source_doc.txt`：仍有英文原始碼架構說明，約 433 行。
+- [ ] `doc/script_commands.txt`：仍需逐段檢查自然語言、參數語意、範例與識別碼，不能只依指令名稱比對。
+- [ ] 其餘文件需繼續掃描；上述清單不是全部未翻譯文件的最終清單。
+
+### 分支與合併核對
+- [x] 正式進度庫 `forever5206526/HadePanda` 目前只有 `main`，且沒有開啟中的 PR。
+- [x] 核心開發庫 `forever5206526/brHades` 目前實際存在分支：`backup/pre-zh-history-rewrite-20261130`、`feature/npc-express-foundation-20261130`、`main`、`rewrite/historical-commits-zh`、`work/commit-message-zh-rewrite-20261130`。
+- [x] 核心庫 PR #2（`feature/npc-express-foundation-20261130`）仍為開啟中的草稿 PR，內容屬於 NPC Express 移植；依目前工作順序暫不合併。
+- [x] 已確認歷史重寫分支與目前 main 落後／無共同祖先，不能直接合併。
+- [ ] 目前 GitHub 連線可讀取分支及 PR，但未提供刪除分支的動作；因此不能宣稱核心庫已完成「只保留 main」。正式進度庫則已符合只保留 main。
+- [ ] 待有可用的分支刪除權限後，先保存未合併移植 PR 的提交 SHA 與差異，再依文件優先規則整理核心庫分支；不把未驗證移植內容混入 main。
+
+**下一個文件處理順序：** `doc/effect_list.md` → `doc/item_db.txt` → `doc/mob_db.txt` → `doc/skill_db.txt` → `doc/source_doc.txt` → `doc/packet_interserv.txt`。移植工作保持暫停。
