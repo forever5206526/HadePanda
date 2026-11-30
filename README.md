@@ -218,3 +218,34 @@
 - [ ] 對照 Pandas 所有 Filter 與 Express 編譯開關和相關呼叫點。
 - [ ] 確認 brHades 事件引擎與 Pandas 來源版本的共同祖先差異，避免直接搬入不相容程式碼。
 - [ ] 在可寫入 fork 中實作並編譯；目前沒有核心庫寫入權限，尚未修改核心原始碼。
+
+
+## 地圖標記與效果調整器的底層架構差異（2026-11-30）
+
+### 地圖標記
+
+- Pandas `src/map/map.cpp` 在 `Pandas_Mapflags` 條件下建立 `mapflag_config`，以 `s_mapflag_item` 保存標記名稱、預設值處理規則、是否禁止透過管理指令開啟，以及每個參數的預設值／最小值／最大值／單位。
+- Pandas 另提供參數索引有效性檢查等 helper；擴充地圖標記不是只增加 `e_mapflag` 常數，還要納入配置、解析、參數驗證、地圖載入／儲存及實際功能檢查點。
+- brHades `src/map/map.cpp` 有既有 `map_getmapflag_by_name()`、`map_getmapflag_name()`、`map_getmapflag_sub()` 等標準地圖標記機制，但已檢視內容沒有 Pandas 的 `mapflag_config`／`Pandas_Mapflags` 結構。
+- brHades 的 mapflag 基礎 API 可以作為整合入口，但不能直接複製 Pandas map.cpp 片段；必須先確認兩邊 mapflag enum、參數表示方式、載入流程及既有地圖旗標的相容性。
+
+### 效果調整器
+
+- Pandas 的 9 個 bonus 由不同條件編譯開關控制，且需要跨 `map.hpp`、`script_constants.hpp`、`pc.hpp`、`pc.cpp`、`status.cpp`、`skill.cpp` 等檔案協作。
+- Pandas 玩家資料會保存不同 bonus 的專用資料，例如復活機率／HP／SP 比例、技能距離與免除施法需求清單、狀態傷害調整清單、依種族／類型分組的最終傷害調整，以及承傷觸發比例與傷害上限比例。
+- Pandas 在角色能力重算時清理／重建這些動態容器；技能距離變更還會刷新客戶端技能資訊。這些生命週期要求必須一併移植。
+- brHades 的 `pc.cpp` 已有標準 `SP_ABSORB_DMG_MAXHP` 與 `SP_ABSORB_DMG_MAXHP2`，並更新 `sd->bonus.absorb_dmg_maxhp`／`absorb_dmg_maxhp2`。這與 Pandas 文件中的三參數 `bonus2 bAbsorbDmgMaxHP,n,x` 並非可直接視為完全相同；應保留既有單參數 bonus 語意，再分析 Pandas 新增觸發門檻及承傷上限比例的擴充方式。
+- Pandas `pc.hpp` 為新 bonus 增加條件式玩家資料欄位及向量容器；這些容器必須配合角色重算、登出／初始化、裝備卸除及傷害計算的生命週期。
+- 初步移植依賴順序：先定義 bonus 常數與玩家資料結構，再實作 bonus 解析／合併與清理，最後接入復活、技能施放、傷害結算等實際執行點。
+
+### 管理指令的程式實作確認
+
+- Pandas `src/map/atcommand.cpp` 可找到 `@recallmap`、`@suspend`、`@afk`、`@aura`、`@reloadauradb`、`@reloadlaphinedb` 等實作，並以 `Pandas_AtCommand_*` 開關包覆。
+- brHades 已讀取的 `src/map/atcommand.cpp`、`doc/atcommands.txt`、`conf/atcommands.yml` 未找到這些同名項目；需在 fork 中補齊時同步檢查 atcommand 註冊、權限、訊息、設定及所依賴的 aura／suspend／Laphine 資料庫系統，不能只搬函式本體。
+- `@title` 需另追查角色稱號控制器及事件呼叫點，不能因文件列出就假定 brHades 的客戶端封包及角色資料已支援。
+
+## 本階段結論
+
+目前已取得足以建立第一批移植設計的架構差異證據，尤其是 NPC Filter／Express 的事件上下文與指令安全限制、Pandas 地圖標記參數配置層，以及 bonus 專用玩家資料與計算生命週期。
+
+但尚未建立 fork，也未修改 brHades 核心檔案。正式進度不得將本節的架構盤點誤標為移植完成或編譯通過。
