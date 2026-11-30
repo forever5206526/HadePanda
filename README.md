@@ -2993,3 +2993,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] `conf/battle/` 18 份戰鬥設定檔均已完成第一輪掃描；目前已處理 `misc.conf` 與 `monster.conf` 找到的自然語句，其他檔案的英文命中主要為技能名稱、欄位、正式術語或程式識別內容。
 - [ ] `conf/msg_conf/char_msg.conf` 職業／活動名稱仍需正式繁中名稱對照；不以猜測取代客戶端正式名稱。
 - [ ] `conf/` 目錄仍需做一次完整讀回與設定解析檢查；本輪翻譯尚未進行實際伺服器啟動測試。
+
+### 本輪讀回核對（2026-12-01）
+
+- [x] 核心 Fork `conf/msg_conf/map_msg.conf` 與 `conf/msg_conf/map_msg_chn.conf` 讀回比對一致；兩者僅檔頭名稱及最後的語系匯入路徑不同，訊息編號均為 1,280 個，內容一致。
+- [x] 核對 `conf/groups.yml`：所有已翻譯群組名稱及 `Inherit` 參照一致，群組 ID、權限鍵與指令鍵未變更。
+- [x] 核對 `conf/channels.conf`：頻道顯示別名已繁中化，頻道名稱、色彩鍵及類型常數保留。
+- [x] 核對 `conf/inter_server.yml`：預設倉庫顯示名稱為繁體中文，SQL 資料表仍使用原名稱。
+- [x] 核心 Fork `main` 目前 HEAD：`3658b5326b36b20c2e01c531b5ca793dc658a236`。
+- [ ] 尚未執行 YAML／設定檔解析、伺服器啟動或 Visual Studio 編譯測試；不可將本輪文字翻譯視為執行驗證完成。
