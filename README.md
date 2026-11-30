@@ -1205,3 +1205,13 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 修正 disguise／undisguise 範例註解、transform／active_transform 說明、婚姻章節標題、角色跟隨參數、setpcblock 參數及 macro_detector 的角色名稱參數。
 - 修正 PCBLOCK_IMMUNE、PCBLOCK_COMMANDS 說明文字，並持續將該區段葡萄牙文自然語言改為繁體中文。
 - 此批仍屬文件靜態校對，未執行伺服器腳本解析或遊戲內測試；其餘文件段落及全檔掃描仍待完成。
+
+
+### 腳本指令手冊第四批葡萄牙文清理（2026-11-30）
+
+- 核心檔案：[doc/script_commands.txt](https://github.com/forever5206526/brHades/blob/main/doc/script_commands.txt)
+- 核心 Commit：[8ffd39fa38d82b0275c5d723bb2325843417d399](https://github.com/forever5206526/brHades/commit/8ffd39fa38d82b0275c5d723bb2325843417d399)
+- Commit 標題：中文化 NPC 移動與任務範例說明
+- 本批翻譯 NPC 計時器範例、NPC 移動速度及停止旗標說明、單位資料範例、任務狀態說明與隊伍變更訊息。
+- 將 npcstop 旗標說明修正為位元遮罩語意，保留 USW_* 常數與位元 OR 語法；未改動可執行指令名稱。
+- 全檔葡萄牙文掃描仍會持續進行；本批不代表整份文件已完成。
