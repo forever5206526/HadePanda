@@ -1407,3 +1407,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 核心 Commit：[8da3ca0d93555eab10f3eeaf4691d44a3b0aa06a](https://github.com/forever5206526/brHades/commit/8da3ca0d93555eab10f3eeaf4691d44a3b0aa06a)
 - Commit 標題：中文化副本系統終端訊息
 - 本批中文化副本建立、擁有者資料、地圖建立、地圖 ID 查詢、副本進入及重新載入錯誤／狀態訊息；格式化參數順序仍須再複核。
+
+
+### 副本終端訊息參數順序複核（2026-11-30）
+
+- 核心檔案：[src/map/instance.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/instance.cpp)
+- 核心 Commit：[0f7e8c5c586788d8cd4043801ebeaec18463378d](https://github.com/forever5206526/brHades/commit/0f7e8c5c586788d8cd4043801ebeaec18463378d)
+- Commit 標題：校正副本終端訊息參數順序
+- 本批修正副本建立時角色／隊伍／公會／氏族 ID 與副本名稱，以及未知模式訊息的佔位符順序，確保對應原始參數。
