@@ -2622,12 +2622,13 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 
 ### YAML 資料庫結構文件翻譯進度（2026-12-01）
 
-已在核心 Fork `main` 對下列 31 份 `doc/yaml/db/` 結構說明檔進行第一輪繁體中文註解翻譯。只修改註解文字，保留 YAML 欄位鍵、資料型別、常數、預設值、路徑及程式識別碼：
+已在核心 Fork `main` 對 `doc/yaml/db/` 中 36 份結構說明檔進行第一輪繁體中文註解翻譯；剩餘 `license.yml` 僅含 GPL 法律授權文字，刻意保留原文。只修改註解文字，保留 YAML 欄位鍵、資料型別、常數、預設值、路徑及程式識別碼：
 
 - [x] `achievement_db.yml`、`attr_fix.yml`、`castle_db.yml`、`elemental_db.yml`、`enchantgrade.yml`、`instance_db.yml`、`item_db.yml`、`mob_db.yml`。
 - [x] `pet_db.yml`、`skill_db.yml`、`homunculus_db.yml`、`mercenary_db.yml`、`job_exp.yml`、`job_stats.yml`、`statpoint.yml`、`item_group_db.yml`。
 - [x] `abra_db.yml`、`item_cash.yml`、`item_combos.yml`、`item_randomopt_db.yml`、`item_randomopt_group.yml`、`job_basepoints.yml`、`level_penalty.yml`、`mob_avail.yml`。
 - [x] `mob_chat_db.yml`、`mob_item_ratio.yml`、`mob_summon.yml`、`spellbook_db.yml`、`magicmushroom_db.yml`、`guild_skill_tree.yml`、`exp_homun.yml`。
+- [x] `const.yml`、`create_arrow_db.yml`、`exp_guild.yml`、`quest_db.yml`、`skill_tree.yml`。
 
 注意：這是上述 31 份檔案的註解翻譯第一輪，不代表所有 YAML 範例資料或整個 `doc/yaml/` 已完成校對。法律授權文字（例如 GPL 條款）及來源網址保留原文，避免改動法律文字或來源資訊。
 
