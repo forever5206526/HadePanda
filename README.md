@@ -2976,3 +2976,10 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 正式進度庫 `forever5206526/HadePanda`：目前僅有 `main` 分支。
 - [ ] 核心 Fork `forever5206526/brHades`：目前仍有 `main` 以外的四個分支：`backup/pre-zh-history-rewrite-20261130`、`feature/npc-express-foundation-20261130`、`rewrite/historical-commits-zh`、`work/commit-message-zh-rewrite-20261130`。
 - [ ] 目前可用的 GitHub 連線工具提供分支讀取、建立及更新功能，但沒有刪除分支的操作；因此尚未刪除上述四個分支，也不會假稱核心 Fork 已達成 main-only。
+
+### 設定檔顯示名稱繁體中文化（2026-12-01）
+
+- [x] 核心 Fork `conf/groups.yml`：將玩家、超級玩家、支援人員、腳本管理員、活動管理員、執法人員及管理員群組名稱改為繁體中文，並同步更新所有 `Inherit` 參照；群組 ID、權限鍵及指令鍵不變。
+  - 群組名稱 Commit：`79e3ac1ee657e26cb655e7f39b04455542a350e2`；繼承參照修正 Commit：`291baa868a88a9fbb1cce00ef4b9ff5086bb5b7b`。
+- [x] 核心 Fork `conf/channels.conf`：將預設頻道顯示別名改為全域、支援、交易、同盟及地圖；頻道識別名稱與類型常數維持不變。Commit：`951febd00b1779d7f4c1768c7c4e4c8ef5f0cccd`。
+- [x] 核心 Fork `conf/inter_server.yml`：將預設儲存空間顯示名稱改為「倉庫」，不變更 SQL 資料表名稱。Commit：`84677bd51821d3ca808644c683260714935d8386`。
