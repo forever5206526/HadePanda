@@ -1687,3 +1687,31 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 1. 繼續盤點 `src/map/` 中的終端輸出，優先從伺服器啟動、設定載入、資料庫讀取、地圖載入及錯誤訊息著手。
 2. 之後再擴大至其他 `src/` 模組及 `conf/`、`db/` 工具輸出。
 3. 所有中文化修改仍未經 Visual Studio 建置矩陣或實際伺服器測試；VS 12 格驗收維持 0/12。
+
+
+## 地圖伺服器與 NPC 載入訊息中文化（2026-11-30）
+
+### 以核心 Fork 最新實際提交恢復進度
+
+重新讀取本 README 時，核心 Fork `forever5206526/brHades/main` 已經有四筆尚未記錄於本 README 的地圖／NPC 訊息中文化提交。已逐筆讀取 Commit 差異，並重新讀取兩個最新來源檔確認修改存在。
+
+- `src/map/map.cpp`：
+  - [`85c7905387d24f10d24d34eec4855a03b981d216`](https://github.com/forever5206526/brHades/commit/85c7905387d24f10d24d34eec4855a03b981d216)：中文化怪物生成數量、地圖快取／地圖載入進度、快取檔案開啟失敗、翻譯資料載入及檔案建立失敗訊息。
+  - [`7191776b9c1408a9cdb8ee52ea0e3eb33fa2fda8`](https://github.com/forever5206526/brHades/commit/7191776b9c1408a9cdb8ee52ea0e3eb33fa2fda8)：中文化怪物移除數量、地圖快取初始化錯誤、地圖資料庫與日誌資料庫連線／關閉訊息、地圖伺服器結束／關閉／就緒訊息及角色資料保存失敗訊息。
+- `src/map/npc.cpp`：
+  - [`17c8aa46fdaf7ab1d8a5a9e4ac2280f1052e79a3`](https://github.com/forever5206526/brHades/commit/17c8aa46fdaf7ab1d8a5a9e4ac2280f1052e79a3)：中文化 NPC 腳本載入開始訊息。
+  - [`1208fff9572b9b41cb86a778107eb164bcbf2c51`](https://github.com/forever5206526/brHades/commit/1208fff9572b9b41cb86a778107eb164bcbf2c51)：中文化全域事件執行結果、NPC 腳本檔案載入進度及 NPC 商店載入統計。
+
+### 最新檔案讀回結果
+
+- [x] `src/map/map.cpp` 已重新讀取，最新 Blob SHA：`68f1192031284466f0f0e922c84471c9c9b50084`，共 5,475 行；確認地圖載入、快取錯誤、資料庫連線／關閉及地圖伺服器就緒訊息均已保存。
+- [x] `src/map/npc.cpp` 已重新讀取，最新 Blob SHA：`b29838b0388599d08ae9c58a2c4c0477a2a64b4b`，共 6,381 行；確認 NPC 載入、事件執行結果及商店載入統計訊息均已保存。
+- [x] 四筆 Commit 的差異均只替換自然語言顯示字串；格式化參數、顏色控制碼、資料表名稱、函式及控制流程保留。
+- [ ] 尚未執行地圖伺服器 C++ 編譯、地圖快取讀取、NPC 腳本解析或遊戲內事件測試；目前只有 GitHub Commit 差異與檔案讀回驗證。
+
+### 最新接續位置
+
+1. 繼續檢查 `src/map/` 其餘檔案的 `ShowInfo`、`ShowNotice`、`ShowWarning`、`ShowError`、`ShowStatus`、`ShowFatalError` 及相關終端輸出，區分自然語言與技術識別碼後逐批中文化。
+2. 對 `src/map/map.cpp`、`src/map/npc.cpp` 做全檔 Portuguese／English 訊息盤點；本批只確認已提交的訊息，不代表兩個檔案所有輸出均已中文化。
+3. 之後再擴大至 `src/map/skill.cpp`、`src/map/status.cpp`、`src/map/pc.cpp` 等模組，優先處理啟動、資料載入、錯誤與狀態訊息。
+4. 每批核心 Fork 修改後立即同步本 README；沒有實際建置或執行證據時，不得標示編譯或功能測試通過。
