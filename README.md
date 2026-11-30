@@ -2745,3 +2745,15 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 複查 `conf/battle/player.conf`：一般說明已為繁體中文；保留 Renewal、Base Level、ASPD、DEF／MDEF、Zeny、技能識別符及資料欄位名稱。
 - [x] 已完成 `conf/map_athena.conf` 與 `conf/battle/monster.conf` 本輪已定位英文註解翻譯；設定鍵、數值、預設值及啟用狀態均未更動。
 - [ ] `conf/` 目錄其他子目錄與匯入設定仍待逐檔盤點；目前不可宣稱整個設定目錄已完成中文化。
+
+### conf/import 匯入設定註解翻譯（2026-12-01）
+
+- [x] 核心 Fork `conf/import/atcommands.yml`：翻譯管理指令資料庫的檔案用途、欄位及選填說明；保留 YAML 欄位名稱與資料結構。
+  - Commit：`b2386a23e15ba72f0816e8ec4401d16b58ee5c41`。
+- [x] 核心 Fork `conf/import/groups.yml`：翻譯玩家群組資料庫欄位說明，包含群組等級、指令、角色指令、權限及繼承規則。
+  - Commit：`e167d62845f1bfee94f86244063006cf5e96443e`。
+- [x] 核心 Fork `conf/import/inter_server.yml`：翻譯跨伺服器儲存資料庫欄位與 VIP 儲存空間使用說明；保留 `openstorage2`、SQL 資料表名稱及設定識別碼。
+  - Commit：`ebeab3c777a38e7a703b7bcd10c6df765a330377`。
+- [x] 盤點 `conf/import/`：其餘多份 `*_conf.txt` 為空白匯入範本（檔案大小為 0），沒有可翻譯內容，因此不新增文字、不改變空檔。
+- [ ] `conf/import-tmpl/` 尚未檢查；`conf/msg_conf/` 各語言訊息檔仍待逐檔分類及翻譯主語系文字。
+- [ ] `conf/battle/` 其他設定檔與 `conf/` 根目錄檔案仍須持續逐檔掃描；本批不代表整個設定目錄完成驗收。
