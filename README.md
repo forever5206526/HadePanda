@@ -2347,3 +2347,23 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 後續需逐項核對 val1～val4 語意，避免只翻譯文字而改變參數用途。
 
 **下一個接續位置：** `doc/status_change.txt` 的 `SC_CARTBOOST` 之後；繼續分批翻譯，移植工作保持暫停。
+
+
+### 狀態變更清單翻譯進度更新（2026-12-01）
+
+- [x] 第五批：SC_CLOSECONFINE 至 SC_INCFLEE。
+  - Commit：`d754d2834c46bda802ba170102338b3236b3c82d`
+- [x] 第六批：SC_INCFLEERATE 至 SC_GATLINGFEVER。
+  - Commit：`dc4d9372cfe756c0e3a377e7106a26513286dcd6`
+- [x] 第七批：SC_AVOID 至 SC_AUTOTRADE。
+  - Commit：`32cc1dae2930015ca3923a3bf2408dee910128ac`
+- [x] 第八批：SC_ARMOR_RESIST 至 SC_FOOD_INT_CASH。
+  - Commit：`c74906ff58ec13f49e445efd15a46a112311eaf1`
+- [x] 第九批：SC_FOOD_LUK_CASH、SC_FEAR、SC_BURNING。
+- [x] 曾發現一次區塊定位錯誤造成文件暫時縮短；已從前一筆有效 Commit 還原完整原文，再以完整狀態名稱行作為邊界重新套用翻譯。
+  - 修復 Commit：`86bc033523d8c1caa813da02ccdeb6c56547012c`
+  - 修復後讀回確認仍為 2,860 行，原始後續狀態條目均已恢復。
+- [ ] 尚有大量狀態說明及 val 欄位未翻譯。
+- [ ] 後續修改一律使用完整行首標記定位（例如 `\nSC_NAME\t(`），避免命中其他狀態說明中的識別碼引用。
+
+**下一個接續位置：** `doc/status_change.txt` 的 `SC_FREEZING`；繼續掃描所有尚未中文化的 desc／val 行。移植工作仍暫停。
