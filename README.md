@@ -2331,3 +2331,19 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 尚未逐項與 status.yml、status.cpp 的列舉及狀態行為交叉驗證。
 
 **下一個接續位置：** `doc/status_change.txt`（狀態清單與 val1／val2／val3 說明）。移植工作仍暫停。
+
+
+### 狀態變更清單翻譯進度（2026-12-01）
+
+- [x] 第一批：文件說明、SC_STONE 至 SC_GLORIA。
+  - Commit：`9244dfdbc871339a448a265fa60a5acd4a6238a1`
+- [x] 第二批：SC_AETERNA 至 SC_MAGICROD。
+  - Commit：`e0f2b1d278073e3be0375ce70ddbf962ebe239c0`
+- [x] 第三批：SC_SPELLBREAKER 至 SC_EDP。
+  - Commit：`1cee332946584bebe9fd990c538e9e519372dc46`
+- [x] 第四批：SC_TRUESIGHT、SC_WINDWALK、SC_MELTDOWN 的說明與 val 欄位；並將 Quagmire 說明中的技能專有名稱改回原始識別名稱。
+  - Commit：`4468501f43d7aa8e4984604e1fc206e77ea32751`
+- [ ] `doc/status_change.txt` 全檔共 2,860 行，目前仍有大量狀態說明尚未翻譯。
+- [ ] 後續需逐項核對 val1～val4 語意，避免只翻譯文字而改變參數用途。
+
+**下一個接續位置：** `doc/status_change.txt` 的 `SC_CARTBOOST` 之後；繼續分批翻譯，移植工作保持暫停。
