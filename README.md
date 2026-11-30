@@ -2535,6 +2535,19 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 將 Character 伺服器設定中的預設顯示名稱 `server_name` 從 `brHades` 改為 `HadePanda`；設定鍵、程式識別碼及上游來源網址均保留。
 - [x] 核對 `doc/atcommands.txt`、`doc/script_commands.txt`、`doc/mapflags.txt`、`doc/item_bonus.txt` 的主要章節內容已是繁體中文；本輪未對這些文件做不必要的重複改寫。
 
+
+
+### 分支差異比對（2026-12-01）
+
+| 分支 | 與 main 的差異 | 處理決策 |
+|---|---|---|
+| `feature/npc-express-foundation-20261130` | 領先 15、落後 143；有 12 個變更檔案 | 屬於移植工作，暫緩合併 |
+| `rewrite/historical-commits-zh` | 領先 0、落後 143 | 無新增提交；待確認後清除 |
+| `backup/pre-zh-history-rewrite-20261130` | 無共同祖先 | 保留待查，不直接合併／刪除 |
+| `work/commit-message-zh-rewrite-20261130` | 無共同祖先 | 保留待查，不直接合併／刪除 |
+
+分支刪除功能未出現在目前可用的 GitHub 工具權限中；此項明確列為工具權限阻礙，而非宣稱已完成。
+
 ### 本輪主要提交紀錄
 
 | 檔案 | Commit |
@@ -2564,9 +2577,13 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 ### 分支現況與限制
 
 - 正式進度庫 `forever5206526/HadePanda`：目前只查到 `main`。
-- 核心開發 Fork `forever5206526/brHades`：目前查到 `main` 以外仍有 `backup/pre-zh-history-rewrite-20261130`、`feature/npc-express-foundation-20261130`、`rewrite/historical-commits-zh`、`work/commit-message-zh-rewrite-20261130` 四個分支。
-- 目前可用的 GitHub 連線可讀取分支及更新檔案／分支指標，但未提供刪除分支的操作；因此尚未刪除上述四個分支，也未將其內容盲目合併至 `main`。必須先比對各分支與 `main` 的提交差異，確認沒有遺漏資料，再透過具備分支刪除權限的 GitHub 操作完成清理。
-- 目前未查到 HadePanda 儲存庫的開啟中 PR。核心 Fork 分支清理及合併狀態仍待處理。
+- 核心開發 Fork `forever5206526/brHades`：目前查到 `main` 以外仍有四個分支，尚未清除。
+- `feature/npc-express-foundation-20261130`：相對 `main` 領先 15 個提交、落後 143 個提交，狀態為分歧；變更涉及 NPC／腳本引擎與事件基礎架構，屬於功能移植範圍，依使用者指示暫不合併。
+- `rewrite/historical-commits-zh`：相對 `main` 落後 143 個提交、沒有領先提交；目前看起來沒有獨有提交，但仍須確認分支用途後再刪除。
+- `backup/pre-zh-history-rewrite-20261130` 與 `work/commit-message-zh-rewrite-20261130`：GitHub 比對回報與 `main` 沒有共同祖先，不能直接合併；在確認其備份／歷史資料已安全保存前，不應刪除。
+- 目前未查到 HadePanda 儲存庫的開啟中 PR。
+- 現有 GitHub 連線沒有提供刪除分支的操作，因此無法在本次連線中完成刪除；也不能以強制更新 ref 取代刪除，否則只會改動分支指向，並不會移除分支。
+- 因此目前採取安全策略：不合併移植分支、不刪除可能含唯一歷史資料的分支；待文件翻譯完成後，使用具備刪除分支權限的 GitHub 管理介面，完成最後清理，只保留 `main`。
 
 ### 階段狀態
 
