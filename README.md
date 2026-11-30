@@ -317,3 +317,44 @@ Pandas 文件實際列出 47 個標籤：
 目前已完成管理指令依賴、地圖標記配置層及九項 bonus 的主要程式路徑追查。尚未完成 47 個事件逐項觸發點、86 個腳本指令語意差異及 24 個地圖標記消費端的完整稽核。
 
 下一個可執行步驟：繼續對照 Pandas 47 個事件各自的觸發函式與 brHades 等效呼叫點，並完成腳本指令／地圖標記剩餘項目。核心實作仍以取得可寫入的 brHades fork 為前提。
+
+
+## 第三輪事件註冊／觸發點檢索（2026-11-30）
+
+本輪使用 GitHub 程式碼搜尋，分別在 PandasWS/Pandas 與 AoShinRO/brHades 預設分支查找代表性事件名稱及共用事件入口。
+
+### Pandas 事件系統證據
+
+- `npc_event_rightnow()` 的實作位於 `src/map/npc.cpp`，是即時 Filter／Express 執行入口之一。
+- 事件列舉及分類清單位於 `src/map/npc.hpp`、`src/map/npc.cpp`。
+- 各事件腳本名稱設定欄位位於 `src/map/script.hpp`，事件名稱到設定欄位的映射亦位於 `src/map/npc.cpp`。
+- 事件功能開關位於 `src/config/pandas.hpp`，以 `Pandas_NpcFilter_*` 及 `Pandas_NpcExpress_*` 控制。
+- `OnPCIdentifyFilter`、`OnPCUseItemFilter`、`OnPCGuildJoinFilter`、`OnPCProgressAbortExpress`、`OnPCStatCalcEvent`、`OnPCEnterMapExpress`、`OnPCAttackExpress` 均可在 Pandas 的事件文件及對應註冊／設定程式中找到。
+- Pandas changelog 顯示部分事件在後續版本調整過即時執行語意；移植時必須以目前 develop 程式碼為準，不能僅依事件文件名稱或舊版說明。
+
+### brHades 搜尋結果
+
+- 對上述代表性事件名稱及 `npc_event_rightnow` 在 `AoShinRO/brHades` 預設分支執行 GitHub 程式碼搜尋，沒有取得對應結果。
+- 這與前一輪檢視 `npc.hpp`、`npc.cpp`、`script.hpp` 未找到 Pandas Filter／Express 分類 API 的結果一致。
+- 搜尋無結果只能作為「目前預設分支未找到同名實作」的證據；不代表所有底層行為都不存在。後續仍須逐個檢查 brHades 的物品、技能、公會、隊伍、倉庫、地圖切換、傷害及角色能力計算流程，尋找可以安全插入事件的既有 hook。
+
+### 第一批事件實作風險排序
+
+1. 低風險候選：進圖 Express、能力計算 Express（仍須避免重入與重複計算）。
+2. 中風險候選：識別／使用道具 Filter、公會／隊伍 Filter（須確保中止發生在資料修改之前）。
+3. 高風險候選：攻擊／魅惑／擊殺／掉落 Express、倉庫／手推車 Filter（涉及傷害結算、交易一致性、物品複製及資料庫交易）。
+4. 每個 Filter 必須明確定義「事件觸發前／後」與中止時是否已產生副作用；Express 則須定義事件執行期間可修改哪些資料及哪些指令禁止使用。
+
+以上僅是風險排序，不代表已完成每個事件的觸發點稽核或實作。
+
+## 目前核心工作環境限制
+
+再次核對 GitHub 授權儲存庫清單，只有 `forever5206526/HadePanda` 可寫入；未發現 brHades fork。可用 GitHub 操作沒有建立 fork 的 API 動作。核心庫程式碼變更仍被寫入權限阻擋，不能在沒有 fork 的情況下宣稱已開始核心實作。
+
+## 下一個具體工作
+
+- [ ] 逐項整理 47 個事件的事件章節說明、觸發前後時機、可修改參數及中斷語意。
+- [ ] 對照 brHades 的對應底層操作流程，找出每個事件最安全的插入點。
+- [ ] 完成 86 個 Pandas 腳本指令的逐項語意差異表。
+- [ ] 完成 24 個 Pandas mapflag 的儲存、解析與執行端差異表。
+- [ ] 取得可寫入的 brHades fork 後，開始實際程式修改。
