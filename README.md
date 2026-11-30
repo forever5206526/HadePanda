@@ -2258,3 +2258,17 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 尚未驗證 mob_avail.yml 載入及外觀套用功能。
 
 **下一個接續位置：** `doc/item_group.txt` 與 `doc/effect_list.md`。移植工作仍暫停。
+
+
+### 道具群組資料庫文件翻譯完成（2026-12-01）
+
+- [x] `doc/item_group.txt` 已以較完整的英文原始版本為基準，整併並移除前段葡萄牙文舊版重複內容。
+- [x] 全文翻譯為繁體中文，保留正確 YAML 欄位鍵、腳本指令、IG_* 常數、AEGIS 道具名稱及資料庫路徑。
+- [x] 完整保留 Random、All、SharedPool 三種抽選演算法與 SharedPool 數量遞減／補滿流程。
+- [x] 校正必定取得 SubGroup 使用 `groupranditem` 時的等機率說明，並保留 Box 廣播範例中的識別字。
+- [x] 讀回核對 251 行文件。
+- 核心翻譯 Commit：`15069ad0b1d47e6f564cd545c8b77ed3029f3c5b`
+- 範例校正 Commit：`da4068810b3b8d92633b66087bd02bb3301bc384`
+- [ ] 尚未執行 item_group.yml 載入及 SharedPool 實際抽選測試。
+
+**下一個接續位置：** `doc/effect_list.md`（視覺／音效常數表），以及 `doc/item_db.txt`。移植工作仍暫停。
