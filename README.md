@@ -2965,3 +2965,8 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 本批 Commit：`37bd6deaf81b86a672fcc1b0a900b639c9be01c0`。
 - [x] 保留地圖識別碼、客戶端資源檔名稱、版本日期及正式技術名稱。
 - [ ] 尚有少數 kRO／Sakray 資源版本需求註解與英文資源名稱，需再掃描；不翻譯地圖 ID 或資源檔名。
+
+### 頻道與 Web 訊息標頭補譯（2026-12-01）
+
+- [x] 核心 Fork `conf/channels.conf`：補齊頻道結構參照註解。Commit：`2da9da6f061f962d464907861c24d17699bb5664`。
+- [x] 核心 Fork `conf/msg_conf/web_msg.conf`：翻譯 Web 伺服器訊息設定標頭。Commit：`8db6101ffe2759cdc8c1de20e33038f15e91cd4b`。
