@@ -1450,3 +1450,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 核心 Commit：[06f423e8861c02fd8bf158139cc19d0a4628a7ca](https://github.com/forever5206526/brHades/commit/06f423e8861c02fd8bf158139cc19d0a4628a7ca)
 - Commit 標題：修正技能訊息格式化參數順序
 - 本批修正單位配置、技能傷害資料及武器精煉除錯訊息中的參數順序，確保數值欄位與實際函式引數一致。
+
+
+### 物品資料庫終端訊息中文化（2026-11-30）
+
+- 核心檔案：[src/map/itemdb.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/itemdb.cpp)
+- 核心 Commit：[6d9bc1dc1ed41fa9b4dc9bc5c1764e663b6d59bd](https://github.com/forever5206526/brHades/commit/6d9bc1dc1ed41fa9b4dc9bc5c1764e663b6d59bd)
+- Commit 標題：中文化物品資料庫終端警告與錯誤訊息
+- 本批中文化物品類型欄位驗證、購買／販售價格、盾牌外觀、物品群組、item_db 查找、不可裝備清單、輪盤資料庫及 itemmoveinfo 產生訊息。
+- 此批訊息仍須核對格式化參數順序，尤其物品價格與輪盤等級欄位；完成複核後才可列為驗收。
