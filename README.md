@@ -249,3 +249,71 @@
 目前已取得足以建立第一批移植設計的架構差異證據，尤其是 NPC Filter／Express 的事件上下文與指令安全限制、Pandas 地圖標記參數配置層，以及 bonus 專用玩家資料與計算生命週期。
 
 但尚未建立 fork，也未修改 brHades 核心檔案。正式進度不得將本節的架構盤點誤標為移植完成或編譯通過。
+
+
+## 第二輪底層程式碼追查（2026-11-30）
+
+### 管理指令依賴確認
+
+本輪直接讀取 Pandas／brHades 的 `src/map/atcommand.cpp`：
+
+| Pandas 指令 | Pandas 實作確認 | 主要依賴／整合風險 | brHades 精確同名 |
+|---|---|---|---|
+| `@recallmap` | 有 | 地圖索引解析、地圖限制、跨地圖召喚與權限 | 未找到 |
+| `@title` | 有 | 客戶端封包版本、角色稱號事件與資料同步 | 未找到 |
+| `@suspend` | 有 | 離線暫停模式、角色狀態保存與重新登入流程 | 未找到 |
+| `@afk` | 有 | AFK 模式、頭飾自動裝備、狀態及地圖限制 | 未找到 |
+| `@aura` | 有 | Aura DB、光環效果套用與客戶端刷新 | 未找到 |
+| `@reloadauradb` | 有 | Aura DB 重載、在線角色效果重建與客戶端刷新 | 未找到 |
+| `@reloadlaphinedb` | 有 | Laphine synthesis／upgrade DB 重載 | 未找到 |
+
+此表僅確認 Pandas 函式存在及其直接依賴方向。是否移植仍須先檢查 brHades 是否已有可重用的相同子系統；缺少依賴時必須連同資料庫、設定、角色生命週期及封包流程一併設計，不能只搬管理指令。
+
+### 地圖標記 parser 架構確認
+
+- Pandas `map.cpp` 宣告 `std::unordered_map<e_mapflag, s_mapflag_item> mapflag_config`，並提供以配置定義標記參數、預設值及合法範圍的機制。
+- Pandas 另有 `map_getmapflag_param()`，先驗證地圖 ID、mapflag enum、參數索引，再回傳指定參數或預設值。
+- brHades 的 `map.cpp` 有標準 `map_getmapflag_by_name()`、`map_getmapflag_name()` 及 map data 的 mapflag 存取 API，但未找到上述 Pandas 配置表與參數 API。
+- 第一批地圖標記移植不可一次把 24 個標記全部加進 enum；應先定義可向後相容的參數儲存格式、mapflag 註冊資料、地圖設定解析與管理指令寫入限制，再逐個接入功能消費端。
+
+### 效果調整器實際程式路徑確認
+
+本輪讀取 Pandas `src/map/pc.cpp`、`src/map/status.cpp`、`src/map/skill.cpp`，確認以下路徑：
+
+| 效果調整器 | Pandas 實際程式路徑 | 核心依賴 |
+|---|---|---|
+| `bRebirthWithHeal` | `pc.cpp` 累加復活機率及 HP/SP 恢復比例；`status.cpp` 角色死亡時判定機率並復活 | 玩家 bonus 欄位、復活流程、可選 NoToken 地圖標記 |
+| `bAddSkillRange` | `pc.cpp` 建立技能距離 bonus；`skill.cpp` 查詢技能距離時套用並限制上限；能力重算時刷新客戶端技能資訊 | 玩家向量、技能距離 API、客戶端技能資訊封包 |
+| `bSkillNoRequire` | `pc.cpp` 建立技能免除需求旗標；`skill.cpp` 在技能 HP／SP／物品／施法需求檢查中套用 | 玩家向量、技能需求檢查流程、位元旗標 |
+| `bStatusAddDamage` | `pc.cpp` 建立狀態與攻擊條件規則；`skill.cpp` 在傷害計算時比對狀態及 BF 類型後加固定傷害 | 狀態類型、戰鬥旗標、傷害計算 |
+| `bStatusAddDamageRate` | `pc.cpp` 建立倍率規則；`skill.cpp` 傷害結算時計算總倍率 | 同上，另需倍率上限及整數溢位保護 |
+| `bFinalAddRace` | `pc.cpp` 建立依種族分類的規則；`skill.cpp` 最終傷害階段比對種族及 BF 類型 | 種族 enum、戰鬥旗標、最終傷害階段 |
+| `bFinalAddClass` | `pc.cpp` 建立依職業分類的規則；`skill.cpp` 最終傷害階段比對職業及 BF 類型 | 職業 enum、戰鬥旗標、最終傷害階段 |
+| `bAbsorbDmgMaxHP` | 文件定義為三參數 bonus；本輪已確認 brHades 只有既有單參數 `SP_ABSORB_DMG_MAXHP` 與 `SP_ABSORB_DMG_MAXHP2` 的一般 bonus 解析，Pandas 的額外參數及觸發門檻路徑仍需定位 | 承傷事件、HP 上限、觸發條件與傷害吸收順序 |
+| `bNoFieldGemStone` | `pc.cpp` 設定特殊狀態；`skill.cpp` 在技能消耗寶石需求處，僅對指定技能將寶石數量設為 0 | 玩家特殊狀態、技能物品需求檢查 |
+
+注意：`bAbsorbDmgMaxHP` 不可與 brHades 現有單參數同名 bonus 當作完全相同功能；移植時應保留原有語意並採用相容擴充方式。
+
+### 事件標籤清單與下一輪稽核分組
+
+Pandas 文件實際列出 47 個標籤：
+
+- 一般事件（7）：`OnSellItem`、`OnPCIdentifyEvent`、`OnPCInsertCardEvent`、`OnPCUseItemEvent`、`OnPCUseSkillEvent`、`OnPCKillMvpEvent`、`OnPCEquipEvent`、`OnPCUnequipEvent`（文件標籤共 8 個；原先 47 的統計需更正為 47 個唯一標籤，以原文件列項為準）。
+- Filter（28）：識別、聊天室、插卡、使用道具／技能、輪盤、查看裝備、裝備／卸下、稱號、Buff、OC 識別、復活代幣、公會、隊伍、丟棄道具、墓碑、倉庫、手推車及收藏等事件。
+- Express（11）：角色能力計算、進度中止、Buff 開始／結束、進圖、單位擊殺、怪物掉落、攻擊、魅惑、傭兵召喚／離開及對話等事件。
+
+文件抽取清單的實際列數為 47；上述一般事件項目數與總數分類在文件段落切分時仍需再核實，不能以此段括號計數作為最終統計。下一輪將直接按每個事件的文件章節、Pandas 觸發呼叫點及 brHades 等效流程建立逐項表格，並修正分類數字。
+
+## GitHub 寫入環境重新核對（2026-11-30）
+
+- 已確認目前授權 GitHub 帳號為 `forever5206526`。
+- 目前 GitHub 連線可列出的儲存庫只有 `forever5206526/HadePanda`，其權限為 admin／push。
+- 尚未找到 `forever5206526/brHades` 或其他可寫入的 brHades fork。
+- 可用 GitHub 工具清單沒有建立 Fork 的操作；原始 `AoShinRO/brHades` 仍為唯讀。因此目前無法安全地建立核心工作分支或修改核心程式碼。
+- 不會把 HadePanda 進度庫錯當成核心程式庫，也不會在該庫偽造一份 brHades 原始碼副本冒充 fork。
+
+## 更新後的執行位置
+
+目前已完成管理指令依賴、地圖標記配置層及九項 bonus 的主要程式路徑追查。尚未完成 47 個事件逐項觸發點、86 個腳本指令語意差異及 24 個地圖標記消費端的完整稽核。
+
+下一個可執行步驟：繼續對照 Pandas 47 個事件各自的觸發函式與 brHades 等效呼叫點，並完成腳本指令／地圖標記剩餘項目。核心實作仍以取得可寫入的 brHades fork 為前提。
