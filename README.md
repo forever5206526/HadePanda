@@ -2983,3 +2983,5 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
   - 群組名稱 Commit：`79e3ac1ee657e26cb655e7f39b04455542a350e2`；繼承參照修正 Commit：`291baa868a88a9fbb1cce00ef4b9ff5086bb5b7b`。
 - [x] 核心 Fork `conf/channels.conf`：將預設頻道顯示別名改為全域、支援、交易、同盟及地圖；頻道識別名稱與類型常數維持不變。Commit：`951febd00b1779d7f4c1768c7c4e4c8ef5f0cccd`。
 - [x] 核心 Fork `conf/inter_server.yml`：將預設儲存空間顯示名稱改為「倉庫」，不變更 SQL 資料表名稱。Commit：`84677bd51821d3ca808644c683260714935d8386`。
+
+- [x] 同步翻譯 `conf/import/inter_server.yml` 與 `conf/import-tmpl/inter_server.yml` 中的 VIP 儲存空間範例名稱，維持兩份範本一致。Commits：`2773538313a81d028460fb2f83615c9708c9b9ac`、`3658b5326b36b20c2e01c531b5ca793dc658a236`。
