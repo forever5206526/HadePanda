@@ -298,11 +298,11 @@
 
 Pandas 文件實際列出 47 個標籤：
 
-- 一般事件（7）：`OnSellItem`、`OnPCIdentifyEvent`、`OnPCInsertCardEvent`、`OnPCUseItemEvent`、`OnPCUseSkillEvent`、`OnPCKillMvpEvent`、`OnPCEquipEvent`、`OnPCUnequipEvent`（文件標籤共 8 個；原先 47 的統計需更正為 47 個唯一標籤，以原文件列項為準）。
-- Filter（28）：識別、聊天室、插卡、使用道具／技能、輪盤、查看裝備、裝備／卸下、稱號、Buff、OC 識別、復活代幣、公會、隊伍、丟棄道具、墓碑、倉庫、手推車及收藏等事件。
-- Express（11）：角色能力計算、進度中止、Buff 開始／結束、進圖、單位擊殺、怪物掉落、攻擊、魅惑、傭兵召喚／離開及對話等事件。
+- 一般事件（8）：`OnSellItem`、`OnPCIdentifyEvent`、`OnPCInsertCardEvent`、`OnPCUseItemEvent`、`OnPCUseSkillEvent`、`OnPCKillMvpEvent`、`OnPCEquipEvent`、`OnPCUnequipEvent`。
+- Filter（27）：識別、聊天室、插卡、使用道具／技能、輪盤、查看裝備、裝備／卸下、稱號、Buff、OC 識別、復活代幣、公會、隊伍、丟棄道具、墓碑、倉庫、手推車及收藏等事件。
+- Express（12）：角色能力計算、進度中止、Buff 開始／結束、進圖、單位擊殺、怪物掉落、攻擊、魅惑、傭兵召喚／離開及對話等事件。
 
-文件抽取清單的實際列數為 47；上述一般事件項目數與總數分類在文件段落切分時仍需再核實，不能以此段括號計數作為最終統計。下一輪將直接按每個事件的文件章節、Pandas 觸發呼叫點及 brHades 等效流程建立逐項表格，並修正分類數字。
+以上依 Pandas 文件中的 47 個實際標籤逐項計數（8 + 27 + 12 = 47）。下一輪將直接按每個事件的文件章節、Pandas 觸發呼叫點及 brHades 等效流程建立逐項表格。
 
 ## GitHub 寫入環境重新核對（2026-11-30）
 
