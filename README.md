@@ -1225,3 +1225,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 本批處理技能、效果、bonus、autobonus 說明中殘留的葡萄牙文，並將錯誤翻譯的商店搜尋範例修正為 searchstores 及正確的特殊地圖值 all。
 - 將搜尋物品範例的區域變數名稱由葡萄牙文 nome 改為 item_name，並同步修改所有引用；區域變數名稱本身雖可自訂，仍統一為清楚的技術命名。
 - 本批僅修正已辨識的字串與範例，尚未完成整份腳本手冊的程式解析驗證。
+
+
+### 腳本指令手冊第六批重複內容清理（2026-11-30）
+
+- 核心檔案：[doc/script_commands.txt](https://github.com/forever5206526/brHades/blob/main/doc/script_commands.txt)
+- 核心 Commit：[55807fb178454fee673a63271a7a9873f188dba8](https://github.com/forever5206526/brHades/commit/55807fb178454fee673a63271a7a9873f188dba8)
+- Commit 標題：清理腳本手冊重複翻譯與殘留文字
+- 本批針對 resetlvl 至 skill／addtoskill 區段清除連續重複的中文翻譯行，移除殘留葡萄牙文片語，並校正悟靈士職業名稱。
+- 本批屬文件清理，不等於腳本已通過解析器或執行測試；仍需繼續檢查全檔自然語言、範例及參數識別碼。
