@@ -2944,3 +2944,10 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `conf/import-tmpl/groups.yml`：同步繁體中文玩家群組、指令、權限及繼承欄位說明。Commit：`4936900beac3bc796e4a3f8b62b56cd7c68390ce`。
 - [x] 核心 Fork `conf/import-tmpl/inter_server.yml`：同步繁體中文跨伺服器儲存資料庫欄位說明。Commit：`e4b394b7768642871bf512ad64b5e0a62fb6b17a`。
 - [x] `conf/import-tmpl/` 其餘 battle、char、inter、log、login、map、packet、script、web 範本均為 0 位元組空檔，沒有可翻譯的註解或資料。
+
+### 地圖資料庫章節註解繁體中文化（2026-12-01）
+
+- [x] 核心 Fork `conf/maps_athena.conf`：翻譯 20 個章節標題，涵蓋神器任務、施瓦茲瓦德、賽道競技場、艾音布羅克／拉赫、朱佩羅斯、赫格爾、死神之塔、拍賣市場、阿盧納貝茲、維恩斯及無名島等地圖分類。
+- [x] 本批 Commit：`0585c809d59b189a4a85308bc74e223021b7d74b`。
+- [x] 保留地圖內部名稱、資源檔版本日期、地圖識別碼及原有地圖順序。
+- [ ] 其餘地圖分類註解仍需逐段掃描；客戶端資源檔名稱與地圖識別碼不翻譯。
