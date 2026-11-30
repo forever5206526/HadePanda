@@ -2757,3 +2757,20 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 盤點 `conf/import/`：其餘多份 `*_conf.txt` 為空白匯入範本（檔案大小為 0），沒有可翻譯內容，因此不新增文字、不改變空檔。
 - [ ] `conf/import-tmpl/` 尚未檢查；`conf/msg_conf/` 各語言訊息檔仍待逐檔分類及翻譯主語系文字。
 - [ ] `conf/battle/` 其他設定檔與 `conf/` 根目錄檔案仍須持續逐檔掃描；本批不代表整個設定目錄完成驗收。
+
+### conf 匯入及伺服器設定註解補譯（2026-12-01）
+
+- [x] 核心 Fork `conf/import/atcommands.yml`：翻譯管理指令資料庫欄位說明。Commit：`b2386a23e15ba72f0816e8ec4401d16b58ee5c41`。
+- [x] 核心 Fork `conf/import/groups.yml`：翻譯玩家群組、管理指令、角色指令、權限及繼承欄位說明。Commit：`e167d62845f1bfee94f86244063006cf5e96443e`。
+- [x] 核心 Fork `conf/import/inter_server.yml`：翻譯跨伺服器儲存資料庫欄位及 VIP 儲存空間註解。Commit：`ebeab3c777a38e7a703b7bcd10c6df765a330377`。
+- [x] 核心 Fork `conf/subnet_athena.conf`：翻譯子網路設定檔格式及比對規則。Commit：`1b441539ceaad61429d2344c14f4f912d65ae156`。
+- [x] 核心 Fork `conf/char_athena.conf`：翻譯角色建立、連線人數、起始位置／道具、角色名稱規則、刪除限制、PIN 碼、角色欄位移動、氏族及郵件保留期限等註解。Commit：`c2e33d7d79d70f91d7fde6b18aa12788b44e5160`。
+- [x] 核心 Fork `conf/inter_athena.conf`：翻譯資料庫資料表區段說明及資料表配置警告。Commit：`05df7b22474959ad40f8acfcb5c83deced25a39d`。
+- [x] 核心 Fork `conf/login_athena.conf`：翻譯 VIP 群組、帳號角色數量、限時帳號、IP 封鎖、DNS 黑名單、客戶端雜湊檢查及 Web 驗證權杖等註解。Commit：`0c55f661a3f8b92b53ad7fea9b8824621201542b`。
+- [x] 核心 Fork `conf/log_athena.conf`：翻譯記錄類型位元、道具篩選、聊天／餵食記錄及時間戳記格式說明。Commit：`847cfb8d8cdc44f442153ac16e2045a795329a78`。
+- [x] 核心 Fork `conf/battle/misc.conf`：翻譯郵件費用／限制的客戶端同步提醒、手續費選項及道具掉落格規則。Commit：`7bda23e3afbec9a42269799de1b9988952822080`。
+- [x] 核心 Fork `conf/battle/monster.conf`：翻譯怪物掉落 Zeny 及 WoE 守護者適用範圍註解，並清除一處混入英文的註解尾字。Commit：`14478615a40774cac57554efe29cf935895221bc`。
+- [ ] 上述檔案仍需逐檔讀回核對；本批只記錄已替換的英文自然語句，不代表 `conf/` 全目錄完成驗收。
+- [ ] `conf/log_athena.conf`、`conf/char_athena.conf` 仍可能有技術名稱、欄位名稱、正式產品名稱及未被本批替換的英文註解，後續需再掃描。
+- [ ] `conf/msg_conf/` 的多語言訊息檔仍需逐一辨識語言用途；不會把葡萄牙文、法文、德文等語言檔直接覆寫成繁體中文，以免破壞語系用途。
+- [ ] `conf/import-tmpl/` 及 `conf/battle/` 其他檔案仍待檢查。
