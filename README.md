@@ -1424,3 +1424,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - Commit 標題：中文化單位移動與計時器終端訊息
 - 本批中文化單位傳送失敗、不可行走目標格、技能計時器刪除錯誤、玩家移除地圖時的異常狀態追蹤及影痕效果上限警告。
 - 保留單位 ID、AID／CID、狀態欄位、呼叫位置及格式化參數。
+
+
+### 狀態系統終端訊息中文化（2026-11-30）
+
+- 核心檔案：[src/map/status.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/status.cpp)
+- 核心 Commit：[5ac89501a89340f1743882f41bcd5049b7a61f03](https://github.com/forever5206526/brHades/commit/5ac89501a89340f1743882f41bcd5049b7a61f03)
+- Commit 標題：中文化狀態系統終端錯誤與除錯訊息
+- 本批中文化外觀資料缺漏、狀態變更、SC_SPIRIT 技能 ID、狀態效果未實作、INFINITE_TICK 套裝 bonus、計時器空指標／不相符及無效狀態常數等訊息。
+- 保留 SC_*、INFINITE_TICK、NoWarning 與格式化參數；尚未執行編譯與遊戲內狀態測試。
