@@ -1459,3 +1459,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - Commit 標題：中文化物品資料庫終端警告與錯誤訊息
 - 本批中文化物品類型欄位驗證、購買／販售價格、盾牌外觀、物品群組、item_db 查找、不可裝備清單、輪盤資料庫及 itemmoveinfo 產生訊息。
 - 此批訊息仍須核對格式化參數順序，尤其物品價格與輪盤等級欄位；完成複核後才可列為驗收。
+
+
+### 物品資料庫訊息參數順序複核（2026-11-30）
+
+- 核心檔案：[src/map/itemdb.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/itemdb.cpp)
+- 核心 Commit：[d983cdf47a80e1f0dd031dac0360f5ad362d0802](https://github.com/forever5206526/brHades/commit/d983cdf47a80e1f0dd031dac0360f5ad362d0802)
+- Commit 標題：修正物品資料庫訊息參數順序
+- 本批校正物品購買／販售價格及輪盤物品 ID、數量、旗標訊息中的 %d／%u／%hu 對應順序。
