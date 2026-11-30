@@ -417,3 +417,42 @@ Pandas 文件實際列出 47 個標籤：
 - `nocapture` 先評估以既有 `MF_NOPETCAPTURE` 做別名／相容層，不重複實作捕捉邏輯。
 - `nopet` 必須獨立於 `nocapture`，不可混為同一功能。
 - 參數化標記（倍率、傷害上限、攻速上限等）應先完成 mapflag 參數儲存與驗證層，再接入實際功能計算。
+
+
+## HadePanda 全面更名工作（2026-11-30）
+
+使用者已明確確認三層全部改名：使用者可見品牌、開發專案／建置產物名稱、專案自有原始碼內部識別名稱。
+
+### 核心 Fork 與工作分支
+
+- 核心 Fork：[forever5206526/brHades](https://github.com/forever5206526/brHades)
+- 上游基底：[AoShinRO/brHades](https://github.com/AoShinRO/brHades)
+- 已核對 Fork 建立時與上游 main 同步，基準 HEAD：`cffe264644a32e059a505d744587c1e696c67ac0`。
+- 已建立工作分支：`feature/hadepanda-full-rename`。
+- 本輪更新 Fork README，將專案對外品牌改為 HadePanda，並明確記錄上游來源、相容性及保留授權聲明。
+- 本輪 README 提交尚未合併至 Fork main。
+
+### 更名範圍與安全邊界
+
+1. 使用者可見：README、啟動黑窗／伺服器標題、訊息、文件、安裝與建置說明。
+2. 開發專案：Visual Studio Solution／Project 顯示名稱與檔名、執行檔名稱、建置輸出及相關工作流程。
+3. 內部識別：專案自有命名空間、巨集、變數、設定識別及資源名稱；逐項檢查 ABI、設定相容性與外部依賴。
+
+不可盲目全域取代的保留項目：上游來源網址與作者／版權資訊、GPL 授權聲明、第三方程式庫識別、客戶端封包格式、SQL schema／既有資料、外部相容 API、既有設定鍵及會被外部腳本引用的符號。若要更改相容性識別，必須先提供轉接層及遷移方案。
+
+### 本輪實際變更
+
+- [x] 建立 `feature/hadepanda-full-rename` 分支。
+- [x] 更新 Fork 根目錄 `README.md` 為 HadePanda 品牌說明。
+- [ ] 更改 GitHub repository metadata 名稱（目前連線工具未提供 repository rename 動作）。
+- [ ] 更名 Visual Studio Solution／Project、執行檔及輸出路徑。
+- [ ] 更名啟動器／伺服器 console 標題與所有面向使用者的字串。
+- [ ] 盤點並安全更名專案自有內部識別名稱。
+- [ ] 更新 CI、PowerShell、安裝文件及所有路徑引用。
+- [ ] 執行靜態搜尋，確認剩餘 brHades 字串均有保留理由或待處理記錄。
+- [ ] 執行 VS2019／2022／2026 × Debug/Release × PRE/RE 共 12 格 x64 Clean/Rebuild。
+- [ ] 驗證後整合至 Fork main，並核對 commit。
+
+### 目前狀態與下一步
+
+本輪只完成工作分支建立與根目錄 README 品牌更新；尚未更動 Solution、Project、執行檔、啟動端或內部程式識別，亦未執行編譯。GitHub repository metadata rename 能力尚未由目前工具提供，需另以可用 GitHub 設定操作處理。下一步先完整盤點根目錄、Visual Studio 專案、啟動腳本、console title 及程式內品牌字串，再分批實施可驗證的更名。
