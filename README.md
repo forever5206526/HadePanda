@@ -2222,3 +2222,15 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 尚未執行 captcha_db.yml 載入測試。
 
 **下一個接續位置：** `doc/ea_job_system.txt`、`doc/effect_list.md`、`doc/item_db.txt`、`doc/item_group.txt` 等混合語言文件。移植工作仍暫停。
+
+
+### eAthena 職業系統文件翻譯完成（2026-12-01）
+
+- [x] `doc/ea_job_system.txt` 已整合原始葡萄牙文與英文兩份內容，統一翻譯為繁體中文。
+- [x] 保留 EAJ／EAJL 常數、位元運算、腳本指令 `eaclass()`／`roclass()`、範例程式碼及職業樹對照。
+- [x] 已讀回核對 225 行文件，並校正 EAJ_THIRDMASK 範例的原始變數及 Novice 中文名稱。
+- 核心翻譯 Commit：`a7a5b6e823f7d99b62eeb9d7229a3bcca2ad2ec1`
+- 術語與範例校正 Commit：`3714e67fb278f6c84ae65e3eeda81c2ccdfe4f90`
+- [ ] 尚未執行 eaclass／roclass 腳本範例測試。
+
+**下一個接續位置：** `doc/effect_list.md`（977 行，葡萄牙文前言與英文效果說明混合），再處理其他文件。移植工作仍暫停。
