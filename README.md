@@ -3027,3 +3027,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `doc/effect_list.md`：翻譯 10 筆迴旋刀刃效果的旋轉次數補充說明，保留效果 ID 與常數名稱。Commit：`c4d77aff5f075ad2006037d5e31febf557b278a5`。
 - [x] 複查 `doc/` 目錄多份說明檔：`achievements.md`、`achievements.txt`、`captcha_db.txt`、`ea_job_system.txt`、`map_server_generator.md`、`mob_avail.txt`、`mob_db_mode_list.txt`、`mob_item_ratio.txt`、`permissions.txt`、`quest_variables.txt`、`status.txt`、`source_doc.txt`、`skill_db.txt`、`status_change.txt` 等未發現純英文自然語句段落；保留程式識別碼、技能名稱、欄位及封包格式。
 - [ ] `doc/packet_interserv.txt` 其餘英文命中仍需再分辨欄位識別碼與自然語句；封包結構本身不翻譯。
+
+### 道具資料文件葡萄牙文殘留修正（2026-12-01）
+
+- [x] 核心 Fork `doc/item_db.txt`：移除 Shadow 裝備說明中殘留的葡萄牙文 `Sombria`、`Sombrios`、`Brinco`、`Pingente`，改為繁體中文影子裝備名稱及部位說明。
+- [x] 同步翻譯武器類型說明中的 Katar、Rifle、Huuma Shuriken，保留資料庫列舉鍵不變。
+- [x] 本批 Commit：`f7d8d601f4d823b278ce02c9e51ab1bbf3af19bf`。
+- [x] 複查 `doc/script_commands.txt`：未找到葡萄牙文重音字元殘留；英文命中主要是腳本語法、函式、識別碼及範例字串。
+- [ ] 尚未完成整個儲存庫所有檔案的葡萄牙文掃描；目前結論僅限本輪已檢查的文件。
