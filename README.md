@@ -957,3 +957,32 @@ Pandas 文件實際列出 47 個標籤：
 - [ ] 核對本輪修改過的腳本範例，修正仍存在的語法或變數錯誤。
 - [ ] 完成 `doc/script_commands.txt` 驗收後，再依 README 排程處理 `doc/atcommands.txt`。
 
+
+
+## 最新操作紀錄：腳本指令手冊殘留翻譯與識別碼補正（2026-11-30）
+
+本輪依核心 Fork `forever5206526/brHades` 的 `main` 實際檔案繼續驗收 `doc/script_commands.txt`。確認前一階段雖已處理至檔案結尾，仍有大量葡萄牙文參數、範例文字及被誤翻譯的可執行識別碼，因此不能將全文標記為完成。
+
+### 本輪直接提交至核心 Fork main
+
+- [x] `45407c9a2b274e9029ef43e86938d34c2317c00b`：翻譯物品指令參數並修正腳本範例。
+- [x] `901f9796929f639b834ac704db1c962c303ee0db`：修正物品群組與物品技能文件識別碼。
+- [x] `a66f22bf8ac973776ab93ca9625118e662d0a54a`：翻譯製作與裝備管理指令說明。
+
+### 已處理範圍
+
+- [x] 翻譯物品建立、綁定、租賃、地圖掉落、搜尋、刪除、數量查詢及租賃物品查詢等參數。
+- [x] 修正範例中被翻譯破壞的 `getnameditem`、`getinventorylist`、`searchitem`、`getmapxy`、`for`、`input` 等腳本識別碼。
+- [x] 修正物品群組及綁定物品範例中的 `countbound`、`groupranditem`、`getrandgroupitem`、`getgroupitem` 等識別碼與參數。
+- [x] 恢復物品技能範例中的資料庫 YAML 欄位名稱及布林值（例如 `Id`、`AegisName`、`Type`、`Flags`、`Script`、`true`），避免將設定語法翻譯成無效內容。
+- [x] 翻譯製作、料理、符文、裝備修復、精煉、卸裝、清空物品欄及裝備指令說明。
+- [x] 依核心 `src/map/script.cpp` 核對並恢復 `repair`、`repairall`、`clearitem`、`equip`、`autoequip`、`enable_items`、`disable_items` 等實際指令名稱。
+
+### 尚未完成
+
+- [ ] `doc/script_commands.txt` 仍有其他章節殘留葡萄牙文及被誤翻譯的指令名稱，必須繼續逐段掃描與修正。
+- [ ] 本輪只完成上述區段，尚未完成全檔識別碼、參數簽名、範例語法及語言殘留驗收。
+- [ ] 完成腳本手冊全檔校對後，再完整校對 `doc/atcommands.txt`。
+- [ ] Visual Studio 12 格 x64 Clean + Rebuild 仍未執行；目前仍為 0/12。
+
+本輪所有程式文件修改均直接提交至核心 Fork 的 `main`，未建立其他分支。文件翻譯及識別碼修正不代表 Pandas 功能已移植或編譯測試通過。
