@@ -1358,3 +1358,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 核心 Commit：[f93504856963fd87f967437fbba5f4168c9ee527](https://github.com/forever5206526/brHades/commit/f93504856963fd87f967437fbba5f4168c9ee527)
 - Commit 標題：補齊地圖伺服器致命錯誤與語系訊息中文化
 - 補齊地圖伺服器地圖載入狀態、當機時角色儲存警告、跨伺服器設定檔說明，以及訊息語系查找／備援語系提示。
+
+
+### 角色伺服器終端訊息格式校驗與致命錯誤補齊（2026-11-30）
+
+- 核心檔案：[src/char/char.cpp](https://github.com/forever5206526/brHades/blob/main/src/char/char.cpp)
+- 核心 Commit：[9cf193b5cc15d9a6ae0b303b2c3cee97742e2157](https://github.com/forever5206526/brHades/commit/9cf193b5cc15d9a6ae0b303b2c3cee97742e2157)
+- Commit 標題：修正角色伺服器訊息參數並補齊錯誤中文化
+- 修正角色載入資料摘要、性別代碼、無效技能／快捷鍵、設定解析參數不足及資料表缺失等訊息的繁體中文敘述。
+- 依實際參數順序修正性別、技能、快捷鍵及資料表載入訊息的格式化佔位符，避免輸出欄位錯置；補上角色伺服器連接埠繫結錯誤中文化。
