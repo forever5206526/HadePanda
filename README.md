@@ -1253,3 +1253,13 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 已將核心啟動階段的 SVN／Git 版本資訊、Windows 主控台事件、檔案大小限制、SVN 讀取錯誤、管理員／root 權限警告及工作目錄錯誤訊息改為繁體中文。
 - Windows 啟動時加入 SetConsoleOutputCP(CP_UTF8) 與 SetConsoleCP(CP_UTF8)，讓主控台以 UTF-8 顯示及讀取文字；尚未在 Windows 各 Visual Studio 組態實際編譯驗證，需納入後續 12 格建置。
 - 此批僅處理 src/common/core.cpp；其他伺服器模組的終端機訊息尚未完成盤點與中文化。
+
+
+### 終端機繁體中文化第二批：地圖伺服器（2026-11-30）
+
+- 核心檔案：[src/map/map.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/map.cpp)
+- 核心 Commit：[cf55a6183718c4560f967045eb890d409b199247](https://github.com/forever5206526/brHades/commit/cf55a6183718c4560f967045eb890d409b199247)
+- Commit 標題：中文化地圖伺服器終端訊息與主控台說明
+- 本批將地圖區塊／物件錯誤、地圖載入與移除、副本地圖、地圖快取、主控台指令說明、資料庫連線、mapflag 衝突、啟動參數說明、IP 偵測、資料庫讀取時間及 PK 模式等終端訊息改為繁體中文。
+- 保留函式名稱、mapflag 名稱、命令列參數、格式化佔位符及控制台色彩標記；此批尚未執行編譯或實際終端輸出驗證。
+- 尚未完成其他模組（角色、登入、NPC、管理指令等）的終端訊息盤點與中文化。
