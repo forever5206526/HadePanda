@@ -2246,3 +2246,15 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 尚未驗證文件範例與實際成就資料庫載入流程。
 
 **下一個接續位置：** `doc/effect_list.md` 的效果名稱與說明表格。移植工作仍暫停。
+
+
+### 怪物外觀資料庫文件翻譯完成（2026-12-01）
+
+- [x] `doc/mob_avail.txt` 已整併葡萄牙文與英文重複版本，統一為繁體中文。
+- [x] 修正原葡萄牙文版本將 YAML 欄位名稱翻譯掉的問題；保留正確欄位鍵 `Mob`、`Sprite`、`Sex`、`HairStyle`、`HairColor`、`ClothColor`、`Weapon`、`Shield`、`HeadTop`、`HeadMid`、`HeadLow`、`PetEquip`、`Options`。
+- [x] 保留性別值與外觀選項常數、AEGIS 名稱、NPC／怪物識別碼及設定路徑。
+- [x] 重新讀回 109 行文件。
+- Commit：`36ea69566414ae4bc91e5b0c22231478f13ff891`
+- [ ] 尚未驗證 mob_avail.yml 載入及外觀套用功能。
+
+**下一個接續位置：** `doc/item_group.txt` 與 `doc/effect_list.md`。移植工作仍暫停。
