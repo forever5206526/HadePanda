@@ -1325,3 +1325,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 核心 Commit：[562e682105036b683db09d4ad200a1129a93b459](https://github.com/forever5206526/brHades/commit/562e682105036b683db09d4ad200a1129a93b459)
 - Commit 標題：修正 NPC 怪物訊息參數順序
 - 本批將怪物延遲、體型、AI、等級及 X／Y 生成範圍訊息的中文敘述調整為符合原始格式化參數順序，避免 %u、%hd、%d 對應錯誤欄位。
+
+
+### NPC 終端訊息中文化第三批：來源檔案解析與傳送點警告（2026-11-30）
+
+- 核心檔案：[src/map/npc.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/npc.cpp)
+- 核心 Commit：[84535b0560d97f5222d405f8d2de1592ffaa09f3](https://github.com/forever5206526/brHades/commit/84535b0560d97f5222d405f8d2de1592ffaa09f3)
+- Commit 標題：中文化 NPC 解析與地圖警告訊息
+- 本批中文化 NPC 商店價格警告、來源檔案讀取／編碼／解析錯誤、腳本資料欄位截斷、NPC 複製、事件數量、NPC 重新載入，以及傳送點與區域 NPC／不可行走格衝突訊息。
+- 已保留 UTF-8 BOM、TAB、PRIuPTR 等技術標記；格式化參數仍需再做逐項核對。
