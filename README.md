@@ -2786,3 +2786,13 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] `conf/msg_conf/map_msg.conf` 的大量玩家可見訊息、`char_msg.conf` 職業名稱及 `map_msg_chn.conf` 混合語系內容仍待處理。
 - [ ] `conf/import-tmpl/` 已盤點出管理指令、戰鬥、角色、群組、跨伺服器、記錄、登入、地圖、封包、腳本及 Web 匯入範本，尚未逐檔檢查註解。
 - [ ] `conf/` 根目錄的伺服器設定檔仍需複查是否有殘留英文註解；本輪只完成已明確定位的內容。
+
+### 伺服器設定檔殘留標題複查（2026-12-01）
+
+- [x] 再次掃描 `conf/char_athena.conf`、`conf/log_athena.conf`、`conf/login_athena.conf`、`conf/inter_athena.conf`、`conf/subnet_athena.conf` 及 `conf/packet_athena.conf`。
+- [x] 將角色伺服器的 `Addon system` 區段標題翻譯為繁體中文。Commit：`4a84da1e97190fc4d153d9f49d72505882ec1604`。
+- [x] 將記錄伺服器的 `LOGGING FILTERS` 標題翻譯為繁體中文。Commit：`b111e866e5cd408906e9009013a9b12b9286f413`。
+- [x] 將封包設定中的 `Maximum Supported Connections` 註解翻譯為繁體中文。Commit：`616a2b805b181efd49a639c77aa2ccd7981be45a`。
+- [x] 複查後剩餘英文命中多為客戶端差異修補的正式名稱、DNS 網域、程式識別碼、設定鍵或協定術語，保留原文。
+- [ ] `conf/msg_conf/map_msg.conf` 大量玩家可見訊息尚未翻譯；`map_msg_chn.conf` 仍有簡體／繁體混用及英文註解，需獨立校對。
+- [ ] `conf/import-tmpl/` 範本檔案仍待逐一檢查；本次沒有將範本內容當成實際執行設定而直接改寫。
