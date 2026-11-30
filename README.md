@@ -1880,3 +1880,28 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 2. 對 `src/map/skill.cpp` 及 `src/map/status.cpp` 做下一輪完整掃描；目前 `status.cpp` 尚未發現符合自然語言條件的 Show* 輸出。
 3. 之後盤點其他 `src/map/` 檔案，並在有 Windows 建置環境時安排 Visual Studio 矩陣驗收。
 4. 本批只有 GitHub 讀回及格式化參數靜態比對，未執行編譯或功能測試；VS 12 格驗收維持 0/12。
+
+
+## Commit 標題語言規範補正（2026-11-30）
+
+### 發現的英文 Commit 標題
+
+以下兩筆核心 Fork 歷史提交的標題未符合「所有 Commit 標題與說明均使用繁體中文」的專案規範：
+
+- `c4749401f6c261c22a35bb925922bc8e17ef9cd7`：原標題 `docs: translate monster script command section to Traditional Chinese`。
+  - 建議繁體中文標題：`中文化怪物腳本指令文件`。
+- `9379652a197e145758c6f25e7c31d8cb9906c532`：原標題 `docs: finish dialog and memo command translation`。
+  - 建議繁體中文標題：`完成對話與備忘傳送指令文件中文化`。
+
+### 歷史處理說明
+
+- [x] 已讀取兩筆 Commit 的實際標題與差異，確認修改檔案皆為 `doc/script_commands.txt`。
+- [x] 已確認兩筆提交都位於目前 `main` 的祖先歷史中；目前 `main` 已在這兩筆提交之後繼續累積大量提交（查核時分別領先 147 與 107 筆）。
+- [ ] 這兩筆既有 Commit 的標題不能透過一般檔案更新直接修改。若要讓 GitHub 歷史頁面上的原始標題也變成繁體中文，必須從舊提交開始重寫其後所有相依提交並強制更新 `main`，會改變大量既有 Commit SHA 與歷史連結；本次不擅自重寫正式主分支歷史。
+- [x] 自本次補正起，新增 Commit 標題與說明一律使用繁體中文，不再使用 `docs:`、`fix:`、`feat:` 等英文前綴。
+
+### 後續處理原則
+
+1. 新提交標題直接使用繁體中文，明確描述實際修改內容。
+2. Commit 說明、README 進度紀錄與文件內容均使用繁體中文；程式識別碼、指令名稱、API、資料欄位及必要的上游相容名稱維持原樣。
+3. 不為了改標題而重寫整條 `main` 歷史；除非另行明確決定要重寫歷史，否則保留既有 SHA 與連結。
