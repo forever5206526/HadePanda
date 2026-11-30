@@ -2184,3 +2184,19 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 章節 2、3 中有部分重複簽章仍待整理；目前先保留內容，避免誤刪不同版本的參數形式。
 
 **下一個接續位置：** 全檔掃描 `doc/script_commands.txt` 的英文／葡萄牙文自然語言殘留，再處理 `doc/script_commands_en.txt` 英文副本與參照關係。移植工作仍暫停。
+
+
+### 腳本指令文件核對與英文副本處理（2026-12-01）
+
+- [x] 比對 `doc/script_commands.txt` 與 `doc/script_commands_en.txt` 的指令名稱及出現次數。
+- [x] 補齊繁中主文件原先缺少的 7 個指令：`pushpc`、`recalculatestat`、`needed_status_point`、`jobcanentermap`、`get_revision`、`get_githash`、`nude`。
+- [x] 修正三個繁中主文件的錯誤識別碼：`armazenamentodeguildopens` → `guildopenstorage`、`wedding_effect` → `wedding`、`bg_getareusers` → `bg_getareausers`；並校正公會倉庫說明。
+- [x] 再次比對後，兩份文件的實際指令名稱與出現次數一致；英文副本額外命中的 `Name` 與 `Notes` 是文件標籤，不是腳本指令。
+- [x] 搜尋儲存庫內對 `script_commands_en` 的文字引用，未找到其他檔案引用。
+- [x] 已依「只保留繁體中文文件」規範，刪除英文副本 `doc/script_commands_en.txt`。
+- 繁中主文件修改 Commit：`03d012131aceb9b500a703127d406ad736e19fd2`
+- 英文副本刪除 Commit：`7830fea5c8caaf3383dae99b036c37cd19f45031`
+- [ ] 尚未逐項比對 666 個指令的完整參數簽章、範例程式碼與敘述語意；指令名稱一致不等於所有段落已完成語意驗收。
+- [ ] `doc/script_commands.txt` 全檔仍需逐段校對及外語殘留掃描。
+
+**下一個接續位置：** 先校對腳本指令文件的自然語言殘留與參數說明，再翻譯 `doc/achievements.txt`、`doc/captcha_db.txt`、`doc/ea_job_system.txt` 等尚未中文化的文件。移植工作仍暫停。
