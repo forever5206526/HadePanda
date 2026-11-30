@@ -1581,3 +1581,39 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 1. 續查根目錄 `athena-start`、`install.sh`、`uninstall.sh` 及其他啟動／維護工具的使用者可見輸出，保留命令、路徑、參數及上游識別名稱。
 2. 回到 `doc/script_commands.txt`，以分段語意驗收方式核對參數說明、範例與實際註冊，不以英文詞彙掃描結果直接判定為翻譯錯誤。
 3. 所有本批修改僅屬啟動器顯示文字與註解中文化，未執行 Windows 測試、伺服器啟動或編譯；不得視為功能測試通過。
+
+
+## Linux 啟動、安裝與維護腳本中文化（2026-11-30）
+
+### 核心 Fork 實際修改
+
+本批處理根目錄 Linux 啟動與安裝維護腳本的使用者可見訊息，直接提交至 `forever5206526/brHades/main`：
+
+- `athena-start`：將啟動標題、啟動檢查、伺服器狀態、重啟監控、記錄檔提示、錯誤提示及 help 說明改為繁體中文；產品啟動顯示名稱改為 HadePanda。保留 `start/stop/restart/status/watch/help/val_runonce/valchk` 命令、參數、PID 檢查、程序管理及 Valgrind 呼叫。
+  - 初次中文化 Commit：`15e8b7a07f196ff312f978363c685cac6c42d40d`
+  - 補齊記錄檔分支英文訊息 Commit：`6e4a62bb43877b82c5480c1fd1067eedaf5923aa`
+- `install.sh`：中文化參數錯誤、安裝目錄、安裝完成訊息及維護註解；保留 GNU getopt、目錄建立、檔案複製及符號連結流程。
+  - Commit：`1ddbf17b8363fc43f82bca1d9ec125003d26ba4f`
+- `uninstall.sh`：中文化安裝目錄、確認提示、二進位清理、完整解除安裝及用法訊息；保留 `bin`／`all` 參數與刪除目標。
+  - Commit：`4b49f159d914bc2412881a7c67cb2a34fd60b4fa`
+- `function.sh`：中文化缺少伺服器執行檔及 sudo 權限不足的錯誤提示。
+  - Commit：`7d24b99911c048b4daa3533ce7eabf3f7446a6c2`
+
+### 相容性保留
+
+- `function.sh` 的 `PKG=rathena`、預設安裝目錄 `/opt/rathena` 及對應的系統命令名稱暫時保留，因為它們會影響安裝路徑、符號連結及既有安裝相容性；本批沒有擅自更改套件識別碼或既有目錄契約。
+- 伺服器執行檔名稱、PID 檔名、log 路徑、shell 命令及 Valgrind 參數均保留原樣；上游版權行保留 brHades 來源識別。
+
+### GitHub 寫入後核對
+
+- [x] 重新讀取 `athena-start`、`install.sh`、`uninstall.sh`、`function.sh`，確認新內容已保存。
+- [x] 檢查 `athena-start` 的 `echo`／`read -p` 使用者提示；可見自然語言已中文化，保留命令名稱、路徑、PID、日誌變數及技術識別碼。
+- [x] 核對安裝與解除安裝流程中的 shell 命令、路徑、參數及變數仍保留。
+- [ ] 尚未在 Linux／Unix 環境執行 `sh -n`、安裝、解除安裝或伺服器啟動測試；目前只有 GitHub 檔案讀回與靜態文字檢查。
+- [ ] 尚未全面盤點 `conf/`、`src/`、`db/` 及其他工具中的終端輸出；本批僅處理上述四個根目錄腳本。
+
+### 最新接續位置
+
+1. 繼續盤點 `src/`、`tools/` 及啟動工具中專案自有的終端輸出，優先處理登入、角色、地圖、網頁伺服器啟動錯誤與資料載入訊息。
+2. 回到 `doc/script_commands.txt`，逐段核對自然語言、參數語意及原始碼註冊，保留必要的 API／指令識別碼。
+3. Linux 腳本本批只完成文字修改及 GitHub 讀回，尚未執行 shell 語法檢查或安裝測試，不得標記為執行通過。
