@@ -2669,3 +2669,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 
 - 核心 Fork `main` 最新 HEAD：`d50e6973b872e558e27a460955d065dd52b1961e`。
 - 本階段只處理文件、設定註解與識別碼誤譯；Pandas 功能移植尚未開始。
+
+
+### 地圖快取工具文件修正（2026-12-01）
+
+- [x] `doc/map_cache.txt`: 移除 Makefile／make tools 建置指示，改為使用 `brHades.sln` 中的 Visual Studio `mapcache` 專案；保留命令列參數及地圖快取格式說明。
+  - 核心 Fork Commit：`e1103e178fff224387d805f96c179f1f04ea5cb7`。
+- [x] 已核對專案實體檔案 `src/tool/mapcache.vcxproj` 存在，文件中的 Visual Studio 專案名稱有實際檔案依據。
+- [ ] 其餘 `doc/` 文件仍須逐檔完成全量掃描；抽查結果不代表整個目錄已驗收。
