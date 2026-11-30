@@ -2985,3 +2985,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `conf/inter_server.yml`：將預設儲存空間顯示名稱改為「倉庫」，不變更 SQL 資料表名稱。Commit：`84677bd51821d3ca808644c683260714935d8386`。
 
 - [x] 同步翻譯 `conf/import/inter_server.yml` 與 `conf/import-tmpl/inter_server.yml` 中的 VIP 儲存空間範例名稱，維持兩份範本一致。Commits：`2773538313a81d028460fb2f83615c9708c9b9ac`、`3658b5326b36b20c2e01c531b5ca793dc658a236`。
+
+### 設定目錄文字檔複查（2026-12-01）
+
+- [x] 核心 Fork `conf/charhelp.txt`：確認角色管理指令說明已使用繁體中文，指令名稱、參數語法及 Base／Job 等級術語保留。
+- [x] 核心 Fork `conf/motd.txt`：確認預設公告已使用繁體中文，並保留 128 行限制與原始碼定義參照。
+- [x] `conf/battle/` 18 份戰鬥設定檔均已完成第一輪掃描；目前已處理 `misc.conf` 與 `monster.conf` 找到的自然語句，其他檔案的英文命中主要為技能名稱、欄位、正式術語或程式識別內容。
+- [ ] `conf/msg_conf/char_msg.conf` 職業／活動名稱仍需正式繁中名稱對照；不以猜測取代客戶端正式名稱。
+- [ ] `conf/` 目錄仍需做一次完整讀回與設定解析檢查；本輪翻譯尚未進行實際伺服器啟動測試。
