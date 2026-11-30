@@ -2519,3 +2519,58 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 範例程式碼仍需做語意審查；NPC 名稱、變數、函式、標籤、正規表示式、腳本命令及資料庫鍵值均保留為程式識別內容，不應翻譯。
 
 **下一個工作範圍：** `conf/` 設定檔、訊息檔及專案根目錄文件。逐檔檢查註解與使用者可見文字，保留設定鍵、欄位名稱、常數、路徑及格式。
+
+
+## 文件繁體中文化與分支整理進度（2026-12-01）
+
+依使用者最新指示，本階段優先完成文件翻譯與品牌名稱整理；Pandas 功能移植暫停，待文件工作完成後再恢復。
+
+### 本輪已提交至核心 Fork `forever5206526/brHades` 的 `main`
+
+- [x] 完成 `conf/battle/monster.conf` 怪物設定註解第一輪繁體中文化。
+- [x] 完成 `conf/battle/player.conf` 玩家設定註解第一輪繁體中文化。
+- [x] 完成 `conf/battle/skill.conf` 技能設定註解第一輪繁體中文化。
+- [x] 完成 `conf/char_athena.conf`、`conf/login_athena.conf`、`conf/map_athena.conf`、`conf/web_athena.conf`、`conf/packet_athena.conf`、`conf/inter_athena.conf`、`conf/script_athena.conf` 的第一輪設定說明翻譯。
+- [x] 完成 `conf/battle_athena.conf`、`conf/channels.conf`、`conf/maps_athena.conf` 的第一輪說明翻譯。
+- [x] 將 Character 伺服器設定中的預設顯示名稱 `server_name` 從 `brHades` 改為 `HadePanda`；設定鍵、程式識別碼及上游來源網址均保留。
+- [x] 核對 `doc/atcommands.txt`、`doc/script_commands.txt`、`doc/mapflags.txt`、`doc/item_bonus.txt` 的主要章節內容已是繁體中文；本輪未對這些文件做不必要的重複改寫。
+
+### 本輪主要提交紀錄
+
+| 檔案 | Commit |
+|---|---|
+| `conf/battle/monster.conf` | `44b1778c3d5d6e9a7c28838e84ef4cd61d336d7a` |
+| `conf/battle/player.conf` | `e09a99883083e6930552487e48c81a2caf4e3a6a` |
+| `conf/battle/skill.conf` | `0cf4218435af280ecf000c1c26d436ec891525a5` |
+| `conf/char_athena.conf` | `7cbc78bab82b8259477656cd20b36d5c3486dd40` |
+| `conf/login_athena.conf` | `ab433c55b5e4df33faef6a5021edfcd3694eb854` |
+| `conf/map_athena.conf` | `1b704ecd326179619efcd60f4ea74704eb2a9892` |
+| `conf/web_athena.conf` | `623fbe37ace4f1d05d20d85be9eea73b5f869623` |
+| `conf/packet_athena.conf` | `397575da066009edbfaa47cd0530314b7d0f332e` |
+| `conf/inter_athena.conf` | `a76b35f0bfd4fd692d381dc79dd94ae67571ad24` |
+| `conf/script_athena.conf` | `509f43beb0abccf0dd281a201203b3fb4c83d2cf` |
+| `conf/battle_athena.conf` | `0510420b55e5eb03731fc3852ea4c0b1fbd66ed9` |
+| `conf/channels.conf` | `f99be0d8a04613fcd8b4ca031bf36be8dec07d3f` |
+| `conf/maps_athena.conf` | `0427851a029c3de1bba6afa34ad08c0cf42ad6d3` |
+
+### 尚未完成的文件工作
+
+- [ ] 對 `conf/` 全目錄逐檔檢查註解、說明文字、預設訊息及範例文字；不能只以檔名或抽樣結果宣稱完成。
+- [ ] 繼續處理 `db/`、`npc/`、`sql-files/`、`tools/`、`doc/` 中可翻譯的說明文字；保留資料鍵、腳本語法、SQL 欄位、常數、封包欄位及外部來源名稱。
+- [ ] 檢查 `doc/script_commands.txt` 全文的葡萄牙文殘留、自然語言錯譯及被誤改的腳本識別碼；目前僅確認抽樣片段及整體文件已有繁體中文說明，不能標記全文驗收完成。
+- [ ] 檢查終端機輸出、錯誤訊息及啟動訊息的繁體中文化範圍。
+- [ ] 文件翻譯完成後，再恢復 Pandas 功能移植與編譯驗收。
+
+### 分支現況與限制
+
+- 正式進度庫 `forever5206526/HadePanda`：目前只查到 `main`。
+- 核心開發 Fork `forever5206526/brHades`：目前查到 `main` 以外仍有 `backup/pre-zh-history-rewrite-20261130`、`feature/npc-express-foundation-20261130`、`rewrite/historical-commits-zh`、`work/commit-message-zh-rewrite-20261130` 四個分支。
+- 目前可用的 GitHub 連線可讀取分支及更新檔案／分支指標，但未提供刪除分支的操作；因此尚未刪除上述四個分支，也未將其內容盲目合併至 `main`。必須先比對各分支與 `main` 的提交差異，確認沒有遺漏資料，再透過具備分支刪除權限的 GitHub 操作完成清理。
+- 目前未查到 HadePanda 儲存庫的開啟中 PR。核心 Fork 分支清理及合併狀態仍待處理。
+
+### 階段狀態
+
+- 文件翻譯：進行中，尚未完成全儲存庫逐檔驗收。
+- Pandas 功能移植：依使用者指示暫緩。
+- 分支整合：待比對四個非 main 分支後處理；最終目標只保留 `main`。
+- 建置驗收：尚未執行，本輪文件提交不代表編譯通過。
