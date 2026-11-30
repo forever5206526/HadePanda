@@ -1152,3 +1152,34 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 3. README 前文「取得可寫入 Fork」及「尚未能修改核心原始碼」等內容屬較早階段的歷史紀錄；目前核心 Fork 已可寫入，後續直接提交 `main`。歷史段落不得再當成目前阻礙。
 4. 每一批核心 Fork 修改完成後，立即更新本正式進度庫的 `main/README.md`，記錄 Commit SHA、修改路徑、驗證及下一個接續位置。
 5. 文件翻譯不等於 Pandas 功能移植、程式編譯或遊戲內測試；所有驗收狀態維持實際證據所支持的程度。
+
+
+## HadePanda 品牌、繁體中文與腳本手冊修訂紀錄（2026-11-30）
+
+### 本輪規則確認
+
+- 專案對外暱稱及自有範例名稱使用「HadePanda」；brHades 僅在指向上游核心專案、儲存庫路徑、原始碼識別或必要歷史版本脈絡時保留，不將實際技術來源名稱錯改為品牌名稱。
+- 後續由本專案建立的 Commit 標題與說明一律使用繁體中文。
+- 專案自有終端機提示、狀態、錯誤及操作說明一律使用繁體中文；技術識別碼、命令列參數、編譯器原始訊息及第三方工具原始輸出不得為了中文化而改寫其語意。終端機輸出仍須逐檔盤點，尚未完成。
+- 核心檔案修改直接提交 forever5206526/brHades:main；每批提交後立即更新本 README。
+
+### 腳本指令手冊本輪修改
+
+核心檔案：[doc/script_commands.txt](https://github.com/forever5206526/brHades/blob/main/doc/script_commands.txt)
+
+- 核心 Commit：[e03455cf56bdcfaadf5e45a6c5e048e37b8d5dbd](https://github.com/forever5206526/brHades/commit/e03455cf56bdcfaadf5e45a6c5e048e37b8d5dbd)
+- Commit 標題：中文化腳本狀態與技能指令說明並修正範例識別碼
+- 本批處理第 5651–6125 行附近的狀態重設、狀態效果、技能效果、能力值、bonus、autobonus、bonus_script、技能授予及抄襲技能說明；並修正部分腳本範例中遭翻譯的指令名稱，例如 freeloop、macro_detector、skill、autobonus、SC_BLESSING。
+- 頻道範例中的自有品牌顯示名稱已由 brHades 改為 HadePanda；上游核心專案名稱及必要技術來源敘述保留，避免錯誤改寫來源識別。
+- 已核對 SC_BLESSING、resetlvl、resetstatus、resetskill、resetfeel、resethate、skilleffect、skill、freeloop、macro_detector 等實際原始碼定義。
+- 原文件中的 ELEMENTO_DE_ARMADURA_SC 未能在核心原始碼找到有效定義，因此本批移除該不可驗證的可執行範例呼叫，保留待確認註記；不得以猜測常數替代。
+- 本批已提交至核心 Fork main。完整文件尚有其他葡萄牙文段落及錯誤翻譯識別碼，不能視為全檔完成。
+
+### 待續辦事項
+
+- [ ] 續查第 5660–6400 行殘留葡萄牙文，包含婚姻、收養、角色跟隨、玩家封鎖、權限及 CAPTCHA 範例。
+- [ ] 修正所有經原始碼核實的錯誤腳本識別碼；未經核實的名稱不得自行猜測。
+- [ ] 全檔掃描剩餘葡萄牙文自然語言、參數名稱及範例註解。
+- [ ] 盤點核心程式、啟動器、建置腳本及 GitHub Actions 中的專案自有終端機訊息，逐項中文化並保留技術工具原始輸出。
+- [ ] 盤點其他文件、設定及範例中應改為 HadePanda 的品牌暱稱；保留上游專案名稱與實際程式識別碼。
+- [ ] 每批核心修改後立即同步本 README，並重新讀取驗證。
