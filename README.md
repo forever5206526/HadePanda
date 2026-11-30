@@ -2031,3 +2031,32 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 4. 歷史正式更新後才開始處理 brHades／Pandas 合併問題。
 
 **目前狀態：448 筆完整訊息對照已完成，重寫器驗證已加強；尚未執行歷史重建，正式 main 未變動。**
+
+
+## 448 筆 Commit 歷史繁體中文化正式完成（2026-11-30）
+
+### 正式分支結果
+
+- [x] GitHub Actions 執行成功：Run #3，執行紀錄：https://github.com/forever5206526/brHades/actions/runs/46452926038。
+- [x] 核心 Fork `main` 已更新為新 HEAD：`e7fa100980f0cda66feabef46ff78a8b57d5b820`。
+- [x] 448 筆提交全部重建；4 筆合併提交全部保留。
+- [x] 448 筆提交標題與完整說明均已對照繁體中文；78 筆原本含內文的提交均保留完整內文。
+- [x] GitHub Actions 驗證器逐筆確認 448 筆 tree SHA、父提交順序、合併拓樸及完整訊息一致。
+- [x] 新舊 HEAD 的 tree SHA 相同：`9dec2f5d967548a2f085c84d8966ee4632c073c3`，核心程式與資料檔案內容未因歷史重寫而變動。
+- [x] 正式更新後再次透過 GitHub API 讀取 `main`：448 筆提交、4 筆合併提交、未發現缺少繁體中文字的訊息。
+
+### 備份與舊 SHA
+
+- 原始 HEAD：`57a800b3827ca50cbf2bbe302158f1e1dd99fcaf`。
+- 原始歷史備份分支：`backup/pre-zh-history-rewrite-20261130`，仍指向原始 HEAD，未刪除。
+- 新正式 HEAD：`e7fa100980f0cda66feabef46ff78a8b57d5b820`。
+- 本次接受依使用者最新授權統一作者／提交者身分，因此 448 筆舊 SHA 均已改變；原始歷史仍可由備份分支追溯。
+- 候選分支 `rewrite/historical-commits-zh` 已成功建立，內容與正式 `main` HEAD 相同。
+
+### 後續工作
+
+1. 歷史重寫已完成，接續處理 brHades／Pandas 合併問題；仍以 brHades 架構為核心，不整份覆蓋成 Pandas。
+2. 先重新讀取核心 `main` 與 Pandas develop 的實際差異，列出功能／檔案衝突與依賴，再分批整合。
+3. 每批整合後執行靜態檢查與可用的 Windows Visual Studio 建置驗證；未實際執行的測試不得標示通過。
+
+**目前狀態：448 筆 Commit 歷史繁體中文化已正式完成並驗證；開始進入合併問題處理階段。**
