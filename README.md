@@ -3020,3 +3020,10 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `doc/atcommands.txt`：將 `@item2`、`@itembound2`、`@produce` 等參數佔位名稱翻譯為繁體中文，保留指令語法及實際參數順序。Commit：`de5151671c921c0aec416b7ff09eb1c0d8830738`。
 - [x] 複查 `doc/script_commands.txt`：10,937 行中未發現大量未翻譯的純英文敘述；英文命中多為腳本指令、函式、識別碼、資料表、範例字串及正式技能名稱，避免誤翻。
 - [ ] 職業與技能正式名稱仍應以台灣客戶端實際顯示名稱校對；本輪沒有執行客戶端語系驗證。
+
+### 文件目錄第二輪補充翻譯（2026-12-01）
+
+- [x] 核心 Fork `doc/packet_interserv.txt`：翻譯跨伺服器封包中的帳號／角色註冊資料類型及欄位說明，保留封包 ID、結構欄位、變數名稱及伺服器名稱。Commit：`cb511bd9a8407bba240d7924200b15253fb8cd3a`。
+- [x] 核心 Fork `doc/effect_list.md`：翻譯 10 筆迴旋刀刃效果的旋轉次數補充說明，保留效果 ID 與常數名稱。Commit：`c4d77aff5f075ad2006037d5e31febf557b278a5`。
+- [x] 複查 `doc/` 目錄多份說明檔：`achievements.md`、`achievements.txt`、`captcha_db.txt`、`ea_job_system.txt`、`map_server_generator.md`、`mob_avail.txt`、`mob_db_mode_list.txt`、`mob_item_ratio.txt`、`permissions.txt`、`quest_variables.txt`、`status.txt`、`source_doc.txt`、`skill_db.txt`、`status_change.txt` 等未發現純英文自然語句段落；保留程式識別碼、技能名稱、欄位及封包格式。
+- [ ] `doc/packet_interserv.txt` 其餘英文命中仍需再分辨欄位識別碼與自然語句；封包結構本身不翻譯。
