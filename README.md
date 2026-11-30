@@ -1195,3 +1195,13 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 核對技能旗標常數後，修正為 SKILL_PERM、SKILL_TEMP、SKILL_TEMPLEVEL、SKILL_PERM_GRANT；不得將自然語言翻譯後的名稱當成腳本常數。
 - 此批只涵蓋局部區段，尚未完成 doc/script_commands.txt 全檔中文化及所有腳本範例的靜態／實際執行驗證。
 
+
+
+### 腳本指令手冊第三批識別碼與參數校正（2026-11-30）
+
+- 核心檔案：[doc/script_commands.txt](https://github.com/forever5206526/brHades/blob/main/doc/script_commands.txt)
+- 核心 Commit：[26282f5b5b8e399c88198a496e2599359a5b7936](https://github.com/forever5206526/brHades/commit/26282f5b5b8e399c88198a496e2599359a5b7936)
+- Commit 標題：修正怪物變身與權限驗證腳本範例
+- 修正 disguise／undisguise 範例註解、transform／active_transform 說明、婚姻章節標題、角色跟隨參數、setpcblock 參數及 macro_detector 的角色名稱參數。
+- 修正 PCBLOCK_IMMUNE、PCBLOCK_COMMANDS 說明文字，並持續將該區段葡萄牙文自然語言改為繁體中文。
+- 此批仍屬文件靜態校對，未執行伺服器腳本解析或遊戲內測試；其餘文件段落及全檔掃描仍待完成。
