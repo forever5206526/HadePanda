@@ -1467,3 +1467,16 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 核心 Commit：[d983cdf47a80e1f0dd031dac0360f5ad362d0802](https://github.com/forever5206526/brHades/commit/d983cdf47a80e1f0dd031dac0360f5ad362d0802)
 - Commit 標題：修正物品資料庫訊息參數順序
 - 本批校正物品購買／販售價格及輪盤物品 ID、數量、旗標訊息中的 %d／%u／%hu 對應順序。
+
+
+### 腳本指令手冊葡萄牙文參數修正（2026-11-30）
+
+- 核心檔案：[doc/script_commands.txt](https://github.com/forever5206526/brHades/blob/main/doc/script_commands.txt)
+- 核心 Commit：[1cdb494fc6c180af7369ccefeb82d02224a6d58d](https://github.com/forever5206526/brHades/commit/1cdb494fc6c180af7369ccefeb82d02224a6d58d)
+- Commit 標題：修正地圖標記指令的葡萄牙文參數
+- 將 `viewpoint` 與 `viewpointmap` 說明中的葡萄牙文參數 `<ação>` 統一修正為 `<動作>`，與兩個指令簽名一致。
+- 保留指令名稱、參數順序、數值定義及範例程式碼；重新讀取第 7638–7685 行，確認兩處說明均與簽名一致。
+- 本次全檔葡萄牙文重音字元掃描未發現其他命中；此結果不等於已完成所有自然語言、未翻譯英文字串及腳本識別碼的完整人工驗收。
+- 全檔參數簽名掃描顯示多數英文項目屬於實際識別碼、API 名稱、語法變數或保留字（例如 `char_id`、`account_id`、`OnClock`、`OnMinute`），不可直接翻譯；後續須逐項依原始碼確認，不可因中文化改動可執行識別碼。
+- 「所有暱稱 brHades 改為 HadePanda」仍須對核心 Fork 全部可檢索檔案做完整盤點；目前 GitHub 程式碼搜尋未回傳可用命中，不能據此宣稱全庫已完成更名。核心基底／上游網址及程式碼識別碼不應盲目替換。
+- 後續待辦：續查本手冊自然語言說明與參數名稱；比對實際腳本引擎識別碼；盤點啟動器、終端輸出及建置腳本中的產品顯示名稱；完成後再記錄全庫更名驗收結果。
