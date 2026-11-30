@@ -358,3 +358,33 @@ Pandas 文件實際列出 47 個標籤：
 - [ ] 完成 86 個 Pandas 腳本指令的逐項語意差異表。
 - [ ] 完成 24 個 Pandas mapflag 的儲存、解析與執行端差異表。
 - [ ] 取得可寫入的 brHades fork 後，開始實際程式修改。
+
+
+## 腳本指令文件抽取方式校正（2026-11-30）
+
+前一輪以較窄的格式正規表示式抽取腳本指令名稱，得到 86 個名稱及 6 個同名項目。重新按 Pandas 文件所有以 `*指令名稱` 開頭的章節標題逐行抽取後，得到較完整結果如下；本節取代前述 86／6 的初步統計：
+
+- Pandas 文件：112 個唯一指令章節名稱。
+- brHades `doc/script_commands.txt`：664 個唯一指令章節名稱。
+- 精確同名交集：10 個：`openbank`、`readparam`、`delitemidx`、`getiteminfo`、`getunitdata`、`setunitdata`、`unitexists`、`bonus_script`、`announce`、`setmapflag`。
+- Pandas 文件中未在 brHades 文件標題找到精確同名的名稱：102 個。
+
+這是文件章節名稱比較，不是完整功能等價判定。即使名稱相同，也必須比較參數、回傳值、副作用及執行上下文；名稱不同者仍需搜尋 brHades 是否已有等效官方指令或自訂 API。
+
+### 102 個未找到同名章節的候選分組
+
+- 角色外觀／狀態：`setheaddir`、`setbodydir`、`setchartitle`、`getchartitle`、`statuscalc`、`status_calc`、`statuscheck`、`sc_check`、`logout`、`login`、`resume`、`checksuspend`。
+- 物品索引／裝備／倉庫：`getinventorylist`、`getcartlist`、`getguildstoragelist`、`getstoragelist`、`countitemidx`、`countinventory`、`delinventory`、`identifyidx`、`identifybyidx`、`unequipidx`、`unequipinventory`、`equipidx`、`equipinventory`、`itemexists`、`existitem`、`renttime`、`setrenttime`、`getequipidx`、`getequipexpiretick`、`isrental`、`updateinventory`、`getinventoryinfo`、`getcartinfo`、`getguildstorageinfo`、`getstorageinfo`、`setinventoryinfo`、`renttimeidx`、`storagegetitem`、`getinventorysize`、`expandinventory_adjust`。
+- 事件／批次腳本／NPC：`script4each`、`script4eachmob`、`script4eachnpc`、`processhalt`、`settrigger`、`copynpc`、`npcexists`、`unlockcmd`、`getareagid`。
+- 陣列／搜尋／資料查詢：`searcharray`、`getsameipinfo`、`gettimefmt`、`getconstant`、`preg_search`、`getunittarget`、`getskillinfo`、`getquesttime`、`query_sql_async`、`query_logsql_async`、`getmapspawns`、`getmobspawns`、`getcalendartime`、`getbossinfo`、`whodropitem`、`getrateidx`。
+- 地圖／隊伍／戰鬥／單位：`instance_users`、`mobremove`、`battleignore`、`party_leave`、`warppartyrevive`、`warpparty2`、`boss_monster`、`unitspecialeffect`、`next_dropitem_special`、`unitaura`、`aura`。
+- 其他系統：`cap`、`mesclear`、`gethotkey`、`sethotkey`、`showvend`、`viewequip`、`messagecolor`、`mpet`、`multicatchpet`、`selfdeletion`、`getcharmac`、`batrec_query`、`batrec_rank`、`batrec_sortout`、`batrec_reset`、`enable_batrec`、`disable_batrec`、`bonus_script_remove`、`bonus_script_list`、`bonus_script_exists`、`bonus_script_getid`、`bonus_script_info`、`sleep3`、`getgradeitem`。
+
+上列分組是待查名稱的整理，尚未逐一確認所有參數、內部函式及等效替代指令。下一步應先從高使用價值且影響較低的背包索引查詢、租賃裝備查詢、技能／單位資料查詢及批次腳本開始逐項核對。
+
+## 腳本指令下一輪優先對照
+
+1. 先比對背包／個人倉庫／手推車／公會倉庫 list 與 info 系列：資料索引穩定性、權限、倉庫開啟狀態、交易鎖及資料庫一致性。
+2. 再比對裝備索引與租賃時間系列：裝備位置、裝備切換、租期 tick 與登出／登入恢復。
+3. 再比對 `script4each*`、`searcharray`、`query_sql_async`：腳本狀態生命週期、迭代中 NPC／單位卸載、SQL callback 執行緒及回呼安全。
+4. 最後比對 `processhalt`、`unlockcmd`、`bonus_script*`：與 NPC Filter／Express 及 bonus 資料生命週期相依，應等底層架構穩定後整合。
