@@ -3035,3 +3035,5 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 本批 Commit：`f7d8d601f4d823b278ce02c9e51ab1bbf3af19bf`。
 - [x] 複查 `doc/script_commands.txt`：未找到葡萄牙文重音字元殘留；英文命中主要是腳本語法、函式、識別碼及範例字串。
 - [ ] 尚未完成整個儲存庫所有檔案的葡萄牙文掃描；目前結論僅限本輪已檢查的文件。
+
+- [x] 核心 Fork `doc/mapflags.txt`：將區域限制清單中的 `Aldebaran Turbo Track` 翻譯為「艾爾帕蘭渦輪賽道」，保留區域編號及其他地圖標記。Commit：`994069e26a1081c4fd0584c484d166eeaf13e054`。
