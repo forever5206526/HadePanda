@@ -2605,3 +2605,29 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 ### 連線中斷的處理方式
 
 本次工作改採「逐檔讀取、逐檔修改、逐檔提交、README 記錄」的短批次方式；不再一次輸出數千行文件或同時處理大量完整檔案，以降低單次回覆過長造成等待、截斷或連線中斷的風險。這是工作流程上的緩解措施，不能保證排除平台或網路本身的中斷。
+
+
+### 本輪文件翻譯追加（2026-12-01）
+
+- [x] `conf/charhelp.txt`：將角色管理指令說明翻譯為繁體中文，保留 # 指令名稱與參數順序。
+- [x] `conf/grf-files.txt`：翻譯 GRF 檔案及資料目錄設定註解。
+- [x] `conf/motd.txt`：將葡萄牙文歡迎訊息改為繁體中文，並將產品名稱統一為 HadePanda。
+- [x] `conf/groups.yml`：翻譯玩家群組資料庫欄位說明及一般註解；GNU GPL 法律授權文字與來源網址保留原文。
+- [x] `conf/atcommands.yml`：已翻譯資料庫欄位說明及多批常用管理指令的遊戲內說明；仍有地圖名稱、職業名稱、技能名稱及部分選項清單待人工確認是否需要本地化，不可翻譯實際指令名稱或識別碼。
+- [x] `doc/source_doc.txt`：修正誤譯的函式識別碼，並將 `script_isstring` 與其他腳本 API 說明對照原始碼確認。
+- [x] `doc/map_server_generator.md`：只保留 Visual Studio 建置流程，並使用實際專案路徑 `src/map/map-server-generator.vcxproj`。
+- [x] `doc/atcommands.txt`：修正氏族指令的參數說明。
+
+### 最新核心分支狀態核對
+
+- 核心 Fork `main` 最新 HEAD：`81ca01903d1a255aeec555630983c3029ad14179`（翻譯管理指令資料庫欄位說明）。
+- 核心 Fork 目前仍有 4 個非 main 分支：`backup/pre-zh-history-rewrite-20261130`、`feature/npc-express-foundation-20261130`、`rewrite/historical-commits-zh`、`work/commit-message-zh-rewrite-20261130`。
+- 目前 GitHub 連線沒有分支刪除操作；不會用強制更新分支指標冒充刪除，也不會把尚未核對的獨立歷史直接合併。
+- 依使用者指示，NPC Express 功能分支先不合併，避免在文件翻譯階段提前進入功能移植。
+
+### 下一批文件檢查目標
+
+1. 完成 `conf/atcommands.yml` 剩餘 Help 文字及所有設定檔註解檢查。
+2. 檢查 `conf/msg_conf/` 中各語言檔案的用途與繁體中文主檔，保留多語言檔案，不做跨語言覆寫。
+3. 逐檔檢查 `doc/` 剩餘文件與 `doc/yaml/` 資料庫結構說明。
+4. 之後再檢查 `db/`、`npc/`、`sql-files/`、`tools/` 的自然語言說明與啟動／終端訊息。
