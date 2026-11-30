@@ -2309,3 +2309,14 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 尚未逐項驗證所有權限旗標在伺服器端的實際行為。
 
 **下一個接續位置：** `doc/quest_db.txt`、`doc/quest_variables.txt`。移植工作仍暫停。
+
+
+### 任務資料庫與任務變數文件翻譯完成（2026-12-01）
+
+- [x] `doc/quest_db.txt`：整併葡萄牙文／英文版本，翻譯任務欄位、時間格式、目標條件、種族／體型／屬性限制及掉落設定。
+  - Commit：`7c884ad4d7e6e0e884ad0b7efe7fd7d5b364e728`
+- [x] `doc/quest_variables.txt`：整併外語版本，翻譯永久任務變數與各任務位元用途，保留 MISC_QUEST／MISC_QUEST2、位元值及腳本設定／檢查範例。
+  - Commit：`bea348b534c65194745538bd30b5ccce221e6c5d`
+- [ ] 尚未執行 quest_db.yml 載入測試或任務變數腳本測試。
+
+**下一個接續位置：** `doc/status.txt`、`doc/status_change.txt`、`doc/packet_client.txt`、`doc/packet_interserv.txt`。移植工作仍暫停。
