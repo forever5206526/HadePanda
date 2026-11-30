@@ -2120,3 +2120,18 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] Pandas 功能移植保持暫停，尚未恢復。
 
 **目前接續位置：先從 `doc/mapflags.txt` 第一段開始，分段翻譯葡萄牙文正文並保留全部技術語法；完成讀回驗證後再處理 `doc/item_bonus.txt`。**
+
+
+### 地圖標記文件翻譯進度（2026-12-01）
+
+- [x] 第一批：文件標頭、用途說明、章節索引及限制章節前半（`noreturn` 至 `restricted`）已翻譯並讀回。
+  - Commit：`da87b6a49e1476b2a462e10fb4d2b7b3cc401f68`
+  - 修改前 Blob：`9243dab94fc9c86d64cdac4689e602b1a47ba280`
+  - 修改後 Blob：`0a41d5478be63e3d5646cc6c21dd558cfacad521`
+- [x] 第二批：限制區域清單、怪物傳送限制、召喚怪物道具、技能限制、PvP／GvG／戰場及隊伍／公會鎖定說明已翻譯並讀回。
+  - Commit：`10e019e4f14847d5a61ac80ae20ca7d1129ab5a5`
+  - 修改後 Blob：`95ac93882a15f5079523170e46ee3fd4fc355dbb`
+- [ ] `doc/mapflags.txt` 後續章節仍有葡萄牙文，尚未完成全檔翻譯。
+- [ ] 尚未對整份文件執行葡萄牙文殘留掃描及地圖標記語意核對。
+
+**下一個接續位置：** `doc/mapflags.txt` 的 `guildlock` 後續說明與 `skill_damage` 章節。
