@@ -770,3 +770,31 @@ Pandas 文件實際列出 47 個標籤：
 ### 本次同步原則
 
 本節記錄的是截至 2026-11-30 已確認的 GitHub 提交與文件工作狀態。文件翻譯不等於程式功能移植或編譯驗收；本輪沒有新增任何 VS2019／VS2022／VS2026 建置通過紀錄，Visual Studio 12 格驗收仍以實際執行結果為準。
+
+## HadePanda 全面更名補正：Visual Studio 方案檔（2026-11-30）
+
+已依照使用者先前確認的「使用者可見名稱、Visual Studio／開發名稱、原始碼內部識別名稱」全面更名要求，補正核心 Fork 根目錄仍沿用 brHades 品牌名稱的 Visual Studio 方案檔。
+
+### 本次已完成並核對
+
+- [x] 將 `brHades.sln` 更名為 `HadePanda.sln`，保留原方案內容及專案 GUID。
+- [x] 將 `brHades.slnLaunch` 更名為 `HadePanda.slnLaunch)，保留原啟動設定及四個伺服器專案啟動項目。
+- [x] 更新 `.github/workflows/build_servers_msbuild.yml` 的兩處 MSBuild 方案路徑，改為 `HadePanda.sln`。
+- [x] 從核心 Fork `main` 移除舊的 `brHades.sln` 與 `brHades.slnLaunch`。
+- [x] 重新讀取新方案檔、新啟動設定及建置工作流程，並檢查 Git tree：新檔案存在、舊檔案不存在，workflow 已使用新方案檔名。
+
+### 核心 Fork 提交
+
+- 新增 `HadePanda.sln`：`77612e3183326518b89f5e39ddc2fea0c270e761`
+- 新增 `HadePanda.slnLaunch`：`78f285a0fa64a38287ad56f45a2b0f2eecb95f14`
+- 更新 MSBuild workflow：`ea02f438f5a223dd8e6e3f6f73476d9da0710b78`
+- 移除舊方案檔：`9099d8f98c015ce43924e0d823bea16bbdfa582e`
+- 移除舊啟動設定檔：`b192d5d52cc5bd383a74252ac53c570bb805c00c`
+
+### 尚待驗收
+
+- [ ] 尚未實際使用 Visual Studio 開啟 `HadePanda.sln` 執行建置；檔案存在及路徑更新不等於編譯通過。
+- [ ] 繼續盤點各 `.vcxproj` 的顯示名稱、輸出執行檔名稱、啟動黑窗標題及程式內部品牌字串，按全面更名原則逐項處理。
+- [ ] 更新 VS2019／VS2022／VS2026 × Debug／Release × PRE／RE 的 12 格驗收紀錄；未實際執行前維持 0/12。
+
+本次僅完成 Visual Studio Solution 與 Launch 設定檔名，以及 MSBuild workflow 路徑更名；不代表所有 Project、執行檔與原始碼識別名稱均已完成更名。
