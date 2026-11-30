@@ -1308,3 +1308,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - Commit 標題：校正 NPC 訊息格式化參數順序
 - 本批修正 npc_enable、NPC 傳送點／商店座標、NPC 腳本標籤及副本 NPC 複製訊息的 %s／%d 順序，維持與原始函式呼叫參數一致，避免格式錯誤或輸出內容錯置。
 - NPC 模組其餘終端訊息仍待續翻譯及完整參數核對。
+
+
+### NPC 終端訊息中文化第二批：怪物與地圖旗標解析（2026-11-30）
+
+- 核心檔案：[src/map/npc.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/npc.cpp)
+- 核心 Commit：[e55fbeb2c6491a10789bae3a684311e890ad1b47](https://github.com/forever5206526/brHades/commit/e55fbeb2c6491a10789bae3a684311e890ad1b47)
+- Commit 標題：中文化 NPC 怪物與地圖旗標解析訊息
+- 本批中文化 NPC 市集載入、NPC 函式解析、怪物生成定義、地圖旗標、存檔地圖及技能傷害／持續時間旗標的錯誤與警告訊息。
+- 保留 mapflag 名稱、資料檔欄位、w1–w4 解析資料及格式化參數；仍須逐項核對所有參數次序與編譯結果。
