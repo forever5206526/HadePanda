@@ -1383,3 +1383,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 核心 Commit：[c32061a59b26f327e02490c9e89474ad646470b0](https://github.com/forever5206526/brHades/commit/c32061a59b26f327e02490c9e89474ad646470b0)
 - Commit 標題：中文化主控台訊息系統內部錯誤
 - 已中文化動態訊息緩衝區提示、空白訊息輸入錯誤及無效訊息旗標錯誤；保留訊息系統函式名稱與參數。
+
+
+### NPC 動態狀態訊息中文化（2026-11-30）
+
+- 核心檔案：[src/map/npc.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/npc.cpp)
+- 核心 Commit：[299cac7acc356d3bc586e7ff4cf3ebaff65e6791](https://github.com/forever5206526/brHades/commit/299cac7acc356d3bc586e7ff4cf3ebaff65e6791)
+- Commit 標題：中文化 NPC 顯示與隱藏錯誤狀態
+- 將 NPC 顯示／隱藏失敗訊息中的動態狀態值改為「顯示／隱藏」，避免終端訊息殘留英文。
