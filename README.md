@@ -388,3 +388,32 @@ Pandas 文件實際列出 47 個標籤：
 2. 再比對裝備索引與租賃時間系列：裝備位置、裝備切換、租期 tick 與登出／登入恢復。
 3. 再比對 `script4each*`、`searcharray`、`query_sql_async`：腳本狀態生命週期、迭代中 NPC／單位卸載、SQL callback 執行緒及回呼安全。
 4. 最後比對 `processhalt`、`unlockcmd`、`bonus_script*`：與 NPC Filter／Express 及 bonus 資料生命週期相依，應等底層架構穩定後整合。
+
+
+## 地圖標記逐項比對補充（2026-11-30）
+
+重新以 Pandas `MF_*` 實作符號對照 brHades `src/map/map.hpp`、`src/map/map.cpp` 及相關消費端後，確認「文件標記名稱沒有精確交集」不等於 24 項全部都要新增：
+
+| Pandas 標記 | brHades 對照結果 | 暫定處理 |
+|---|---|---|
+| `nobank` | brHades 已有 `MF_NOBANK` | 先比對功能條件及管理指令語意，優先沿用 |
+| `nocapture` | Pandas 自己將其映射到 `MF_NOPETCAPTURE`；brHades 已有 `MF_NOPETCAPTURE` | 可視為既有基礎能力的相容別名候選，需核對 Pandas 其他寵物捕捉條件 |
+| `nopet` | brHades 未找到 `MF_NOPET`；現有 `MF_NOPETCAPTURE` 只限制捕捉，不等於禁止寵物 | 需新增獨立功能 |
+| `nohomun` | brHades 未找到對應 `MF_NOHOMUN` | 待新增及檢查召喚／移動／戰鬥入口 |
+| `nomerc` | brHades 未找到對應 `MF_NOMERC` | 待新增及檢查傭兵召喚／續約／戰鬥入口 |
+| `noautoloot` | brHades 未找到對應 `MF_NOAUTOLOOT` | 待新增並接入掉落自動拾取 |
+| `notoken` | brHades 未找到對應 `MF_NOTOKEN` | 待新增並確認復活代幣、復活 bonus 等入口 |
+| `nomail` | brHades 未找到對應 `MF_NOMAIL` | 待新增並接入郵件送出／接收 |
+| `mobdroprate`、`mvpdroprate` | brHades 未找到對應參數化 mapflag | 待新增參數解析及一般／MVP 掉落計算 |
+| `maxheal`、`maxaspd`、`maxdmg_skill`、`maxdmg_normal` | brHades 未找到對應 Pandas 符號 | 待新增並接入治療、攻速及傷害上限計算 |
+| `hideguildinfo`、`hidepartyinfo`、`hidedamage` | brHades 未找到對應 Pandas 符號 | 待新增並接入封包／顯示流程 |
+| `noskill2`、`noslave`、`nouseitem`、`noattack`、`noattack2` | brHades 未找到對應 Pandas 符號 | 待新增並分別接入技能、從屬單位、道具及攻擊檢查 |
+
+本表中的「未找到」是對已搜尋符號及相關檔案的結果，不是已完成全域呼叫點證明。後續需逐項定位實際操作入口，避免只在 NPC 腳本或管理指令層擋住而漏掉其他伺服器入口。
+
+### 重要設計決策
+
+- 不新增與 brHades 已有 `MF_NOBANK` 重複的第二套銀行限制狀態。
+- `nocapture` 先評估以既有 `MF_NOPETCAPTURE` 做別名／相容層，不重複實作捕捉邏輯。
+- `nopet` 必須獨立於 `nocapture`，不可混為同一功能。
+- 參數化標記（倍率、傷害上限、攻速上限等）應先完成 mapflag 參數儲存與驗證層，再接入實際功能計算。
