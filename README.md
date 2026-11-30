@@ -875,3 +875,25 @@ Pandas 文件實際列出 47 個標籤：
 
 `doc/script_commands.txt` 已處理至第 6 類「其他指令」中的 `debugmes`／`errormes` 區段。後續由該位置繼續逐段翻譯，並同步核對命令參數與程式實際註冊名稱。
 
+## 追加操作紀錄：介面、單位與其他指令（2026-11-30）
+
+以下工作均直接提交至核心 Fork `forever5206526/brHades` 的 `main`：
+
+- [x] `d6af997bce2c58d2249e86724d978bb65eeab694`：翻譯其他指令與地圖標記參數。
+- [x] `00b6186dc93c042574245493ca38ccaa99da1352`：修正 Laphine 指令名稱並翻譯介面指令。
+- [x] `18b7ea5cfce9f6de6e0387d03131f57f6b46379e`：翻譯 Laphine 介面與單位控制指令。
+
+### 本輪完成範圍
+
+- [x] 翻譯 `logmes`、`globalmes`、`rand`、`viewpoint`、`viewpointmap`、`cutin`、`emotion`、`misceffect`、`soundeffect` 等指令參數。
+- [x] 修正範例中被誤翻譯的 `viewpoint` 指令名稱。
+- [x] 依核心原始碼確認 Laphine 升級函式名稱為 `laphine_upgrade()`，修正文件中錯誤翻譯的 `atualização_laphine()`。
+- [x] 翻譯背景音樂、PvP、atcommand／charcommand 綁定、攝影機、精煉、造型師、Laphine 合成與升級等介面指令參數。
+- [x] 翻譯銀行、附魔階級、聲望、物品改造、附魔、提示及彈出視窗指令參數。
+- [x] 翻譯單位移動、攻擊、傳送及停止移動指令參數。
+- [x] 修正 `unitwalk` 範例中座標分隔符號錯誤（`150.150` 改為 `150,150`）。
+
+### 接續位置
+
+`doc/script_commands.txt` 已進入第 6.1 節「單位相關指令」，目前處理至 `unitstopwalk`。下一步繼續檢查單位旗標、單位資訊查詢及後續指令，並逐項核對實際註冊名稱，避免將腳本函式或參數識別碼翻譯成自然語言。
+
