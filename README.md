@@ -1299,3 +1299,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - Commit 標題：中文化 NPC 事件與商店終端訊息
 - 本批中文化以物易物系統、NPC 啟用、事件計時器／佇列、傳送迴圈防護、商店購買錯誤、NPC 載入及部分 NPC／商店解析錯誤訊息。
 - 此批訊息仍須逐項核對格式化參數順序；尤其涉及重新排列 %s／%d 的訊息，必須以實際函式參數順序修正後才能視為驗收。
+
+
+### NPC 終端訊息格式化參數校驗（2026-11-30）
+
+- 核心檔案：[src/map/npc.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/npc.cpp)
+- 核心 Commit：[db641d15d2d9a9a7953f3348043b9718cd37a571](https://github.com/forever5206526/brHades/commit/db641d15d2d9a9a7953f3348043b9718cd37a571)
+- Commit 標題：校正 NPC 訊息格式化參數順序
+- 本批修正 npc_enable、NPC 傳送點／商店座標、NPC 腳本標籤及副本 NPC 複製訊息的 %s／%d 順序，維持與原始函式呼叫參數一致，避免格式錯誤或輸出內容錯置。
+- NPC 模組其餘終端訊息仍待續翻譯及完整參數核對。
