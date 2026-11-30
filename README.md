@@ -1234,3 +1234,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - Commit 標題：清理腳本手冊重複翻譯與殘留文字
 - 本批針對 resetlvl 至 skill／addtoskill 區段清除連續重複的中文翻譯行，移除殘留葡萄牙文片語，並校正悟靈士職業名稱。
 - 本批屬文件清理，不等於腳本已通過解析器或執行測試；仍需繼續檢查全檔自然語言、範例及參數識別碼。
+
+
+### HadePanda 品牌名稱統一（2026-11-30）
+
+- 核心檔案：[doc/script_commands.txt](https://github.com/forever5206526/brHades/blob/main/doc/script_commands.txt)
+- 核心 Commit：[9fb9138cff36087db86d476691f437124dadbd34](https://github.com/forever5206526/brHades/commit/9fb9138cff36087db86d476691f437124dadbd34)
+- Commit 標題：統一腳本手冊中的 HadePanda 品牌名稱
+- 已將腳本手冊內 9 處作為產品／伺服器暱稱使用的 brHades 字樣統一改為 HadePanda；核心來源儲存庫名稱、URL 與程式技術識別碼不作錯誤改名。
+- 後續仍須搜尋核心程式、其他文件、啟動器、設定及建置輸出中的品牌暱稱，逐項判斷是否屬於可改名的顯示文字。
