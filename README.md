@@ -1529,3 +1529,24 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 ### 下一個工作批次
 
 繼續對 `doc/script_commands.txt` 進行逐段語意審查，優先核對自然語言殘留、重複／錯誤識別碼及參數說明與原始碼註冊是否一致；每批修改後先讀回核心檔案驗證，再更新本 README。終端輸出盤點擴大至登入、角色、地圖、網頁伺服器啟動器及其他自有工具。所有後續自有 Commit 標題與說明均使用繁體中文。
+
+
+## 再次恢復核對與啟動器補正（2026-11-30）
+
+- 本次重新讀取正式進度庫 `main/README.md`，目前 Blob SHA：`70765b0ecc66316021093645680348ac22a4abfb`；正式進度庫最新原有 Commit：`be806ed084b93b72ac5c194612373651a5489f5d`（記錄 GitHub 實際狀態與本輪修正）。
+- 核心 Fork 與正式進度庫均僅核對到 `main` 分支。
+- 核心 Fork 最近三筆提交依序為：`e64cac10538b009b48bf1ebb099a3f1bd1f3b627`（中文化 Visual Studio 建置工作流程名稱）、`916e913a54ec2802fd7cc428993baba415d4c16e`（中文化伺服器啟動器終端輸出）、`238e56e8ad1a5d8b66f0f490c0aa1c3051c50073`（移除腳本手冊錯誤的葡萄牙文指令）。
+- 重新讀取 `doc/script_commands.txt`：目前 10,874 行，未找到 `obtertempos`；這只是殘留識別碼檢查，不代表完成全檔人工語意驗收。
+- 重新讀取 `tools/runserver.bat` 時，發現 `start` 模式仍殘留英文 `Starting all serv`（先前批次只完整替換 watch 模式），已補正為繁體中文。
+  - 補正 Commit：`6aac659762afae7165e6ec72f7bda4ce2f5ba4df`
+  - 寫入後讀回確認：英文提示不存在，啟動提示共兩處，分別對應 watch 與 start。
+- 現有 MSBuild workflow 已中文化顯示名稱，但矩陣仍只有 windows-latest × PRE／RE，僅有 Debug；VS2019／2022／2026 × Debug／Release × PRE／RE 的 12 格矩陣仍未建立，實際驗收仍為 0/12。
+- 核心 README Blob SHA：`48769233ef8ca601db4e688fabe1d0d341eb1aea`，產品名稱為 HadePanda，來源與授權識別保留規則已明列。
+- 本輪未執行 Windows 批次檔、GitHub Actions、腳本執行或編譯；不得標示為通過。
+
+### 目前接續位置
+
+1. 完成 `doc/script_commands.txt` 逐段語意人工驗收，不能只依關鍵字掃描。
+2. 繼續盤點登入、角色、地圖、網頁伺服器啟動器及其他工具的終端輸出與 HadePanda 品牌顯示名稱。
+3. 修正並擴充 Visual Studio 三版本 × 四組態的 12 格工作流程及本機 PowerShell 腳本。
+4. 依正式 README 既有規劃繼續 NPC Filter／Express、地圖標記、效果調整器及其他 Pandas 功能的底層語意比對與移植。
