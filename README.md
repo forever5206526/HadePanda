@@ -1367,3 +1367,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - Commit 標題：修正角色伺服器訊息參數並補齊錯誤中文化
 - 修正角色載入資料摘要、性別代碼、無效技能／快捷鍵、設定解析參數不足及資料表缺失等訊息的繁體中文敘述。
 - 依實際參數順序修正性別、技能、快捷鍵及資料表載入訊息的格式化佔位符，避免輸出欄位錯置；補上角色伺服器連接埠繫結錯誤中文化。
+
+
+### 登入伺服器初始化錯誤訊息補齊（2026-11-30）
+
+- 核心檔案：[src/login/login.cpp](https://github.com/forever5206526/brHades/blob/main/src/login/login.cpp)
+- 核心 Commit：[7fbce99484e2431d89fbe5925420bbd5e8a1ad6d](https://github.com/forever5206526/brHades/commit/7fbce99484e2431d89fbe5925420bbd5e8a1ad6d)
+- Commit 標題：中文化登入伺服器初始化與連接埠錯誤
+- 補齊帳號引擎不存在、初始化失敗及連接埠繫結失敗等登入伺服器致命錯誤訊息。
