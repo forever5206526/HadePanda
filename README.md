@@ -1433,3 +1433,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - Commit 標題：中文化狀態系統終端錯誤與除錯訊息
 - 本批中文化外觀資料缺漏、狀態變更、SC_SPIRIT 技能 ID、狀態效果未實作、INFINITE_TICK 套裝 bonus、計時器空指標／不相符及無效狀態常數等訊息。
 - 保留 SC_*、INFINITE_TICK、NoWarning 與格式化參數；尚未執行編譯與遊戲內狀態測試。
+
+
+### 技能系統終端訊息中文化（2026-11-30）
+
+- 核心檔案：[src/map/skill.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/skill.cpp)
+- 核心 Commit：[7234c577f999d8d6b61d2d6eb23541db64f11edd](https://github.com/forever5206526/brHades/commit/7234c577f999d8d6b61d2d6eb23541db64f11edd)
+- Commit 標題：中文化技能系統終端錯誤與除錯訊息
+- 本批中文化技能配置、施放結束、計時器、技能群組、冷卻上限、資料庫容量及技能傷害資料解析等訊息，並翻譯原始碼中已停用的除錯輸出註解。
+- 保留技能 ID、配置識別碼、MAX_* 常數與格式化參數；尚待參數順序複核及編譯驗證。
