@@ -26,7 +26,7 @@
 - `src/` 包含 `char/`、`common/`、`config/`、`custom/`、`login/`、`map/`、`tool/`、`web/`。
 - `.github/workflows/` 已有 clang、CMake、GCC、MSBuild、build modes、packet versions、VIP 及 NPC DB validation 工作流程。
 - `doc/` 已有 `atcommands.txt`、`script_commands.txt`、`mapflags.txt`、`item_bonus.txt` 等對應文件，後續必須以實際內容比對，不能假定缺少功能。
-- 目前連線對 brHades 的 GitHub 權限回報為 `pull=true, push=false`。因此本連線不能直接向原始 brHades 的 `main` 或其分支推送；不得宣稱已推送或合併。需要在可寫入的 fork 工作，再以 PR 整合。
+- 核心開發 Fork 已建立為 `forever5206526/brHades`，目前已核對其 `main` 可讀取，且本專案後續修改以該 Fork 的 `main` 為準；上游 `AoShinRO/brHades` 仍為來源基底，不得將 Fork 的提交描述成已合併至上游。
 
 ## Pandas 五份官方文件讀取紀錄
 
@@ -68,10 +68,11 @@
 
 ## 尚未完成工作與執行順序
 
-### A. 建立可寫入的核心工作環境
-- [ ] 確認可用的 brHades fork；目前原始核心庫權限只有讀取。
-- [ ] 以 brHades `main` 的核對 HEAD 建立獨立工作分支。
-- [ ] 核對 fork 與核心基底的提交差異，避免基底漂移或覆蓋自訂修改。
+### A. 核心開發 Fork 與分支
+- [x] 已建立可用的核心開發 Fork：`forever5206526/brHades`。
+- [x] 已核對核心 Fork 目前只保留 `main` 分支；正式進度庫 `forever5206526/HadePanda` 目前也只保留 `main` 分支。
+- [ ] 持續核對 Fork 與上游核心基底的提交差異，避免基底漂移或覆蓋自訂修改。
+- [ ] 未經明確必要性及使用者要求，不建立其他分支；所有後續修改直接提交 Fork `main`。
 
 ### B. 五類功能逐項對照
 - [ ] 管理指令：逐條對照 brHades 的 `src/`、既有管理指令註冊及資料庫載入機制。
@@ -101,9 +102,9 @@
 
 ## 目前執行位置與下一步
 
-目前位於「基線盤點／功能對照」階段。五份官方文件已完整讀取，但尚未完成逐項程式碼對照，亦未開始宣稱任何 Pandas 功能已移植。
+目前工作分為兩條並行線：一是核心 Fork `main` 的 HadePanda 品牌更名及繁體中文文件整理；二是 Pandas 五類功能的底層架構比對與移植規劃。核心 Fork 已可用，無須再等待建立 fork；但五類功能逐項語意對照、實際移植與完整建置驗收仍未完成。
 
-下一個具體步驟：取得 brHades 可寫入 fork，並從 `src/map/`、`src/common/`、`src/map/script.cpp` 及對應既有文件開始，盤點 mapflag、script command、事件標籤及 bonus 的註冊與實作位置，建立第一版功能對照矩陣。
+下一步應以核心 Fork `main` 的實際檔案為準，完成文件全檔校對及終端機輸出盤點，同時繼續追查 NPC Filter／Express、mapflag 與 bonus 的底層執行路徑。
 
 ## 驗收總狀態
 
@@ -112,8 +113,8 @@
 - 指定功能實際移植：未完成。
 - brHades 原有架構／自訂功能保留驗證：未完成。
 - VS2019／2022／2026 共 12 格 x64 完整重建：0/12。
-- fork 工作分支與 PR：尚未建立。
-- 原始 brHades `main` 推送／合併：未完成（目前權限唯讀）。
+- 核心 Fork `main`：已存在並持續直接提交；目前未建立 PR。
+- 上游 AoShinRO/brHades `main`：尚未合併 HadePanda 的專案變更；不得將 Fork 狀態視為上游已更新。
 - 專案最終驗收：未完成。
 
 
@@ -748,16 +749,7 @@ Pandas 文件實際列出 47 個標籤：
 
 ### 分支整理狀態
 
-目前核心 Fork 仍可見以下 4 個分支：
-
-- `main`
-- `feature/hadepanda-full-rename`
-- `feature/hadepanda-commit-zh`
-- `backup/pre-commit-translation-20261130`
-
-- [ ] 目標仍是完成整合後只保留 `main`。
-- [ ] 上述 3 個非 `main` 分支尚未刪除；目前可用 GitHub 操作介面未提供刪除分支的操作，因此不得將分支清理標示為完成。
-- 備份分支在確認不再需要且具備可用刪除操作前，維持現狀，不宣稱已清除。
+以上分支清單為先前盤點時的歷史紀錄，已不再代表目前狀態。2026-11-30 最新核對結果：核心 Fork `forever5206526/brHades` 僅有 `main`；正式進度庫 `forever5206526/HadePanda` 僅有 `main`。先前曾建立的 feature／backup 分支已不在目前分支清單中。
 
 ### 接續執行順序
 
@@ -778,7 +770,7 @@ Pandas 文件實際列出 47 個標籤：
 ### 本次已完成並核對
 
 - [x] 將 `brHades.sln` 更名為 `HadePanda.sln`，保留原方案內容及專案 GUID。
-- [x] 將 `brHades.slnLaunch` 更名為 `HadePanda.slnLaunch)，保留原啟動設定及四個伺服器專案啟動項目。
+- [x] 將 `brHades.slnLaunch` 更名為 `HadePanda.slnLaunch`，保留原啟動設定及四個伺服器專案啟動項目。
 - [x] 更新 `.github/workflows/build_servers_msbuild.yml` 的兩處 MSBuild 方案路徑，改為 `HadePanda.sln`。
 - [x] 從核心 Fork `main` 移除舊的 `brHades.sln` 與 `brHades.slnLaunch`。
 - [x] 重新讀取新方案檔、新啟動設定及建置工作流程，並檢查 Git tree：新檔案存在、舊檔案不存在，workflow 已使用新方案檔名。
@@ -1049,3 +1041,54 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 
 以上是 Git 提交歷史訊息重建紀錄。備份分支建立狀態是重建當時的紀錄，不代表備份分支目前仍存在；目前分支清單須另行以 GitHub 實際狀態核對。
 
+
+
+## 最新 GitHub 狀態同步（2026-11-30）
+
+本節為目前狀態的優先依據；若前文歷史紀錄與本節不同，以本節及 GitHub 當下實際內容為準。
+
+### 儲存庫與分支核對
+
+- [x] 核心開發 Fork：`forever5206526/brHades`。
+- [x] 正式進度紀錄庫：`forever5206526/HadePanda`。
+- [x] 核心 Fork 目前僅有 `main` 分支。
+- [x] 正式進度紀錄庫目前僅有 `main` 分支。
+- [x] 本輪核對時，兩個儲存庫均未列出先前的 feature／backup 分支。
+- [ ] 上游 `AoShinRO/brHades` 尚未合併本 Fork 的 HadePanda 專案變更。
+
+### 核心 Fork 最新提交
+
+截至本次查詢，核心 Fork `main` 最近可見的專案提交如下：
+
+- `a66f22bf8ac973776ab93ca9625118e662d0a54a`：翻譯製作與裝備管理指令說明。
+- `901f9796929f639b834ac704db1c962c303ee0db`：修正物品群組與物品技能文件識別碼。
+- `45407c9a2b274e9029ef43e86938d34c2317c00b`：翻譯物品指令參數並修正腳本範例。
+
+以上為 GitHub 提交搜尋結果中最近的提交紀錄；後續仍應在每次更新時重新核對 HEAD，不將舊 SHA 當成永久最新版本。
+
+### HadePanda Visual Studio 方案更名
+
+- [x] 核心 Fork `main` 已存在 `HadePanda.sln`。
+- [x] 已確認舊的 `brHades.sln` 在核心 Fork `main` 無法讀取（GitHub 回傳 404），與舊檔移除紀錄一致。
+- [x] 已讀取 `HadePanda.sln`，確認方案檔可由 GitHub 取得。
+- [x] 已記錄 `HadePanda.slnLaunch` 及 MSBuild workflow 路徑更名工作。
+- [ ] 尚未以 Visual Studio 實際開啟方案並完成建置；方案檔更名完成不等於編譯驗收完成。
+
+### 文件中文化與 Commit 狀態
+
+- [x] 核心 Fork `main` 已持續提交腳本指令手冊的繁體中文翻譯及識別碼修正；最近提交包含物品、物品群組、物品技能、製作與裝備管理章節。
+- [ ] `doc/script_commands.txt` 全檔葡萄牙文殘留、識別碼、參數簽名及範例語法驗收尚未完成。
+- [ ] `doc/atcommands.txt` 全檔語言殘留與章節完整性驗收尚未完成。
+- [ ] 終端機所有專案自有輸出尚未完成全面中文化及成功／失敗情境驗收。
+- [x] 後續專案自有 Git Commit 標題與說明均須使用繁體中文；上游原始歷史及必要技術識別名稱不任意改寫。
+
+### 目前驗收基準
+
+- Pandas 五份官方文件完整讀取：完成。
+- 五類功能逐項語意與底層程式碼對照：未完成。
+- Pandas 指定功能實際移植：未完成。
+- NPC Filter／Express 架構實作：未完成。
+- mapflag 與 bonus 擴充實作：未完成。
+- Visual Studio 2019／2022／2026 × Debug／Release × PRE／RE：仍為 0/12，除非後續取得實際建置紀錄。
+- 終端機全面繁體中文化：已建立規範，實際盤點與驗收未完成。
+- 上游整合：未完成。
