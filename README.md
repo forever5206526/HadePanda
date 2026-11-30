@@ -1415,3 +1415,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 核心 Commit：[0f7e8c5c586788d8cd4043801ebeaec18463378d](https://github.com/forever5206526/brHades/commit/0f7e8c5c586788d8cd4043801ebeaec18463378d)
 - Commit 標題：校正副本終端訊息參數順序
 - 本批修正副本建立時角色／隊伍／公會／氏族 ID 與副本名稱，以及未知模式訊息的佔位符順序，確保對應原始參數。
+
+
+### 單位移動與計時器終端訊息中文化（2026-11-30）
+
+- 核心檔案：[src/map/unit.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/unit.cpp)
+- 核心 Commit：[833d3d9e4f63ce93fcc81425951134b161adb74a](https://github.com/forever5206526/brHades/commit/833d3d9e4f63ce93fcc81425951134b161adb74a)
+- Commit 標題：中文化單位移動與計時器終端訊息
+- 本批中文化單位傳送失敗、不可行走目標格、技能計時器刪除錯誤、玩家移除地圖時的異常狀態追蹤及影痕效果上限警告。
+- 保留單位 ID、AID／CID、狀態欄位、呼叫位置及格式化參數。
