@@ -2951,3 +2951,10 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 本批 Commit：`0585c809d59b189a4a85308bc74e223021b7d74b`。
 - [x] 保留地圖內部名稱、資源檔版本日期、地圖識別碼及原有地圖順序。
 - [ ] 其餘地圖分類註解仍需逐段掃描；客戶端資源檔名稱與地圖識別碼不翻譯。
+
+### 頻道與跨伺服器設定檔註解繁體中文化（2026-12-01）
+
+- [x] 核心 Fork `conf/channels.conf`：翻譯頻道顏色、私人頻道、頻道結構、成員通知、管理權限及公會／地圖頻道設定註解；保留設定鍵、顏色名稱、頻道型別常數及預設值。Commit：`9bd87e4c87b64db86c3c541d71a00fa92af0d007`。
+- [x] 核心 Fork `conf/inter_server.yml`：翻譯儲存空間欄位、SQL 資料表及 VIP 儲存空間使用說明。Commit：`dfef9e6d1989c45f345e88c8726f63038ff105e3`。
+- [x] 複查 `conf/battle_athena.conf`、`conf/web_athena.conf`、`conf/readme.md`、`conf/grf-files.txt`：主要說明已為繁體中文。
+- [ ] `conf/maps_athena.conf` 仍需掃描其他地圖區段標題；上游資源檔版本及正式地圖名稱保留原文。
