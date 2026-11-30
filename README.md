@@ -2320,3 +2320,14 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 尚未執行 quest_db.yml 載入測試或任務變數腳本測試。
 
 **下一個接續位置：** `doc/status.txt`、`doc/status_change.txt`、`doc/packet_client.txt`、`doc/packet_interserv.txt`。移植工作仍暫停。
+
+
+### 狀態變更資料庫結構文件翻譯完成（2026-12-01）
+
+- [x] `doc/status.txt` 已完成繁體中文化，涵蓋 Status、Icon、DurationLookup、States、CalcFlags、Opt1／Opt2／Opt3、Options、Flags、MinDuration、MinRate、Fail、EndOnStart、EndReturn、EndOnEnd、Script 與 Notes。
+- [x] 保留 SC_*、EFST_*、SCS_*、技能常數、狀態旗標、函式名稱、設定鍵及原始碼註解中的參照網址。
+- [x] 讀回核對 320 行文件。
+- Commit：`80e1b5d7910ecedd2b461eb0d510aad96235b375`
+- [ ] 尚未逐項與 status.yml、status.cpp 的列舉及狀態行為交叉驗證。
+
+**下一個接續位置：** `doc/status_change.txt`（狀態清單與 val1／val2／val3 說明）。移植工作仍暫停。
