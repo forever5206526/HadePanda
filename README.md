@@ -1,1 +1,117 @@
-# HadePanda
+# HadePanda｜brHades × Pandas 雲端自主開發
+
+## 專案目標與最高原則
+
+以 `AoShinRO/brHades` 為唯一核心基底，保留 brHades 原有架構、自訂功能及既有修改；選擇性移植 `PandasWS/Pandas` develop 的指定功能。禁止以 Pandas 整套覆蓋 brHades。所有移植項目均須完成架構比對、相依性分析、實作及驗證，不能以文件複製或空殼指令視為完成。
+
+本文件是本專案唯一正式說明及進度資料庫。跨對話恢復一律先讀取本文件及核對 GitHub 實際檔案、分支與 Commit；聊天內容不構成完成證據。
+
+## 儲存庫與分支
+
+| 用途 | 儲存庫 | 分支 |
+|---|---|---|
+| 核心基底 | [AoShinRO/brHades](https://github.com/AoShinRO/brHades) | `main` |
+| 正式進度紀錄 | [forever5206526/HadePanda](https://github.com/forever5206526/HadePanda) | `main` |
+| Pandas 功能參考 | [PandasWS/Pandas](https://github.com/PandasWS/Pandas) | `develop` |
+
+## 核心基底初始核對
+
+核對日期：2026-11-30
+
+- brHades 預設分支：`main`
+- 核對到的 brHades HEAD：`cffe264644a32e059a505d744587c1e696c67ac0`
+- HEAD 提交：`Fix badge links in README.md (#239)`
+- HEAD 提交時間：2026-08-26 15:56:14 UTC
+- brHades 根目錄包含 `brHades.sln`、`CMakeLists.txt`、`src/`、`db/`、`conf/`、`npc/`、`sql-files/`、`tools/`。
+- `src/` 包含 `char/`、`common/`、`config/`、`custom/`、`login/`、`map/`、`tool/`、`web/`。
+- `.github/workflows/` 已有 clang、CMake、GCC、MSBuild、build modes、packet versions、VIP 及 NPC DB validation 工作流程。
+- `doc/` 已有 `atcommands.txt`、`script_commands.txt`、`mapflags.txt`、`item_bonus.txt` 等對應文件，後續必須以實際內容比對，不能假定缺少功能。
+- 目前連線對 brHades 的 GitHub 權限回報為 `pull=true, push=false`。因此本連線不能直接向原始 brHades 的 `main` 或其分支推送；不得宣稱已推送或合併。需要在可寫入的 fork 工作，再以 PR 整合。
+
+## Pandas 五份官方文件讀取紀錄
+
+以下五份 develop 文件已於 2026-11-30 透過 GitHub 來源完整讀取，取得完整文字內容並確認檔案長度。讀取完成不等於功能已移植。
+
+| 官方文件 | 行數 | 字元數 | 讀取狀態 | 移植狀態 |
+|---|---:|---:|---|---|
+| [pandas_atcommands.txt](https://github.com/PandasWS/Pandas/blob/develop/doc/pandas_atcommands.txt) | 89 | 1,876 | 已完整讀取 | 尚未完成逐項程式碼對照 |
+| [pandas_script_commands.txt](https://github.com/PandasWS/Pandas/blob/develop/doc/pandas_script_commands.txt) | 3,463 | 82,839 | 已完整讀取 | 尚未完成逐項程式碼對照 |
+| [pandas_events.txt](https://github.com/PandasWS/Pandas/blob/develop/doc/pandas_events.txt) | 1,266 | 25,067 | 已完整讀取 | 尚未完成逐項程式碼對照 |
+| [pandas_mapflags.txt](https://github.com/PandasWS/Pandas/blob/develop/doc/pandas_mapflags.txt) | 310 | 6,502 | 已完整讀取 | 尚未完成逐項程式碼對照 |
+| [pandas_bonus.txt](https://github.com/PandasWS/Pandas/blob/develop/doc/pandas_bonus.txt) | 355 | 8,011 | 已完整讀取 | 尚未完成逐項程式碼對照 |
+
+初步辨識到的文件主題：
+- 管理指令：光環及 Laphine 資料庫相關管理指令等。
+- 腳本指令：角色朝向、銀行、副本玩家數、背包／倉庫索引操作、快捷鍵、裝備租期、狀態檢查、批次腳本執行等。
+- 事件標籤：物品、技能、裝備、交易／倉庫、隊伍／公會、狀態計算及即時 Express／Filter 事件等。
+- 地圖標記：noautoloot、notoken、nocapture、nomail、倍率／傷害上限、nopet、nohomun、nomerc、noattack 等。
+- 效果調整器：復活回血、技能距離、技能前置條件解除、狀態條件傷害、最終種族／類型傷害及最大 HP 承傷限制等。
+
+## Visual Studio 驗收規格
+
+正式建置環境只採用 Visual Studio，目標為 VS2019、VS2022、VS2026。每個版本必須完成以下四種 x64 組態的 Clean + Rebuild：
+
+| Visual Studio | Debug PRE | Debug RE | Release PRE | Release RE |
+|---|---|---|---|---|
+| VS2019 | 未執行 | 未執行 | 未執行 | 未執行 |
+| VS2022 | 未執行 | 未執行 | 未執行 | 未執行 |
+| VS2026 | 未執行 | 未執行 | 未執行 | 未執行 |
+
+總計 12 次完整重建。任何未實際執行的組態不得標記通過。需要同時提供本機 PowerShell 重建腳本及可在 fork 執行的 GitHub Actions Windows 矩陣，保存每格建置紀錄。
+
+## 已完成工作
+
+1. 建立本正式進度庫 README 作為唯一進度紀錄入口。
+2. 核對正式進度庫 `main`，初始提交為 `f2989ed1d2986b94d47ff01f54dac74ec52771d6`（Initial commit）。
+3. 核對 brHades `main` 的 HEAD、根目錄結構、主要原始碼目錄及既有工作流程。
+4. 完整讀取上述五份 Pandas 官方文件並記錄行數、字元數及初步功能範圍。
+
+## 尚未完成工作與執行順序
+
+### A. 建立可寫入的核心工作環境
+- [ ] 確認可用的 brHades fork；目前原始核心庫權限只有讀取。
+- [ ] 以 brHades `main` 的核對 HEAD 建立獨立工作分支。
+- [ ] 核對 fork 與核心基底的提交差異，避免基底漂移或覆蓋自訂修改。
+
+### B. 五類功能逐項對照
+- [ ] 管理指令：逐條對照 brHades 的 `src/`、既有管理指令註冊及資料庫載入機制。
+- [ ] 腳本指令：逐條對照腳本解析、參數型別、執行上下文及既有同名指令。
+- [ ] 事件標籤：盤點事件註冊、觸發點、Filter／Express 語意及 `run_func` 限制。
+- [ ] 地圖標記：逐條對照地圖標記解析、儲存結構、地圖載入及執行時檢查。
+- [ ] 效果調整器：逐條對照 bonus 解析、資料結構、狀態計算、傷害計算及相依常數。
+- [ ] 建立功能矩陣：每項標記為「brHades 已有／部分具備／缺少／不相容／待驗證」，附上對應檔案與符號位置。
+- [ ] 依相依性安排移植批次，先處理共用資料結構與註冊機制，再處理功能呼叫點。
+
+### C. 實作與測試
+- [ ] 在 fork 工作分支實際實作優先項目，不以空殼註冊代替。
+- [ ] 為新增功能補上可重現的測試或測試腳本。
+- [ ] 執行可用的靜態檢查與功能測試，記錄完整結果及限制。
+
+### D. Visual Studio 12 格驗收
+- [ ] 建立本機 PowerShell x64 Clean + Rebuild 腳本。
+- [ ] 建立 fork GitHub Actions VS2019／VS2022／VS2026 × Debug／Release × PRE／RE 矩陣。
+- [ ] 實際執行全部 12 格，保存 log、錯誤及警告摘要。
+- [ ] 修正相容性問題後重新執行受影響格，直到全部通過或明確記錄阻礙。
+
+### E. 整合及驗收
+- [ ] 將驗證通過的成果整合至 fork `main`。
+- [ ] 對原始核心提出 PR；未獲合併前不得宣稱已整合至 AoShinRO/brHades `main`。
+- [ ] 核對 PR、Commit、Actions 與測試紀錄。
+- [ ] 完成所有功能與驗收矩陣，列明尚存問題。
+
+## 目前執行位置與下一步
+
+目前位於「基線盤點／功能對照」階段。五份官方文件已完整讀取，但尚未完成逐項程式碼對照，亦未開始宣稱任何 Pandas 功能已移植。
+
+下一個具體步驟：取得 brHades 可寫入 fork，並從 `src/map/`、`src/common/`、`src/map/script.cpp` 及對應既有文件開始，盤點 mapflag、script command、事件標籤及 bonus 的註冊與實作位置，建立第一版功能對照矩陣。
+
+## 驗收總狀態
+
+- Pandas 五份文件完整讀取：完成。
+- 五類功能逐項對照：未完成。
+- 指定功能實際移植：未完成。
+- brHades 原有架構／自訂功能保留驗證：未完成。
+- VS2019／2022／2026 共 12 格 x64 完整重建：0/12。
+- fork 工作分支與 PR：尚未建立。
+- 原始 brHades `main` 推送／合併：未完成（目前權限唯讀）。
+- 專案最終驗收：未完成。
