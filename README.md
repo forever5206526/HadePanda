@@ -1183,3 +1183,15 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 盤點核心程式、啟動器、建置腳本及 GitHub Actions 中的專案自有終端機訊息，逐項中文化並保留技術工具原始輸出。
 - [ ] 盤點其他文件、設定及範例中應改為 HadePanda 的品牌暱稱；保留上游專案名稱與實際程式識別碼。
 - [ ] 每批核心修改後立即同步本 README，並重新讀取驗證。
+
+
+### 腳本指令手冊第二批校正（2026-11-30）
+
+- 核心檔案：[doc/script_commands.txt](https://github.com/forever5206526/brHades/blob/main/doc/script_commands.txt)
+- 核心 Commit：[1027d76efdac2e1b0fe6d7f2941b42251ab04d1e](https://github.com/forever5206526/brHades/commit/1027d76efdac2e1b0fe6d7f2941b42251ab04d1e)
+- Commit 標題：完成角色姿勢與變身指令說明中文化
+- 本批清理前一批區段殘留的葡萄牙文，中文化 sit／stand、disguise／undisguise、transform／active_transform 說明，並移除未經核心原始碼證實的錯誤狀態常數範例。
+- 同步修正婚姻、婚禮特效、離婚、收養、角色跟隨、玩家移動／技能封鎖及權限檢查範例中的指令識別碼；依 src/map/script.cpp 核對 marriage、wedding_effect、divorce、adopt、permission_check、permission_add、pcblockmove、pcblockskill 等實際函式。
+- 核對技能旗標常數後，修正為 SKILL_PERM、SKILL_TEMP、SKILL_TEMPLEVEL、SKILL_PERM_GRANT；不得將自然語言翻譯後的名稱當成腳本常數。
+- 此批只涵蓋局部區段，尚未完成 doc/script_commands.txt 全檔中文化及所有腳本範例的靜態／實際執行驗證。
+
