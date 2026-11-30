@@ -687,3 +687,33 @@ Pandas 文件實際列出 47 個標籤：
 - `f50001e`：陣列建立、複製與搜尋。
 
 已對第 1 類區段進行初步文字掃描，未發現常見葡萄牙文敘述詞殘留；仍需再校對程式範例、參數、函式名稱與語法正確性。第 2 類「資訊查詢指令」正文已開始處理，但尚未翻譯完成。
+
+
+### 腳本手冊資訊查詢指令持續翻譯（2026-11-30）
+
+核心 Fork 工作分支：`feature/hadepanda-full-rename`。
+
+已完成第 2 類「資訊查詢指令」的下列範圍：
+- 角色／帳號／NPC 資訊：`strcharinfo`、`convertpcinfo`、`strnpcinfo`。
+- 陣列資訊：`getarraysize`、`getelementofarray`。
+- 角色能力與識別：`readparam`、`getcharid`、`getnpcid`、`getchildid`、`getmotherid`、`getfatherid`、`ispartneron`、`getpartnerid`、`getlook`、`getsavepoint`、`getcharip`。
+- VIP／氣彈／逾時：`vip_status`、`vip_time`、`addspiritball`、`delspiritball`、`countspiritball`、`ignoretimeout`。
+- 裝備／物品資料：`getequipid`、`getequipuniqueid`、`getequipname`、`getitemname`、`getbrokenid`、`getequipisequiped`、`getequipisenableref`、`getequiprefinerycnt`、`getequipweaponlv`、`getequiparmorlv`、`getequippercentrefinery`、`getequiprefinecost`、`getareadropitem`、`getequipcardcnt)、`getinventorylist`、`cardscnt`、`getrefine`、`getnameditem`、`getitemslots`、`getiteminfo`、`getequipcardid`、`mergeitem`、`mergeitem2`、`getequiptradability`、`identifyall`、`getenchantgrade`、`getitempos`。
+- 地圖／時間／單位數量：`getmapxy`、`mapid2name`、`getgmlevel`、`getgroupid`、`gettimetick`、`gettime`、`gettimestr`、`getusers`、`getmapusers`、`getareausers`、`getunits`、`getmapunits`、`getareaunits`。
+- 公會資訊：`getguildname`、`getguildmember`、`getguildmaster`、`getguildmasterid`、`is_guild_leader`、`getcastlename`、`getcastledata`、`setcastledata`、`getgdskilllv`、`requestguildinfo`、`getmapguildusers`。
+- 技能與怪物資訊：`getskilllv`、`getskilllist`、`getrandmobid`、`getmonsterinfo`、`getmobdrops`、`skillpointcount`、`getscrate`。
+
+相關核心提交：
+- `86cec5a`：角色／NPC／陣列／能力資訊查詢。
+- `637bbf4`：角色、公會及 NPC 識別資訊。
+- `9a6578f`：VIP、氣彈與逾時控制。
+- `380cd38`：裝備欄位與精煉資訊。
+- `4c3a8a1`：武器、防具、精煉成本與掉落區域查詢。
+- `f5a5783`：物品清單與命名物品查詢。
+- `820e7e1`：物品資料、合併與鑑定指令。
+- `08d45ce`：地圖位置、群組與時間查詢。
+- `fa25ac2`：公會成員、城堡與技能查詢。
+- `931013a`：技能清單與隨機怪物查詢。
+- `cd99cb3`：怪物資料、掉落與技能點數查詢。
+
+第 2 類仍有後續命令尚未翻譯；第 3 類「條件檢查指令」已開始，尚未完成。後續須持續核對葡萄牙文文件中被翻譯錯誤的指令名稱，恢復真正的腳本函式／常數識別碼。
