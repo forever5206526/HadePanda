@@ -2367,3 +2367,15 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 後續修改一律使用完整行首標記定位（例如 `\nSC_NAME\t(`），避免命中其他狀態說明中的識別碼引用。
 
 **下一個接續位置：** `doc/status_change.txt` 的 `SC_FREEZING`；繼續掃描所有尚未中文化的 desc／val 行。移植工作仍暫停。
+
+
+### 狀態變更清單完整翻譯完成（2026-12-01）
+
+- [x] `doc/status_change.txt` 已完成全檔繁體中文化，涵蓋所有狀態變更的 `desc` 與 `val1`～`val4` 說明。
+- [x] 保留全部 SC_*、EFST_*、技能／屬性識別碼、數值公式、計時器欄位及原始狀態順序。
+- [x] 分批翻譯 14 次並持續讀回核對；最後文件維持 2,861 行，未刪除原始狀態區塊。
+- [x] 全檔掃描後，剩餘英文僅為必要的程式識別碼、數值縮寫（ATK、MATK、FLEE、ASPD、CRIT 等）、公式及數字，未發現英文自然語言說明殘留。
+- 最後一批翻譯 Commit：`0ab5be67af0fd2fa3c64b57c4474403c63687d6c`
+- [ ] 尚未逐項對照 status_db.yml、status.cpp 與客戶端 EFST 定義驗證所有 val 參數語意；本階段完成的是文件翻譯，不代表狀態功能測試通過。
+
+**下一個接續位置：** `doc/effect_list.md`、`doc/item_db.txt`、`doc/mob_db.txt`、`doc/packet_client.txt` 等尚未完成翻譯的文件。移植工作仍暫停。
