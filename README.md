@@ -1243,3 +1243,13 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - Commit 標題：統一腳本手冊中的 HadePanda 品牌名稱
 - 已將腳本手冊內 9 處作為產品／伺服器暱稱使用的 brHades 字樣統一改為 HadePanda；核心來源儲存庫名稱、URL 與程式技術識別碼不作錯誤改名。
 - 後續仍須搜尋核心程式、其他文件、啟動器、設定及建置輸出中的品牌暱稱，逐項判斷是否屬於可改名的顯示文字。
+
+
+## 終端機繁體中文化第一批：核心啟動訊息（2026-11-30）
+
+- 核心檔案：[src/common/core.cpp](https://github.com/forever5206526/brHades/blob/main/src/common/core.cpp)
+- 核心 Commit：[27ca65114a96e82e72bddcf47f65ca7d22ecae9b](https://github.com/forever5206526/brHades/commit/27ca65114a96e82e72bddcf47f65ca7d22ecae9b)
+- Commit 標題：統一核心啟動訊息並設定 UTF-8 主控台
+- 已將核心啟動階段的 SVN／Git 版本資訊、Windows 主控台事件、檔案大小限制、SVN 讀取錯誤、管理員／root 權限警告及工作目錄錯誤訊息改為繁體中文。
+- Windows 啟動時加入 SetConsoleOutputCP(CP_UTF8) 與 SetConsoleCP(CP_UTF8)，讓主控台以 UTF-8 顯示及讀取文字；尚未在 Windows 各 Visual Studio 組態實際編譯驗證，需納入後續 12 格建置。
+- 此批僅處理 src/common/core.cpp；其他伺服器模組的終端機訊息尚未完成盤點與中文化。
