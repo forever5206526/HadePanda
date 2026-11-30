@@ -798,3 +798,45 @@ Pandas 文件實際列出 47 個標籤：
 - [ ] 更新 VS2019／VS2022／VS2026 × Debug／Release × PRE／RE 的 12 格驗收紀錄；未實際執行前維持 0/12。
 
 本次僅完成 Visual Studio Solution 與 Launch 設定檔名，以及 MSBuild workflow 路徑更名；不代表所有 Project、執行檔與原始碼識別名稱均已完成更名。
+
+## 最新操作紀錄：腳本指令手冊持續繁體中文化（2026-11-30）
+
+本節為最新實際操作紀錄，優先於本文件較早的行數、分支與工作階段描述。
+
+### 核心 Fork 實際提交
+
+以下修改均直接提交至 `forever5206526/brHades` 的 `main`，沒有建立新分支：
+
+- [x] `88fc2920ae12890329034f6159380c268cd15c78`：翻譯怪物與 NPC 指令並修正範例語法。
+- [x] `d22ba6965b49b1fb93613ad10bcd948a6855caa9`：翻譯召喚怪物與 NPC 控制指令。
+- [x] `9325e2925a17622cda792adb63299be09e50c0b8`：翻譯 NPC 事件呼叫與計時器指令。
+
+### 本輪完成範圍
+
+- [x] 怪物尺寸常數恢復為實際可用的 `Size_Small`、`Size_Medium`、`Size_Large`；保留 `AI_*` 常數識別碼。
+- [x] 翻譯 `monster`、`areamonster`、`areamobuseskill`、`killmonster`、`killmonsterall`、`strmobinfo`、`mobcount`、`clone`、`summon`、`addmonsterdrop`、`delmonsterdrop`、`mob_setidleevent`。
+- [x] 翻譯 NPC 啟用／停用、隱藏、卸載、複製、偽裝、事件呼叫、對話訊息、聊天室訊息、顯示設定及計時器相關說明。
+- [x] 修正錯誤翻譯的 `permission_add`、`permission_remove` 函式名稱。
+- [x] 修正怪物任務範例中事件標籤與變數名稱不一致、座標參數格式錯誤等問題。
+- [x] 修正 NPC 事件範例中被翻譯成葡萄牙文的事件標籤／函式名稱，恢復 `OnEmote`、`emotion` 等可執行識別碼。
+- [x] 保留程式函式、事件標籤、常數、參數及設定路徑；僅翻譯自然語言說明與範例訊息。
+
+### 分支狀態重新核對
+
+2026-11-30 本輪重新查詢 GitHub 分支清單：
+
+- `forever5206526/HadePanda`：只剩 `main`。
+- `forever5206526/brHades`：只剩 `main`。
+
+因此，本文件較早章節中提及核心 Fork 尚有 `feature/*` 或 `backup/*` 分支的描述已過時，以本節最新核對結果為準。後續所有修改繼續直接提交 `main`，不得建立其他分支。
+
+### 尚未完成與下一步
+
+- [ ] `doc/script_commands.txt` 尚有後續章節及參數簽名需要逐段檢查；本輪完成範圍不代表整份手冊已完成。
+- [ ] 繼續由 NPC 計時器章節後方逐段翻譯，並同步修正被錯誤翻譯的腳本識別碼。
+- [ ] 全檔完成後，檢查葡萄牙文殘留、章節順序、指令簽名、事件標籤、常數、範例語法及引用文件。
+- [ ] 之後完整校對 `doc/atcommands.txt`，再依序處理其他文件與設定說明。
+- [ ] Visual Studio 12 格 x64 Clean + Rebuild 尚未實際執行；目前仍為 0/12，不得標記通過。
+
+本輪是文件翻譯與範例修正，不代表 Pandas 功能移植、程式編譯或遊戲內回歸測試已完成。
+
