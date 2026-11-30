@@ -2958,3 +2958,10 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `conf/inter_server.yml`：翻譯儲存空間欄位、SQL 資料表及 VIP 儲存空間使用說明。Commit：`dfef9e6d1989c45f345e88c8726f63038ff105e3`。
 - [x] 複查 `conf/battle_athena.conf`、`conf/web_athena.conf`、`conf/readme.md`、`conf/grf-files.txt`：主要說明已為繁體中文。
 - [ ] `conf/maps_athena.conf` 仍需掃描其他地圖區段標題；上游資源檔版本及正式地圖名稱保留原文。
+
+### 地圖資源版本與章節註解第二輪繁體中文化（2026-12-01）
+
+- [x] 核心 Fork `conf/maps_athena.conf`：再翻譯 125 個地圖章節、版本說明及副本分類註解，涵蓋各集地圖、戰場、紀念副本、幻影副本、轉職地圖、等級上限擴充及活動地圖。
+- [x] 本批 Commit：`37bd6deaf81b86a672fcc1b0a900b639c9be01c0`。
+- [x] 保留地圖識別碼、客戶端資源檔名稱、版本日期及正式技術名稱。
+- [ ] 尚有少數 kRO／Sakray 資源版本需求註解與英文資源名稱，需再掃描；不翻譯地圖 ID 或資源檔名。
