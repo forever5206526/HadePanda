@@ -1350,3 +1350,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 核心 Commit：[fe5d64e88fe67ec6d1168ead8e2bae8743d4c7c5](https://github.com/forever5206526/brHades/commit/fe5d64e88fe67ec6d1168ead8e2bae8743d4c7c5)
 - Commit 標題：中文化核心重複啟動錯誤訊息
 - 將核心重複啟動的致命錯誤訊息改為繁體中文；核心啟動模組的主控台訊息已完成初步翻譯，仍待編譯與 Windows UTF-8 顯示驗證。
+
+
+### 地圖伺服器致命錯誤與語系訊息補齊（2026-11-30）
+
+- 核心檔案：[src/map/map.cpp](https://github.com/forever5206526/brHades/blob/main/src/map/map.cpp)
+- 核心 Commit：[f93504856963fd87f967437fbba5f4168c9ee527](https://github.com/forever5206526/brHades/commit/f93504856963fd87f967437fbba5f4168c9ee527)
+- Commit 標題：補齊地圖伺服器致命錯誤與語系訊息中文化
+- 補齊地圖伺服器地圖載入狀態、當機時角色儲存警告、跨伺服器設定檔說明，以及訊息語系查找／備援語系提示。
