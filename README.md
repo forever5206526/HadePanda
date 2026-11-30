@@ -1215,3 +1215,13 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - 本批翻譯 NPC 計時器範例、NPC 移動速度及停止旗標說明、單位資料範例、任務狀態說明與隊伍變更訊息。
 - 將 npcstop 旗標說明修正為位元遮罩語意，保留 USW_* 常數與位元 OR 語法；未改動可執行指令名稱。
 - 全檔葡萄牙文掃描仍會持續進行；本批不代表整份文件已完成。
+
+
+### 腳本指令手冊第五批識別碼及文字修正（2026-11-30）
+
+- 核心檔案：[doc/script_commands.txt](https://github.com/forever5206526/brHades/blob/main/doc/script_commands.txt)
+- 核心 Commit：[360bd611e4ea0f40fb55b50d00e5d0346bd1f9dc](https://github.com/forever5206526/brHades/commit/360bd611e4ea0f40fb55b50d00e5d0346bd1f9dc)
+- Commit 標題：修正商店搜尋與腳本範例中的葡萄牙文識別碼
+- 本批處理技能、效果、bonus、autobonus 說明中殘留的葡萄牙文，並將錯誤翻譯的商店搜尋範例修正為 searchstores 及正確的特殊地圖值 all。
+- 將搜尋物品範例的區域變數名稱由葡萄牙文 nome 改為 item_name，並同步修改所有引用；區域變數名稱本身雖可自訂，仍統一為清楚的技術命名。
+- 本批僅修正已辨識的字串與範例，尚未完成整份腳本手冊的程式解析驗證。
