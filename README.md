@@ -3222,3 +3222,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 重新掃描 `conf/` 根目錄設定檔：`log_athena.conf`、`login_athena.conf`、`map_athena.conf`、`packet_athena.conf`、`script_athena.conf`、`subnet_athena.conf`、`web_athena.conf` 的說明文字已為繁體中文；英文命中主要為函式名稱、設定鍵、網域、協定名稱、地圖識別碼及技術術語。
 - [ ] `conf/maps_athena.conf` 尚有部分舊版客戶端資源日期與地圖正式名稱需要逐段核對；不翻譯地圖 ID、GRF 資源檔名或客戶端版本識別碼。
 - [ ] 本批尚未執行設定解析、YAML 驗證或伺服器啟動測試。
+
+
+### 登入設定修補名稱中文釋義補充（2026-12-01）
+
+- [x] 核心 Fork `conf/login_athena.conf`：為客戶端差異修補名稱 `Remove 4/6 letter User Name limit` 補上「移除 4／6 字元使用者名稱長度限制」中文釋義，保留原始英文名稱以利搜尋及對照客戶端修補。
+- [x] Commit：`59580a41500531b275a6f84b00e43b5fa5411b19`。
+- [x] 重新讀取 `conf/maps_athena.conf`：已確認本輪處理的 Akaru's SuperGRF 版本註記、地區標題及資源說明已更新；其餘英文內容主要為地圖識別碼、客戶端資源檔名、版本日期及正式名稱。
+- [ ] 尚未執行設定解析器或伺服器啟動測試。
