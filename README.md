@@ -3137,3 +3137,10 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `3rdparty/README.txt`：翻譯第三方函式庫索引說明，保留 CMake、httplib、libconfig、MySQL、PCRE、zlib、JSON、yaml-cpp 名稱及原始來源網址。Commit：`006bae6aba27ea472c8b972a8ff0862f261828c2`。
 
 - [x] 核心 Fork `tools/docker/README.md`：移除 Docker 建置、啟動及資料庫初始化步驟，改為繁體中文備註，明確說明 HadePanda 正式建置與驗證僅以 Visual Studio 為支援方式；Docker 檔案僅保留上游相容性用途。Commit：`9f3a1b9f6aa3c27f172d1bb6df07326529f0ec56`。
+
+### 多語系翻譯資料用途確認（2026-12-01）
+
+- [x] 已追查 `db/translated/database_*.lua` 的來源提交與程式引用：這些檔案供選用的 `TRANSLATION_API` 功能載入及儲存 NPC 對話翻譯，`src/map/map.cpp` 會依語系代碼讀取對應檔案。
+- [x] `TRANSLATION_API` 在 `src/config/core.hpp` 目前為未啟用的選用編譯旗標；仍保留多語系資料，避免刪除後破壞此功能的可選用性。
+- [x] `db/translated/arquivos_processados_pt.txt` 是巴西葡萄牙文翻譯作業的檔案追蹤清單，與該翻譯功能的歷史提交相關；不屬於一般操作文件。
+- [ ] 多語系資料是否要改為僅支援繁體中文，屬於功能與資料遷移決策；本輪不擅自刪除語系資料或變更翻譯 API。
