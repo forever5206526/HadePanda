@@ -3162,3 +3162,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `conf/login_athena.conf`：翻譯密碼加密相容性及 MD5 雜湊檢查文件參照的英文註解；保留設定鍵與客戶端標籤。Commit：`a146639e68e00c9bd52b81b77a8d3a761e9d1037`。
 - [x] 複查 `conf/import/` 與 `conf/import-tmpl/`：`atcommands.yml`、`groups.yml`、`inter_server.yml` 的正式檔與範本均為繁體中文且內容一致；空白匯入檔維持原狀。
 - [ ] 尚需繼續逐檔檢查 `conf/` 其餘設定檔，並以實際設定解析及伺服器啟動驗證語法；本批僅完成文字註解翻譯，未執行編譯或啟動測試。
+
+### 設定資料庫與地圖清單註解補譯（2026-12-01）
+
+- [x] 核心 Fork `conf/groups.yml`：將檔頭中的英文授權說明改為繁體中文，保留 rAthena 著作權資訊、授權版本意義及官方授權網址；群組設定鍵與資料內容不變。Commit：`6be98779b43de6bafbd80fd11d04a5a0ac32adf4`。
+- [x] 核心 Fork `conf/inter_server.yml`：將檔頭中的英文授權說明改為繁體中文，保留著作權資訊及授權網址。Commit：`d8be41f88b5b685480a3812efb1f5cd5ce18df77`。
+- [x] 核心 Fork `conf/maps_athena.conf`：翻譯 kRO Sakray 地圖版本需求註解，保留客戶端版本識別字串及所有地圖 ID。Commit：`7b0e35d8d3223d7dc718e34ac7d01a0586bbd53c`。
+- [x] 核心 Fork `conf/` 根目錄複查：`log_athena.conf`、`packet_athena.conf`、`script_athena.conf`、`web_athena.conf`、`valkyrie_sample.cfg` 未發現可確認的英文自然語句候選；`map_athena.conf`、`subnet_athena.conf` 的英文命中屬於伺服器名稱、網路術語或設定識別內容。
+- [ ] `conf/maps_athena.conf` 其餘英文命中主要是地圖 ID、客戶端資源檔名、正式活動名稱及版本檔案名稱；仍需逐項判斷，不能直接批次翻譯。
+- [ ] 本批未執行設定解析、編譯或伺服器啟動測試。
