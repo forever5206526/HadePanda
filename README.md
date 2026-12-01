@@ -3133,3 +3133,5 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `sql-files/README.md`：完整翻譯 SQL 初次安裝、資料表匯入、更新、相容性檢視表、轉換工具及資料庫權限說明；保留 SQL 檔名、資料表名稱、設定鍵及官方連結。Commit：`fcd24261a791a2e9f6be860cb65793dc698531fd`。
 - [x] 核心 Fork `src/tool/readme.md`：將葡萄牙文地圖快取說明翻譯為繁體中文，並將產品標題由 brHades Tool 統一為 HadePanda 工具。Commit：`78f7ed651681b8b71776bdecafa4433674612127`。
 - [ ] `db/translated/` 內含多語系資料庫資源及葡萄牙文檔案清單，尚待確認是否為執行時依賴或歷史翻譯追蹤資料；未確認用途前保留原檔，不刪除、不改名。
+
+- [x] 核心 Fork `3rdparty/README.txt`：翻譯第三方函式庫索引說明，保留 CMake、httplib、libconfig、MySQL、PCRE、zlib、JSON、yaml-cpp 名稱及原始來源網址。Commit：`006bae6aba27ea472c8b972a8ff0862f261828c2`。
