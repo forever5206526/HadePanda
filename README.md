@@ -3144,3 +3144,6 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] `TRANSLATION_API` 在 `src/config/core.hpp` 目前為未啟用的選用編譯旗標；仍保留多語系資料，避免刪除後破壞此功能的可選用性。
 - [x] `db/translated/arquivos_processados_pt.txt` 是巴西葡萄牙文翻譯作業的檔案追蹤清單，與該翻譯功能的歷史提交相關；不屬於一般操作文件。
 - [ ] 多語系資料是否要改為僅支援繁體中文，屬於功能與資料遷移決策；本輪不擅自刪除語系資料或變更翻譯 API。
+
+- [x] 核心 Fork `3rdparty/README.txt`：補充 CMake 僅為上游第三方工具及其指令碼的註記，明確排除為 HadePanda 正式建置方式。Commit：`3402e344560d503b7e3c4ca62b61ca5c3a3b76ef`。
+- [x] 複查 `doc/map_server_generator.md`：已明確採用 Visual Studio 2019／2022／2026、x64、Debug／Release 建置說明，沒有其他建置系統步驟。
