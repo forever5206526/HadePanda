@@ -3155,3 +3155,10 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 核心 Fork 仍有四個非 `main` 分支：`backup/pre-zh-history-rewrite-20261130`、`feature/npc-express-foundation-20261130`、`rewrite/historical-commits-zh`、`work/commit-message-zh-rewrite-20261130`；目前可用 GitHub 工具沒有刪除分支的操作，尚未刪除。
 - [x] 讀回確認 `sql-files/README.md`、`src/tool/readme.md`、`tools/docker/README.md`、`3rdparty/README.txt` 已套用本輪繁體中文內容。
 - [ ] 尚未執行編譯、伺服器啟動、YAML／SQL 解析或腳本執行測試。
+
+### 角色與登入伺服器設定註解補譯（2026-12-01）
+
+- [x] 核心 Fork `conf/char_athena.conf`：翻譯 PIN 碼系統、角色欄位移動、杜蘭族起始道具格式及客戶端版本需求等英文註解；保留設定鍵、預設值、客戶端版本字串及程式格式。Commit：`531f663c6f2d2b680c4c7ce4aa4ea42182d42ee3`。
+- [x] 核心 Fork `conf/login_athena.conf`：翻譯密碼加密相容性及 MD5 雜湊檢查文件參照的英文註解；保留設定鍵與客戶端標籤。Commit：`a146639e68e00c9bd52b81b77a8d3a761e9d1037`。
+- [x] 複查 `conf/import/` 與 `conf/import-tmpl/`：`atcommands.yml`、`groups.yml`、`inter_server.yml` 的正式檔與範本均為繁體中文且內容一致；空白匯入檔維持原狀。
+- [ ] 尚需繼續逐檔檢查 `conf/` 其餘設定檔，並以實際設定解析及伺服器啟動驗證語法；本批僅完成文字註解翻譯，未執行編譯或啟動測試。
