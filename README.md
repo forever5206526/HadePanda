@@ -3106,3 +3106,5 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `conf/battle/instance.conf`：將 Official 標籤改為「官方設定」。Commit：`ee7e08c376235d3ba32454b42685a3a397c102b4`。
 - [x] 核心 Fork `conf/battle/battle.conf`：將 No／Yes 選項註解改為繁體中文。Commit：`7aee190ac5b92b0c0f318a0b4a04d80ab5002e13`。
 - [x] 以上六份檔案已重新讀回，確認本輪目標英文句子及標籤已更新；設定鍵與設定值未更動。
+
+- [x] 核心 Fork `conf/login_athena.conf`：為客戶端差異修補名稱補上繁體中文釋義，保留可供搜尋的原始修補名稱。Commit：`821adebc3ebd0609b5f1f71d55ba5482369b7ae6`。
