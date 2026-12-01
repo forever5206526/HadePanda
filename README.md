@@ -3147,3 +3147,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 
 - [x] 核心 Fork `3rdparty/README.txt`：補充 CMake 僅為上游第三方工具及其指令碼的註記，明確排除為 HadePanda 正式建置方式。Commit：`3402e344560d503b7e3c4ca62b61ca5c3a3b76ef`。
 - [x] 複查 `doc/map_server_generator.md`：已明確採用 Visual Studio 2019／2022／2026、x64、Debug／Release 建置說明，沒有其他建置系統步驟。
+
+### 本輪最終讀回狀態（2026-12-01）
+
+- [x] 核心 Fork `main` 最新 HEAD：`3402e344560d503b7e3c4ca62b61ca5c3a3b76ef`。
+- [x] 正式進度庫 `HadePanda` 僅有 `main` 分支。
+- [ ] 核心 Fork 仍有四個非 `main` 分支：`backup/pre-zh-history-rewrite-20261130`、`feature/npc-express-foundation-20261130`、`rewrite/historical-commits-zh`、`work/commit-message-zh-rewrite-20261130`；目前可用 GitHub 工具沒有刪除分支的操作，尚未刪除。
+- [x] 讀回確認 `sql-files/README.md`、`src/tool/readme.md`、`tools/docker/README.md`、`3rdparty/README.txt` 已套用本輪繁體中文內容。
+- [ ] 尚未執行編譯、伺服器啟動、YAML／SQL 解析或腳本執行測試。
