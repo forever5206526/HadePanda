@@ -3135,3 +3135,5 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] `db/translated/` 內含多語系資料庫資源及葡萄牙文檔案清單，尚待確認是否為執行時依賴或歷史翻譯追蹤資料；未確認用途前保留原檔，不刪除、不改名。
 
 - [x] 核心 Fork `3rdparty/README.txt`：翻譯第三方函式庫索引說明，保留 CMake、httplib、libconfig、MySQL、PCRE、zlib、JSON、yaml-cpp 名稱及原始來源網址。Commit：`006bae6aba27ea472c8b972a8ff0862f261828c2`。
+
+- [x] 核心 Fork `tools/docker/README.md`：移除 Docker 建置、啟動及資料庫初始化步驟，改為繁體中文備註，明確說明 HadePanda 正式建置與驗證僅以 Visual Studio 為支援方式；Docker 檔案僅保留上游相容性用途。Commit：`9f3a1b9f6aa3c27f172d1bb6df07326529f0ec56`。
