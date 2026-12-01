@@ -3179,3 +3179,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `forever5206526/brHades` 的 `main` 最新提交：`7b0e35d8d3223d7dc718e34ac7d01a0586bbd53c`。
 - [x] 正式進度庫 `forever5206526/HadePanda` 的本批紀錄已寫入 `main/README.md`。
 - [ ] 尚未執行 YAML／設定檔解析、Visual Studio 編譯或伺服器啟動測試。
+
+
+### 頻道設定註解補譯（2026-12-01）
+
+- [x] 核心 Fork `conf/channels.conf`：將公會同盟及地圖頻道的 `DO NOT CHANGE THIS VALUE` 註解翻譯為「請勿變更此值」，保留 `CHAN_TYPE_ALLY`、`CHAN_TYPE_MAP` 類型常數及設定值不變。Commit：a06549cc992d4119334ef8bd045d06d11bcf2d10。
+- [x] 複查 `conf/import/atcommands.yml`、`conf/import/groups.yml`、`conf/import/inter_server.yml`：欄位說明已使用繁體中文；保留 YAML 欄位名稱及資料結構。
+- [x] 複查 `conf/battle_athena.conf`、`conf/charhelp.txt`、`conf/grf-files.txt`：可見說明文字已使用繁體中文；保留管理指令、路徑格式及設定語法。
+- [ ] 本批僅完成文字檢查與註解翻譯，尚未執行設定解析或伺服器啟動測試。
