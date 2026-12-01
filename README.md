@@ -3108,3 +3108,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 以上六份檔案已重新讀回，確認本輪目標英文句子及標籤已更新；設定鍵與設定值未更動。
 
 - [x] 核心 Fork `conf/login_athena.conf`：為客戶端差異修補名稱補上繁體中文釋義，保留可供搜尋的原始修補名稱。Commit：`821adebc3ebd0609b5f1f71d55ba5482369b7ae6`。
+
+### 文件技術說明第三輪抽查（2026-12-01）
+
+- [x] 抽查 `doc/captcha_db.txt`、`doc/map_server_generator.md`、`doc/effect_list.md`、`doc/status.txt`、`doc/status_change.txt`、`doc/packet_struct_notation.md`、`doc/md5_hashcheck.txt`、`doc/packet_client.txt`、`doc/packet_interserv.txt`、`doc/mob_db_mode_list.txt`。
+- [x] 上述檔案的自然語言說明已使用繁體中文；保留封包欄位、資料型別、狀態名稱、Aegis／rAthena 正式術語及協定識別碼。
+- [ ] 封包與狀態資料表包含大量程式欄位及正式名稱，後續只處理可確認為自然語句的文字，不批次翻譯識別碼。
+- [x] 核心 Fork 本輪最新 `main` HEAD：`821adebc3ebd0609b5f1f71d55ba5482369b7ae6`。
+- [x] 正式進度庫本輪 README 更新後仍以 `main` 為唯一分支；核心 Fork 仍有四個非 `main` 分支，尚未刪除。
