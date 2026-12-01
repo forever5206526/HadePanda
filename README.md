@@ -3171,3 +3171,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `conf/` 根目錄複查：`log_athena.conf`、`packet_athena.conf`、`script_athena.conf`、`web_athena.conf`、`valkyrie_sample.cfg` 未發現可確認的英文自然語句候選；`map_athena.conf`、`subnet_athena.conf` 的英文命中屬於伺服器名稱、網路術語或設定識別內容。
 - [ ] `conf/maps_athena.conf` 其餘英文命中主要是地圖 ID、客戶端資源檔名、正式活動名稱及版本檔案名稱；仍需逐項判斷，不能直接批次翻譯。
 - [ ] 本批未執行設定解析、編譯或伺服器啟動測試。
+
+### 本批雲端讀回核對（2026-12-01）
+
+- [x] 重新讀回 `conf/char_athena.conf`、`conf/login_athena.conf`、`conf/groups.yml`、`conf/inter_server.yml`、`conf/maps_athena.conf`，確認本批目標英文註解均已翻譯。
+- [x] 確認設定鍵、設定值、客戶端版本字串、地圖 ID、資料表名稱及匯入路徑未因翻譯而變更。
+- [x] 核心 Fork `forever5206526/brHades` 的 `main` 最新提交：`7b0e35d8d3223d7dc718e34ac7d01a0586bbd53c`。
+- [x] 正式進度庫 `forever5206526/HadePanda` 的本批紀錄已寫入 `main/README.md`。
+- [ ] 尚未執行 YAML／設定檔解析、Visual Studio 編譯或伺服器啟動測試。
