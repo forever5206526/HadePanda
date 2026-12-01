@@ -3213,3 +3213,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] Commit：`241d979e97ad5aea662efab218f8372d091003a4`（翻譯角色伺服器預設顯示名稱）。
 - [x] 複查 `conf/battle_athena.conf`、`conf/channels.conf`、`conf/charhelp.txt`、`conf/grf-files.txt`、`conf/inter_athena.conf` 及 `conf/import/` 三份非空 YAML：目前可見說明均已使用繁體中文；上游署名、網址、授權名稱、程式識別碼及資料庫欄位保留原樣。
 - [ ] 尚未執行設定解析器或伺服器啟動測試；此批僅完成文字內容修改與讀回核對。
+
+
+### 設定檔授權註解與地圖資源說明補譯（2026-12-01）
+
+- [x] 核心 Fork `conf/atcommands.yml`：將檔頭 GNU GPL 授權說明翻譯為繁體中文，保留 rAthena 來源、版權資訊及授權網址。Commit：`eea97776bcb13c44088661d7048b5cc0543848b4`。
+- [x] 核心 Fork `conf/maps_athena.conf`：翻譯 Akaru's SuperGRF 版本需求、Episode 6.7／6.8 標題、Einbroch／Einbech 地區標題及機場／飛機資源複製說明；保留地圖 ID、資源檔名、版本號及產品名稱。Commit：`2e540d2d6d7f11d963b16ef1b808ec24f5355577`。
+- [x] 重新掃描 `conf/` 根目錄設定檔：`log_athena.conf`、`login_athena.conf`、`map_athena.conf`、`packet_athena.conf`、`script_athena.conf`、`subnet_athena.conf`、`web_athena.conf` 的說明文字已為繁體中文；英文命中主要為函式名稱、設定鍵、網域、協定名稱、地圖識別碼及技術術語。
+- [ ] `conf/maps_athena.conf` 尚有部分舊版客戶端資源日期與地圖正式名稱需要逐段核對；不翻譯地圖 ID、GRF 資源檔名或客戶端版本識別碼。
+- [ ] 本批尚未執行設定解析、YAML 驗證或伺服器啟動測試。
