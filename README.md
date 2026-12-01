@@ -3088,3 +3088,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 本批 Commit：`dbeb6314b43ec10e6cb0086aa46c00800d8d0377`。
 - [x] 重新掃描 `doc/script_commands.txt` 常見葡萄牙文詞彙，未再找到本輪目標字詞。
 - [ ] 文件內其他英文字串多為字串處理函式的測試輸入、正式物品／技能名稱或腳本語法範例，需依上下文判斷，不可一律翻譯。
+
+### 文件說明第二輪抽查（2026-12-01）
+
+- [x] 抽查 `doc/mapflags.txt`、`doc/permissions.txt`、`doc/item_bonus.txt`、`doc/achievements.md`、`doc/achievements.txt`、`doc/whisper_sys.txt`、`doc/woe_time_explanation.txt`、`doc/ea_job_system.txt`、`doc/quest_variables.txt`：未發現可直接翻譯的英文自然語句；英文命中屬於設定語法、識別碼、函式名稱或正式術語。
+- [x] 抽查 `doc/source_doc.txt`：模組名稱、結構縮寫與資料型別說明已使用繁體中文；保留 login-serv、map-serv、file descriptor 等必要技術名稱。
+- [x] 抽查 `doc/atcommands.txt` 頻道指令章節：說明文字已為繁體中文；保留指令名稱、參數名稱、設定鍵及顏色代碼。
+- [x] `doc/script_commands.txt` 本輪已修正葡萄牙文範例對話，並完成指定葡萄牙文詞彙複查。
+- [ ] 文件整體仍需進行完整差異審查；本輪為抽查，不代表所有 `doc/` 文件已完成逐行驗收。
