@@ -3122,3 +3122,8 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `conf/msg_conf/login_msg.conf`、`web_msg.conf`、`char_msg.conf`：逐行抽查訊息值，未發現英文自然語句殘留。
 - [x] `char_msg.conf` 的職業、活動、拍賣、帳號資訊及成就訊息均已使用繁體中文；保留訊息編號與格式化參數（例如 `%s`、`%d`）。
 - [x] 多語系 `map_msg_frn/grm/idn/mal/por/rus/spn/tha.conf` 與對應匯入檔屬於上游語系資源，保留原樣，不將其錯誤當成繁中主語系文件。
+
+### 核心入口文件與授權文件核對（2026-12-01）
+
+- [x] 核心 Fork 根目錄 `README.md`：專案名稱、開發原則、來源說明、建置規範、文件語言及 Commit 規範均已使用繁體中文。
+- [x] 核心 Fork `LICENSE`：保留 GNU GPL v3 授權原文，不進行翻譯或改寫，以免破壞授權文件效力及原文完整性。
