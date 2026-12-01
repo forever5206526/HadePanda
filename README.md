@@ -3073,3 +3073,10 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `CODE_OF_CONDUCT.md`：已為繁體中文版本。
 - [x] 核心 Fork `AUTHORS`：將英文開頭說明翻譯為繁體中文，完整保留所有貢獻者及社群名稱。Commit：`cad332f26619c0ba5962fb19826b59bac436d90e`。
 - [x] `LICENSE` 保留 GNU GPL 授權原文，不翻譯法律授權條款，以免改變授權文本效力。
+
+### 最新雲端讀回狀態（2026-12-01）
+
+- [x] 核心 Fork `main` 最新 HEAD：`cad332f26619c0ba5962fb19826b59bac436d90e`。
+- [x] 正式進度庫 `main` 最新 HEAD：`1efa785e21908e0016aac9c0992b63f0d6a379a1`。
+- [x] 核心 Fork 根目錄 `README.md`、`CODE_OF_CONDUCT.md` 已確認為繁體中文；`AUTHORS` 開頭說明已翻譯。
+- [ ] 核心 Fork 仍保留 4 個非 `main` 分支：`backup/pre-zh-history-rewrite-20261130`、`feature/npc-express-foundation-20261130`、`rewrite/historical-commits-zh`、`work/commit-message-zh-rewrite-20261130`。目前 GitHub 工具沒有刪除分支操作。
