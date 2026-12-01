@@ -3116,3 +3116,9 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [ ] 封包與狀態資料表包含大量程式欄位及正式名稱，後續只處理可確認為自然語句的文字，不批次翻譯識別碼。
 - [x] 核心 Fork 本輪最新 `main` HEAD：`821adebc3ebd0609b5f1f71d55ba5482369b7ae6`。
 - [x] 正式進度庫本輪 README 更新後仍以 `main` 為唯一分支；核心 Fork 仍有四個非 `main` 分支，尚未刪除。
+
+### 伺服器訊息語系檔複查（2026-12-01）
+
+- [x] 核心 Fork `conf/msg_conf/login_msg.conf`、`web_msg.conf`、`char_msg.conf`：逐行抽查訊息值，未發現英文自然語句殘留。
+- [x] `char_msg.conf` 的職業、活動、拍賣、帳號資訊及成就訊息均已使用繁體中文；保留訊息編號與格式化參數（例如 `%s`、`%d`）。
+- [x] 多語系 `map_msg_frn/grm/idn/mal/por/rus/spn/tha.conf` 與對應匯入檔屬於上游語系資源，保留原樣，不將其錯誤當成繁中主語系文件。
