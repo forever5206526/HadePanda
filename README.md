@@ -3080,3 +3080,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 正式進度庫 `main` 最新 HEAD：`1efa785e21908e0016aac9c0992b63f0d6a379a1`。
 - [x] 核心 Fork 根目錄 `README.md`、`CODE_OF_CONDUCT.md` 已確認為繁體中文；`AUTHORS` 開頭說明已翻譯。
 - [ ] 核心 Fork 仍保留 4 個非 `main` 分支：`backup/pre-zh-history-rewrite-20261130`、`feature/npc-express-foundation-20261130`、`rewrite/historical-commits-zh`、`work/commit-message-zh-rewrite-20261130`。目前 GitHub 工具沒有刪除分支操作。
+
+### 腳本指令文件外語範例修正（2026-12-01）
+
+- [x] 核心 Fork `doc/script_commands.txt`：將範例對話中的葡萄牙文 `Ok, podemos conversar agora` 翻譯為繁體中文；同步將範例 NPC 顯示名稱 `Homem` 改為「男子」。
+- [x] 將兩處範例歡迎訊息改為繁體中文，保留產品名稱 `rAthena` 及 `get_githash()` 程式呼叫。
+- [x] 本批 Commit：`dbeb6314b43ec10e6cb0086aa46c00800d8d0377`。
+- [x] 重新掃描 `doc/script_commands.txt` 常見葡萄牙文詞彙，未再找到本輪目標字詞。
+- [ ] 文件內其他英文字串多為字串處理函式的測試輸入、正式物品／技能名稱或腳本語法範例，需依上下文判斷，不可一律翻譯。
