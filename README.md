@@ -3187,3 +3187,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 複查 `conf/import/atcommands.yml`、`conf/import/groups.yml`、`conf/import/inter_server.yml`：欄位說明已使用繁體中文；保留 YAML 欄位名稱及資料結構。
 - [x] 複查 `conf/battle_athena.conf`、`conf/charhelp.txt`、`conf/grf-files.txt`：可見說明文字已使用繁體中文；保留管理指令、路徑格式及設定語法。
 - [ ] 本批僅完成文字檢查與註解翻譯，尚未執行設定解析或伺服器啟動測試。
+
+
+### 頻道設定補譯與匯入檔目錄核對（2026-12-01）
+
+- [x] 核心 Fork `conf/channels.conf`：重新核對地圖頻道設定，將殘留的 `DO NOT CHANGE THIS VALUE` 註解翻譯為「請勿變更此值」，保留 `CHAN_TYPE_MAP` 常數及設定值不變。Commit：`ef2f924b9c68c73892f455d3b746dd50149ee464`。
+- [x] 重新讀取 `conf/import/` 目錄：確認 `atcommands.yml`、`groups.yml`、`inter_server.yml` 的欄位說明已為繁體中文；其餘 `*_conf.txt` 匯入檔目前為空白，未加入無必要的文字。
+- [x] 抽查 `conf/channels.conf`、`conf/charhelp.txt`、`conf/grf-files.txt`、`conf/packet_athena.conf`、`conf/script_athena.conf`、`conf/subnet_athena.conf`：可見自然語言說明已為繁體中文；保留 Socket、Epoll、DDoS、IP、GRF 等技術名稱及設定語法。
+- [ ] `conf/valkyrie_sample.cfg` 是第三方 Valgrind／Valkyrie 工具設定範例，內容為工具選項與路徑，不作一般中文化；`conf/maps_athena.conf` 仍需逐項判斷剩餘地圖版本註記與專有名稱。
+- [ ] 本批只完成文字核對及註解翻譯，尚未執行 YAML／設定檔解析、Visual Studio 編譯或伺服器啟動測試。
