@@ -3096,3 +3096,13 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 抽查 `doc/atcommands.txt` 頻道指令章節：說明文字已為繁體中文；保留指令名稱、參數名稱、設定鍵及顏色代碼。
 - [x] `doc/script_commands.txt` 本輪已修正葡萄牙文範例對話，並完成指定葡萄牙文詞彙複查。
 - [ ] 文件整體仍需進行完整差異審查；本輪為抽查，不代表所有 `doc/` 文件已完成逐行驗收。
+
+### 戰鬥設定檔英文註解補譯（2026-12-01）
+
+- [x] 核心 Fork `conf/battle/drops.conf`：翻譯傭兵閒置計時器及獨立拾取選項說明。Commit：`31aa761d8e9702a60a7f6bbf5d82a7ec56e908fc`。
+- [x] 核心 Fork `conf/battle/homunc.conf`：翻譯生命體閒置計時器選項說明。Commit：`ab3a672d01bb387c0c99a9ed6db6ef9557c8f44f`。
+- [x] 核心 Fork `conf/battle/monster.conf`：翻譯 Emperium 城堡歸屬及冰牆脫困說明，保留 Emperium 正式術語。Commits：`d47ed720897a151d532256da7c5c9079e657e4ef`、`b78a4cc87a954bcfe7a4e9fb2a4f779061ff009b`。
+- [x] 核心 Fork `conf/battle/misc.conf`：將 No／Yes／No fee 選項註解改為「否／是／不收取費用」。Commit：`d8fbec0f6ce8418aa8ecb79562386419e5541307`。
+- [x] 核心 Fork `conf/battle/instance.conf`：將 Official 標籤改為「官方設定」。Commit：`ee7e08c376235d3ba32454b42685a3a397c102b4`。
+- [x] 核心 Fork `conf/battle/battle.conf`：將 No／Yes 選項註解改為繁體中文。Commit：`7aee190ac5b92b0c0f318a0b4a04d80ab5002e13`。
+- [x] 以上六份檔案已重新讀回，確認本輪目標英文句子及標籤已更新；設定鍵與設定值未更動。
