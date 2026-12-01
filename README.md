@@ -3196,3 +3196,11 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 抽查 `conf/channels.conf`、`conf/charhelp.txt`、`conf/grf-files.txt`、`conf/packet_athena.conf`、`conf/script_athena.conf`、`conf/subnet_athena.conf`：可見自然語言說明已為繁體中文；保留 Socket、Epoll、DDoS、IP、GRF 等技術名稱及設定語法。
 - [ ] `conf/valkyrie_sample.cfg` 是第三方 Valgrind／Valkyrie 工具設定範例，內容為工具選項與路徑，不作一般中文化；`conf/maps_athena.conf` 仍需逐項判斷剩餘地圖版本註記與專有名稱。
 - [ ] 本批只完成文字核對及註解翻譯，尚未執行 YAML／設定檔解析、Visual Studio 編譯或伺服器啟動測試。
+
+
+### 戰鬥設定剩餘文字補譯（2026-12-01）
+
+- [x] 核心 Fork `conf/battle/client.conf`：將巨集偵測處罰類型的選項說明 `Ban`／`Jail` 翻譯為「封鎖」／「監禁」，保留數值 0／1、設定鍵及預設值不變。Commit：`5c138f6f04bdfb3d307b26968695fc57a75f9951`。
+- [x] 掃描 `conf/battle/` 全部設定檔的註解候選：本輪可確認的英文命中多為技能／道具／怪物正式名稱、程式識別碼、客戶端版本字串、Renewal／Pre-Renewal 模式名稱及技術縮寫；不將其誤判為可翻譯自然語句。
+- [ ] `conf/battle/` 尚待逐段語意複核，特別是包含英文專有名稱與混合語句的說明；本輪掃描不等於整個目錄已完成翻譯驗收。
+- [ ] 尚未執行設定解析、Visual Studio 編譯或伺服器啟動測試。
