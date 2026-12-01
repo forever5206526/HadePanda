@@ -3059,3 +3059,10 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 
 - [x] 核心 Fork `doc/atcommands.txt`：補譯 `@mount`、`@model`、`@duel` 的外觀及決鬥參數佔位名稱，保留管理指令、路徑及範例名稱。Commit：`8c7caaa23c347c10dd2209412ec9cbe4cb509754`。
 - [x] 再次複查主要文件：`packet_interserv.txt`、`packet_client.txt`、`packet_struct_notation.md`、`item_db.txt`、`item_group.txt`、`mapflags.txt` 的純英文候選主要為程式欄位、封包格式、技能／道具正式名稱及範例資料。
+
+### 本輪最新提交狀態（2026-12-01）
+
+- [x] 核心 Fork `main` 最新 HEAD：`8c7caaa23c347c10dd2209412ec9cbe4cb509754`。
+- [x] 正式進度庫 `main` 最新 HEAD：`8883c0e7ebdceb328c83b241eff1b52e84c21ddc`。
+- [x] 本輪新增核心提交訊息均使用繁體中文。
+- [ ] 核心 Fork 仍有 4 個非 `main` 分支；本次可用工具沒有刪除分支端點，尚不能完成 main-only。
