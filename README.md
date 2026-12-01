@@ -3204,3 +3204,12 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 掃描 `conf/battle/` 全部設定檔的註解候選：本輪可確認的英文命中多為技能／道具／怪物正式名稱、程式識別碼、客戶端版本字串、Renewal／Pre-Renewal 模式名稱及技術縮寫；不將其誤判為可翻譯自然語句。
 - [ ] `conf/battle/` 尚待逐段語意複核，特別是包含英文專有名稱與混合語句的說明；本輪掃描不等於整個目錄已完成翻譯驗收。
 - [ ] 尚未執行設定解析、Visual Studio 編譯或伺服器啟動測試。
+
+
+### 角色伺服器預設顯示名稱中文化（2026-12-01）
+
+- [x] 核心 Fork `forever5206526/brHades` 的 `conf/char_athena.conf`：將密語伺服器名稱預設值 `Server` 改為「伺服器」，將未知角色名稱 `Unknown` 改為「未知角色」。
+- [x] 僅調整玩家可見的預設顯示文字；設定鍵、連線參數、資料庫名稱、伺服器協定及其他設定值均未變更。
+- [x] Commit：`241d979e97ad5aea662efab218f8372d091003a4`（翻譯角色伺服器預設顯示名稱）。
+- [x] 複查 `conf/battle_athena.conf`、`conf/channels.conf`、`conf/charhelp.txt`、`conf/grf-files.txt`、`conf/inter_athena.conf` 及 `conf/import/` 三份非空 YAML：目前可見說明均已使用繁體中文；上游署名、網址、授權名稱、程式識別碼及資料庫欄位保留原樣。
+- [ ] 尚未執行設定解析器或伺服器啟動測試；此批僅完成文字內容修改與讀回核對。
