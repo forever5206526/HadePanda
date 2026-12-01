@@ -3050,3 +3050,9 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核心 Fork `doc/sample/`：逐批複查 30 份範例腳本的英文註解；未發現其他完整英文說明段落，僅保留作者署名、腳本識別碼、範例地圖／NPC 名稱及必要程式碼。
 - [x] `doc/sample/localized_npc.txt`：翻譯補充說明標題及在地化文字設定註解；保留函式名稱、參數、語言 ID、變數與腳本語法。Commit：`e9cb1ec60f21c9c520d18d902624c67811a23e13`。
 - [ ] 範例腳本仍未逐一執行；本輪僅檢查註解與文件文字，不代表腳本執行測試通過。
+
+### 匯入設定與語系範本一致性核對（2026-12-01）
+
+- [x] 核對 `conf/import/` 與 `conf/import-tmpl/`：`atcommands.yml`、`groups.yml`、`inter_server.yml` 三組檔案內容逐位元一致。
+- [x] 其餘匯入設定範本均為 0 位元組空檔，沒有可翻譯內容。
+- [x] `conf/msg_conf/import/` 與 `conf/msg_conf/import-tmpl/` 的語系匯入範本均為 0 位元組空檔；保留各語系檔名及匯入架構，不刪除其他語系資源。
