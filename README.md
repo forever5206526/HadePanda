@@ -3066,3 +3066,10 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 正式進度庫 `main` 最新 HEAD：`8883c0e7ebdceb328c83b241eff1b52e84c21ddc`。
 - [x] 本輪新增核心提交訊息均使用繁體中文。
 - [ ] 核心 Fork 仍有 4 個非 `main` 分支；本次可用工具沒有刪除分支端點，尚不能完成 main-only。
+
+### 儲存庫根目錄文件複查（2026-12-01）
+
+- [x] 核心 Fork `README.md`：已使用繁體中文說明 HadePanda 專案定位、原則、文件語言及提交訊息規範。
+- [x] 核心 Fork `CODE_OF_CONDUCT.md`：已為繁體中文版本。
+- [x] 核心 Fork `AUTHORS`：將英文開頭說明翻譯為繁體中文，完整保留所有貢獻者及社群名稱。Commit：`cad332f26619c0ba5962fb19826b59bac436d90e`。
+- [x] `LICENSE` 保留 GNU GPL 授權原文，不翻譯法律授權條款，以免改變授權文本效力。
