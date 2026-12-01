@@ -3056,3 +3056,6 @@ HadePanda 專案所有由專案本身提供、控制或顯示於終端機／命�
 - [x] 核對 `conf/import/` 與 `conf/import-tmpl/`：`atcommands.yml`、`groups.yml`、`inter_server.yml` 三組檔案內容逐位元一致。
 - [x] 其餘匯入設定範本均為 0 位元組空檔，沒有可翻譯內容。
 - [x] `conf/msg_conf/import/` 與 `conf/msg_conf/import-tmpl/` 的語系匯入範本均為 0 位元組空檔；保留各語系檔名及匯入架構，不刪除其他語系資源。
+
+- [x] 核心 Fork `doc/atcommands.txt`：補譯 `@mount`、`@model`、`@duel` 的外觀及決鬥參數佔位名稱，保留管理指令、路徑及範例名稱。Commit：`8c7caaa23c347c10dd2209412ec9cbe4cb509754`。
+- [x] 再次複查主要文件：`packet_interserv.txt`、`packet_client.txt`、`packet_struct_notation.md`、`item_db.txt`、`item_group.txt`、`mapflags.txt` 的純英文候選主要為程式欄位、封包格式、技能／道具正式名稱及範例資料。
